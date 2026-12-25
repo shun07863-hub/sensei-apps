@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c6JcECG7MORYHtVQC36frVbmqz0UVxXkgqj6VAq5vdU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>単語テスト＆クイズメーカー｜Shun先生</title>
+<style>
+:root{
+  --ink:#0b1020;--ink2:#141b33;--ink3:#1e2747;--line:#2c3763;
+  --vio:#7c3aed;--vio2:#a78bfa;--pink:#db2777;--pink2:#f472b6;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24;
+  --ok:#16a34a;--ok2:#4ade80;--ng:#dc2626;--ng2:#f87171;
+  --paper:#ffffff;--text:#111827;--sub:#4b5563;--soft:#eef0fb;
+  --tA:#e11d48;--tB:#2563eb;--tC:#15803d;--tD:#f59e0b;
+  --grad:linear-gradient(100deg,#7c3aed 0%,#db2777 55%,#f59e0b 100%);
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:var(--font);font-size:17px;line-height:1.7;
+  background:var(--ink) radial-gradient(1200px 600px at 10% -10%,rgba(124,58,237,.45),transparent 60%) no-repeat,
+    radial-gradient(900px 500px at 110% 10%,rgba(34,211,238,.25),transparent 60%) no-repeat;background-color:var(--ink);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+header{color:#fff;padding:34px 16px 18px}
+header .in{max-width:1080px;margin:0 auto}
+header h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;font-weight:900;letter-spacing:.01em;
+  background:linear-gradient(100deg,#fff 0%,#c4b5fd 40%,#f9a8d4 70%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:.5em 0 0;color:#cbd5f5;max-width:46em}
+.pill{display:inline-flex;align-items:center;gap:.5em;margin-top:.8em;padding:.25em .9em;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e0e7ff;font-size:.85rem;font-weight:700}
+.pill::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+section{background:var(--paper);border-radius:22px;padding:22px 20px;margin-top:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+h2{margin:0 0 .5em;font-size:1.35rem;font-weight:900;display:flex;gap:.55em;align-items:center}
+h2 .no{background:var(--grad);color:#fff;border-radius:12px;min-width:2em;height:2em;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex:none;box-shadow:0 6px 14px -6px rgba(219,39,119,.8)}
+h3{font-size:1.1rem;margin:1.2em 0 .3em;font-weight:900}
+label{font-weight:700}
+textarea{width:100%;min-height:220px;padding:12px;font:inherit;font-size:16px;color:var(--text);background:var(--soft);border:2px solid transparent;border-radius:14px;resize:vertical}
+select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:.3em .6em;border:2px solid transparent;border-radius:12px;background:var(--soft);color:var(--text);font-weight:700}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--vio);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:1rem;min-height:48px;padding:.45em 1.2em;border-radius:14px;cursor:pointer;border:2px solid #c4b5fd;background:#fff;color:#5b21b6;font-weight:800;transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(91,33,182,.6)}
+button:active:not(:disabled){transform:translateY(1px) scale(.98)}
+button.main{background:var(--grad);background-size:140% 100%;color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(219,39,119,.9);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+button.main:not(:disabled){background-color:#7c3aed}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.check{display:flex;gap:.5em;align-items:center;font-weight:700;min-height:44px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--vio)}
+.info{font-weight:800;margin:.6em 0 0}
+.muted{font-size:.92rem;color:var(--sub)}
+.msg{font-weight:800;color:#6d28d9;min-height:1.4em;margin:.4em 0 0}
+/* 印刷の見本 */
+.preview{margin-top:14px;background:#eef0fb;border-radius:10px;padding:10px;overflow:hidden;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sheetbox{transform-origin:top left;flex:none}
+.sheet{width:210mm;min-height:297mm;padding:13mm 14mm;background:#fff;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:3mm;margin-bottom:4mm;gap:6mm}
+.sheet .ttl{font-size:17pt;font-weight:700;line-height:1.3}
+.sheet .ttl small{font-size:11pt;font-weight:400;margin-left:3mm}
+.sheet .tag{font-size:16pt;font-weight:700;border:2px solid #000;padding:0 3mm}
+.sheet .fields{display:flex;gap:6mm;font-size:11pt;margin-bottom:4mm;flex-wrap:wrap}
+.sheet .fields span{display:inline-block;border-bottom:1px solid #000;min-width:30mm;padding-right:3mm}
+.sheet .fields .name{min-width:60mm}
+.sheet ol{margin:0;padding:0;list-style:none;font-size:12pt}
+.sheet ol.cols{column-count:2;column-gap:8mm}
+.sheet li{break-inside:avoid;display:flex;align-items:flex-end;gap:2mm;min-height:var(--rowh,9.2mm);padding:1mm 0}
+.sheet li .n{width:8mm;flex:none;text-align:right;font-weight:700}
+.sheet li .q{flex:1 1 42%;overflow-wrap:anywhere;border-bottom:1px dotted #999}
+.sheet li .a{flex:1 1 58%;min-height:6mm;border-bottom:1px solid #000;overflow-wrap:anywhere}
+.sheet li .h{display:block;font-size:8.5pt;color:#333;letter-spacing:.02em;line-height:1.3}
+.sheet.key li .a{border-bottom:none;font-weight:700}
+.sheet .foot{margin-top:4mm;font-size:8pt;color:#333;line-height:1.4}
+/* ===== 映す画面（共通） ===== */
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;padding:14px;gap:8px;color:#fff;overflow:hidden;
+  background:#070a16 radial-gradient(900px 520px at 15% 0%,rgba(124,58,237,.35),transparent 65%) no-repeat,radial-gradient(800px 480px at 100% 100%,rgba(219,39,119,.22),transparent 65%) no-repeat;background-color:#070a16}
+.screen:focus{outline:none}
+.screen .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:2}
+.screen .bar button{background:rgba(255,255,255,.06);color:#fff;border:2px solid rgba(255,255,255,.22);min-height:44px;font-size:.95rem}
+.screen .bar .prog{margin-left:auto;font-size:clamp(1.1rem,2.4vw,1.9rem);color:#c7d2fe;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.screen .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2vh;min-height:0;padding:1vh 2vw;position:relative;z-index:1}
+.screen .nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:2}
+.screen .nav button{font-size:clamp(1.05rem,2vw,1.5rem);min-height:60px;min-width:8em;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.3);border-radius:18px}
+.screen .nav button.main{background:var(--grad);border-color:transparent}
+.screen .tip{color:#c7d2fe;font-size:clamp(1rem,1.8vw,1.35rem)}
+.screen .big,.screen .q{font-size:clamp(2.6rem,10vw,8.5rem);font-weight:900;line-height:1.12;overflow-wrap:anywhere;letter-spacing:.01em;text-shadow:0 6px 30px rgba(124,58,237,.55)}
+.screen .ans,.screen .a{font-size:clamp(2rem,7vw,6rem);font-weight:900;color:var(--amber);min-height:1.2em;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 0 26px rgba(251,191,36,.45)}
+.enter{animation:enter .42s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+.reveal{animation:reveal .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* 選択肢 */
+.screen .opts{display:grid;grid-template-columns:1fr;gap:12px;width:min(1200px,98%)}
+@media(min-width:760px){.screen .opts{grid-template-columns:1fr 1fr}}
+.screen .opts>*{font:inherit;font-size:clamp(1.3rem,3.8vw,3.1rem);font-weight:800;min-height:clamp(62px,11vh,140px);background:rgba(255,255,255,.07);color:#fff;border:3px solid rgba(255,255,255,.18);border-radius:20px;text-align:left;padding:.2em .5em;display:flex;align-items:center;gap:.5em;overflow-wrap:anywhere;box-shadow:none}
+.screen .opts>* .k{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:12px;flex:none;font-size:.8em;color:#fff;background:var(--vio)}
+.screen .opts>*:nth-child(2) .k{background:var(--pink)}
+.screen .opts>*:nth-child(3) .k{background:#0e7490}
+.screen .opts>*:nth-child(4) .k{background:#b45309}
+.screen .opts button:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:var(--vio2)}
+.screen .opts button:disabled{opacity:1;cursor:default}
+.screen .opts .right{background:var(--ok);border-color:var(--ok2);box-shadow:0 0 0 4px rgba(74,222,128,.35),0 0 40px rgba(74,222,128,.55);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.screen .opts .right .k,.screen .opts .wrong .k{background:#fff;color:var(--ink)}
+.screen .opts .wrong{background:#7f1d1d;border-color:var(--ng2);text-decoration:line-through;animation:shake .4s}
+.screen .opts .dim{opacity:.45}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.screen .fb{font-size:clamp(1.4rem,4vw,3rem);font-weight:900;min-height:1.4em}
+.fb.good{color:var(--ok2)}.fb.bad{color:#fecaca}
+.combo{display:inline-block;padding:.1em .7em;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-weight:900;font-size:clamp(1.1rem,2.6vw,2rem);box-shadow:0 0 24px rgba(245,158,11,.6);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+/* 結果 */
+.stars{font-size:clamp(3rem,10vw,7rem);letter-spacing:.08em;line-height:1}
+.stars span{display:inline-block;color:#334155;animation:star .5s cubic-bezier(.2,1.6,.4,1) both}
+.stars span.on{color:var(--amber);text-shadow:0 0 30px rgba(251,191,36,.8)}
+.stars span:nth-child(2){animation-delay:.25s}.stars span:nth-child(3){animation-delay:.5s}
+@keyframes star{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
+.score-line{font-size:clamp(1.6rem,5vw,3.6rem);font-weight:900}
+.praise{font-size:clamp(1.8rem,6vw,4.6rem);font-weight:900;background:linear-gradient(100deg,#fde68a,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* カウントダウン */
+.cd{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1;width:1.8em;height:1.8em;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:5px solid var(--cyan);color:#fff;box-shadow:0 0 30px rgba(34,211,238,.45)}
+.cd.hot{border-color:#fb7185;box-shadow:0 0 34px rgba(251,113,133,.6)}
+.cd.tick{animation:tick .35s ease-out}
+@keyframes tick{from{transform:scale(1.22)}to{transform:scale(1)}}
+.tbar{width:min(900px,90%);height:16px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--vio2),var(--pink2));transition:width .1s linear}
+.paused{font-size:clamp(1.4rem,4vw,3rem);font-weight:900;color:var(--amber)}
+/* チーム */
+.score{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.score>*{flex:1 1 0;min-width:7em;max-width:22em;border-radius:20px;border:3px solid rgba(255,255,255,.25);color:#fff;padding:.15em .4em;font-weight:900;text-align:center;line-height:1.1;background:var(--tA)}
+.score>*:nth-child(2){background:var(--tB)}.score>*:nth-child(3){background:var(--tC)}.score>*:nth-child(4){background:var(--tD);color:#111}
+.score .tn{display:block;font-size:clamp(1.1rem,2.6vw,2.1rem)}
+.score .pt{display:block;font-size:clamp(2.4rem,6.5vw,5.4rem);font-variant-numeric:tabular-nums}
+.score .got{border-color:#fff;box-shadow:0 0 0 5px #fff,0 0 40px rgba(255,255,255,.6)}
+.score .got .tn::after{content:" ⭕"}
+.score .bump .pt{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.score button.none{flex:0 1 auto;min-width:auto;background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35);font-size:clamp(1rem,2vw,1.5rem)}
+.rank{display:grid;grid-template-columns:auto auto auto;column-gap:1em;row-gap:.2em;align-items:center;font-size:clamp(1.5rem,4.6vw,3.8rem);font-weight:900;line-height:1.3}
+.rank div{display:contents}
+.rank span{animation:enter .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0s)}
+.rank span:first-child{color:#c7d2fe}
+.rank span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rank .tchip{padding:0 .4em;border-radius:14px;background:var(--c,#334155);color:var(--fc,#fff)}
+.rank .p1 span{font-size:1.3em}
+.rank .p1 span:first-child{color:var(--amber);text-shadow:0 0 26px rgba(251,191,36,.8)}
+/* 紙ふぶき */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.fx i{position:absolute;top:-4vh;width:12px;height:18px;border-radius:3px;animation:fall var(--t,1.6s) cubic-bezier(.25,.6,.4,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x,0),110vh) rotate(var(--r,540deg))}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fx{display:none}
+}
+/* 授業で映す */
+#stage .card{cursor:pointer}
+/* 帯活動の箱 */
+section.obi{position:relative;background:#0f1530;color:#fff;border:2px solid transparent;
+  background-image:linear-gradient(#0f1530,#0f1530),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 24px 60px -20px rgba(219,39,119,.6)}
+section.obi h2{font-size:1.6rem}
+section.obi .tag{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.1em;padding:.1em .7em;border-radius:99px;background:var(--lime);color:var(--ink);margin-left:.3em}
+section.obi .muted,section.obi label{color:#dbe2ff}
+section.obi select,section.obi input[type=text]{background:#1c2547;color:#fff;border-color:#2f3a6b}
+section.obi select:focus,section.obi input:focus{background:#222c55;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.2)}
+section.obi button.main{background:var(--lime);color:var(--ink);text-shadow:none;font-size:1.3rem;min-height:62px;padding:.4em 2em;border-radius:18px;box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:glow 2.4s infinite}
+section.obi button.main:disabled{animation:none;opacity:.4}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(163,230,53,.55)}70%{box-shadow:0 0 0 18px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+section.obi .msg{color:#c4b5fd}
+section.obi .check input{accent-color:var(--lime)}
+section.obi kbd{display:inline-block;padding:0 .45em;border-radius:6px;background:#1c2547;border:1px solid #3b4780;font-family:inherit;font-size:.85em;color:#fff}
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(min-width:620px){.teams{grid-template-columns:repeat(4,1fr)}}
+.teams>div:nth-child(1) label{color:#fda4af}.teams>div:nth-child(2) label{color:#93c5fd}.teams>div:nth-child(3) label{color:#86efac}.teams>div:nth-child(4) label{color:#fcd34d}
+/* 大きなタイルのボタン */
+.tiles{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tiles button{min-height:120px;border-radius:22px;text-align:left;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:.2em;border:none;color:#fff;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.tiles button .tt{font-size:clamp(1.4rem,6vw,1.7rem);font-weight:900;line-height:1.2}
+.tiles button .ts{font-size:.95rem;font-weight:700;opacity:.95}
+.tiles #openQuiz{background:linear-gradient(120deg,#7c3aed,#db2777)}
+.tiles #openCards{background:linear-gradient(120deg,#0e7490,#2563eb)}
+.tiles button:hover:not(:disabled){transform:translateY(-3px) rotate(-.4deg)}
+body.student .tiles button{min-height:150px}
+body.student .tiles button .tt{font-size:clamp(1.6rem,7vw,2.1rem)}
+.hide{display:none!important}
+button,.drop,.screen .card{touch-action:manipulation}
+/* ファイルの読み込み */
+.drop{display:block;margin-top:14px;border:3px dashed #a78bfa;border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);cursor:pointer;font-weight:800;color:#4c1d95;transition:background .15s,border-color .15s,transform .15s}
+.drop:hover{border-color:var(--pink)}
+.drop.on{background:#ede9fe;border-color:var(--vio);transform:scale(1.01)}
+.drop input{display:block;margin:.7em auto 0;font:inherit;font-size:15px;max-width:100%}
+.imp{margin-top:12px;border-radius:16px;padding:14px;background:var(--soft)}
+.imp table{border-collapse:collapse;font-size:.9rem;margin-top:8px;width:100%;table-layout:fixed}
+.imp td,.imp th{border:1px solid #d6dbf5;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff}
+.imp th{background:#e0e7ff}
+/* 生徒用 */
+body.student .teacher{display:none!important}
+body:not(.student) .stuonly{display:none!important}
+footer{margin-top:28px;font-size:.9rem;color:#cbd5f5;padding-top:14px}
+footer ul{padding-left:1.2em;margin:.3em 0}
+footer .muted,.stunote{color:#a5b4fc}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;min-height:auto;height:296mm;overflow:hidden}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1 class="teacher">単語テスト＆クイズメーカー</h1><h1 class="stuonly">単語クイズ（練習用）</h1>
+  <p class="teacher">単語の一覧を入れると、授業のはじめの帯活動・チーム対戦・4択クイズ・フラッシュカード・印刷用の小テスト（答えつき）ができます。</p><p class="stuonly">一覧を選んで、4択クイズかカードで練習できます。答えは記録されず、この端末の外にも送られません。</p>
+  <span class="pill">AIは使いません。入れた単語は、このページの外に送りません</span>
+</div></header>
+
+<div class="wrap">
+<section aria-labelledby="sS" class="stuonly">
+  <h2 id="sS"><span class="no">1</span>単語の一覧を選ぶ</h2>
+  <div class="grid"><div><label for="stuList">単語の一覧の出どころ</label><select id="stuList"></select></div></div>
+  <div class="row"><button id="stuMore" class="hide">ほかの20語にする</button></div>
+  <p class="info" id="stuInfo" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="s1" class="teacher">
+  <h2 id="s1"><span class="no">1</span>単語の一覧を入れる</h2>
+  <div class="grid">
+    <div><label for="level">単語の一覧の出どころ</label>
+      <select id="level"><option value="own">自分の一覧を貼る</option></select></div>
+  </div>
+  <label class="drop" id="drop" for="file">Excel・CSV のファイルを、ここにドラッグ<br>または、下のボタンで選ぶ
+    <input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+  <p class="muted">読めるもの：Excel（.xlsx）・CSV・TSV・テキスト（.txt）。Googleスプレッドシートは「ファイル → ダウンロード → .xlsx か .csv」で保存してから読み込めます。ファイルは、このページの外に送りません。</p>
+  <div class="imp hide" id="imp">
+    <div class="grid">
+      <div id="impSheetBox"><label for="impSheet">シート</label><select id="impSheet"></select></div>
+      <div><label for="impA">左（問題）にする列</label><select id="impA"></select></div>
+      <div><label for="impB">右（答え）にする列</label><select id="impB"></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="impHead">1行目は見出しなので使わない</label>
+    <div id="impView" aria-label="ファイルのはじめの数行"></div>
+    <div class="row"><button class="main" id="impGo">一覧に入れる</button><button id="impCancel">やめる</button></div>
+  </div>
+  <p class="msg" id="impMsg" aria-live="polite"></p>
+  <div id="levelBox" class="hide">
+    <p class="muted" id="levelNote"></p>
+    <div class="checks" role="group" aria-label="品詞でしぼる">
+      <label class="check"><input type="checkbox" class="lpos" value="noun" checked>名詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="verb" checked>動詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="adjective" checked>形容詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="adverb" checked>副詞</label>
+    </div>
+    <div class="grid"><div><label for="lcount">選ぶ数</label>
+      <select id="lcount"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div></div>
+    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button></div>
+    <p class="msg" id="lmsg" aria-live="polite"></p>
+  </div>
+  <p class="muted">貼るときは、1行に1つ。「apple, りんご」「apple＝りんご」のように、間にタブ・カンマ・「＝」「：」などを入れてください（自動で見分けます）。Excel やスプレッドシートの2列をそのまま貼ってもだいじょうぶです。</p>
+  <div class="grid">
+    <div><label for="labA">左の見出し</label><input type="text" id="labA" value="英語"></div>
+    <div><label for="labB">右の見出し</label><input type="text" id="labB" value="日本語"></div>
+  </div>
+  <p class="muted">社会・理科などの用語なら、「用語」「説明」のように変えてください。</p>
+  <label for="src">単語の一覧</label>
+  <textarea id="src" spellcheck="false" placeholder="apple, りんご&#10;book, 本&#10;get up, 起きる"></textarea>
+  <div class="row">
+    <button id="sample">見本の一覧を入れる</button>
+    <button id="clear">消す</button>
+    <label class="check"><input type="checkbox" id="keep">この端末に一覧を残す</label>
+  </div>
+  <p class="info" id="parsed" aria-live="polite">まだ単語がありません。</p>
+</section>
+
+<section aria-labelledby="s2" class="obi teacher">
+  <h2 id="s2"><span class="no">2</span>帯活動<span class="tag">自動で進む</span></h2>
+  <p class="muted">授業のはじめの数分に。問題を大きく映し、時間がたつと答えが出て、次へ進みます。先生は操作しなくてだいじょうぶです。記録は残りません。</p>
+  <div class="grid g4">
+    <div><label for="oCount">問題数</label><select id="oCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+    <div><label for="oSec">1問の時間</label><select id="oSec"><option value="3">3秒</option><option value="5" selected>5秒</option><option value="8">8秒</option></select></div>
+    <div><label for="oDir">向き</label><select id="oDir"><option value="ab">英語→日本語</option><option value="ba">日本語→英語</option><option value="mix">まぜる</option></select></div>
+    <div><label for="oType">出し方</label><select id="oType"><option value="card">答えだけ出す</option><option value="quiz">4択（正解が光る）</option><option value="team">チーム対戦</option></select></div>
+  </div>
+  <div id="teamBox" class="hide">
+    <p class="muted">答えが出たら、先生が正解したチームのボタンを押します（数字キー 1〜4 でも押せます。0 は「正解なし」）。点は記録に残りません。</p>
+    <div class="grid"><div><label for="oTeams">チームの数</label><select id="oTeams"><option>2</option><option>3</option><option selected>4</option></select></div></div>
+    <div class="teams">
+      <div><label for="tn0">チーム1の名前</label><input type="text" id="tn0" value="A" maxlength="8"></div>
+      <div><label for="tn1">チーム2の名前</label><input type="text" id="tn1" value="B" maxlength="8"></div>
+      <div class="tbox"><label for="tn2">チーム3の名前</label><input type="text" id="tn2" value="C" maxlength="8"></div>
+      <div class="tbox"><label for="tn3">チーム4の名前</label><input type="text" id="tn3" value="D" maxlength="8"></div>
+    </div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="oFull" checked>全画面で始める</label>
+    <label class="check hide" id="oSpeakBox"><input type="checkbox" id="oSpeak">英語を自動で読み上げる</label>
+  </div>
+  <div class="row"><button id="openObi" class="main" disabled>▶ スタート</button></div>
+  <p class="muted">止める <kbd>スペース</kbd>　1つ戻る <kbd>←</kbd>　とばす <kbd>→</kbd>　終わる <kbd>Esc</kbd></p>
+  <p class="msg" id="msgObi" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3"><span class="no teacher">3</span><span class="no stuonly">2</span><span class="teacher">授業で映す（4択クイズ・カード）</span><span class="stuonly">練習する</span></h2>
+  <p class="muted teacher">自分のペースで進めるときに。プロジェクターや電子黒板に映して使います。スペースキーかクリックで進みます。答えた記録は残りません。</p><p class="muted stuonly">画面をタップして進みます。最後に「〇問中〇問 正解」と出ます。記録は残りません。</p>
+  <div class="grid">
+    <div><label for="sDir">出す向き</label><select id="sDir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
+  </div>
+  <div class="tiles">
+    <button id="openQuiz" disabled><span class="tt">4択クイズ</span><span class="ts">4つから選ぶ。連続正解でコンボ！</span></button>
+    <button id="openCards" disabled><span class="tt">フラッシュカード</span><span class="ts">めくって覚える。自分のペースで</span></button>
+  </div>
+  <p class="msg" id="msgStage" aria-live="polite"></p>
+  <div class="teacher">
+    <h3>生徒の端末で練習する</h3>
+    <p class="muted">いまの一覧が入った「生徒用のファイル」（.html 1つ）を作ります。Google Classroom などで配ると、生徒は自分の端末（Chromebook・iPad など）で、4択クイズとカードだけを使えます。先生用の設定は出ません。生徒の答えは、生徒の端末の外に送られません。名前を入れるところもありません。</p>
+    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="単語クイズ_生徒用"></div></div>
+    <div class="row"><button id="makeStu" class="main" disabled>生徒用のファイルを作る</button></div>
+    <p class="msg" id="msgStu" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="s4" class="teacher">
+  <h2 id="s4"><span class="no">4</span>印刷用の小テストを作る</h2>
+  <div class="grid g4">
+    <div><label for="title">テストの名前</label><input type="text" id="title" value="単語テスト"></div>
+    <div><label for="dir">問題の向き</label><select id="dir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
+    <div><label for="count">問題数</label><select id="count"><option value="0">すべて</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div>
+    <div><label for="hint">スペルのヒント（答えが英語のとき）</label><select id="hint"><option value="0">なし</option><option value="1">文字数</option><option value="2">文字数＋最初の文字</option></select></div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="ab2" checked>A・Bの2種類を作る</label>
+    <label class="check"><input type="checkbox" id="fName" checked>名前らん</label>
+    <label class="check"><input type="checkbox" id="fDate" checked>日付らん</label>
+    <label class="check"><input type="checkbox" id="fScore" checked>点数らん</label>
+    <label class="check"><input type="checkbox" id="key" checked>答えのページ</label>
+  </div>
+  <div class="row">
+    <button id="print" class="main" disabled>印刷する</button>
+    <button id="reshuffle" disabled>並びを変える</button>
+  </div>
+  <p class="msg" id="msgTest" aria-live="polite"></p>
+  <div class="preview" id="preview" aria-label="印刷の見本"></div>
+</section>
+
+<footer class="teacher">
+  <ul>
+    <li>入れた単語は、このページの外に送りません。AIも使っていません。一覧は「この端末に一覧を残す」を選んだときだけ、この端末に残ります。</li>
+    <li>テスト用紙の名前らんは、空らんのまま印刷されます。生徒の名前や点数を入れる場所はありません。</li>
+    <li>教科書の本文や単語の一覧を、そのまま写して配るときは、著作権に気をつけてください（学級通信など、授業の外で使うときは特に）。</li>
+    <li>読み上げは、端末の中だけで動く声があるときにだけ出ます。</li>
+  </ul>
+  <p class="muted" id="srcNote"></p>
+  <p class="muted">作ったひと：Shun先生／版 <span id="ver"></span></p>
+</footer>
+</div>
+
+<div id="stage" class="screen hide" tabindex="-1" role="dialog" aria-modal="true" aria-label="授業で映す">
+  <div class="bar">
+    <button id="stClose">閉じる</button>
+    <button id="stFull">全画面</button>
+    <button id="stShuffle">並べ替え</button>
+    <button id="stRestart">はじめから</button>
+    <button id="stSpeak" class="hide">🔊 読み上げ</button>
+    <span class="prog" id="stProg"></span>
+  </div>
+  <div class="card" id="stCard"></div>
+  <div class="nav" id="stNav"></div>
+</div>
+
+<p class="stuonly wrap muted stunote">作ったひと：Shun先生。入れた単語と答えは、この端末の外に送りません。AIも使っていません。<span id="stuSrc"></span></p>
+
+<div id="obi" class="screen hide" tabindex="-1" role="dialog" aria-modal="true" aria-label="帯活動">
+  <div class="bar">
+    <button id="obClose">閉じる</button>
+    <button id="obFull">全画面</button>
+    <span class="prog" id="obProg"></span>
+  </div>
+  <div class="card" id="obCard"></div>
+  <div class="score" id="obScore"></div>
+  <div class="nav" id="obNav">
+    <button id="obBack">← 1つ戻る</button>
+    <button id="obPause" class="main">止める</button>
+    <button id="obSkip">とばす →</button>
+  </div>
+</div>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<div id="printArea"></div>
+
+<script>
+var VERSION = "2026-12-25c";
+var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程度）", "status": "draft", "note": "代表の確認（1/4〜1/6）が終わるまでは下書き。確認後に status を final にする。", "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。", "from": "sns/51_A1の100語_下書き.md", "items": [{"no": 1, "w": "family", "m": "家族", "pos": "noun"}, {"no": 2, "w": "mother", "m": "母、お母さん", "pos": "noun"}, {"no": 3, "w": "father", "m": "父、お父さん", "pos": "noun"}, {"no": 4, "w": "brother", "m": "兄、弟", "pos": "noun"}, {"no": 5, "w": "sister", "m": "姉、妹", "pos": "noun"}, {"no": 6, "w": "friend", "m": "友だち", "pos": "noun"}, {"no": 7, "w": "teacher", "m": "先生", "pos": "noun"}, {"no": 8, "w": "student", "m": "生徒、学生", "pos": "noun"}, {"no": 9, "w": "school", "m": "学校", "pos": "noun"}, {"no": 10, "w": "class", "m": "授業、クラス", "pos": "noun"}, {"no": 11, "w": "homework", "m": "宿題", "pos": "noun"}, {"no": 12, "w": "book", "m": "本", "pos": "noun"}, {"no": 13, "w": "bag", "m": "かばん", "pos": "noun"}, {"no": 14, "w": "pen", "m": "ペン", "pos": "noun"}, {"no": 15, "w": "desk", "m": "机", "pos": "noun"}, {"no": 16, "w": "room", "m": "部屋", "pos": "noun"}, {"no": 17, "w": "house", "m": "家（建物）", "pos": "noun"}, {"no": 18, "w": "home", "m": "家、家庭", "pos": "noun"}, {"no": 19, "w": "city", "m": "市、都市", "pos": "noun"}, {"no": 20, "w": "park", "m": "公園", "pos": "noun"}, {"no": 21, "w": "station", "m": "駅", "pos": "noun"}, {"no": 22, "w": "library", "m": "図書館", "pos": "noun"}, {"no": 23, "w": "hospital", "m": "病院", "pos": "noun"}, {"no": 24, "w": "morning", "m": "朝、午前", "pos": "noun"}, {"no": 25, "w": "afternoon", "m": "午後", "pos": "noun"}, {"no": 26, "w": "week", "m": "週", "pos": "noun"}, {"no": 27, "w": "weekend", "m": "週末", "pos": "noun"}, {"no": 28, "w": "birthday", "m": "誕生日", "pos": "noun"}, {"no": 29, "w": "breakfast", "m": "朝ごはん", "pos": "noun"}, {"no": 30, "w": "lunch", "m": "昼ごはん", "pos": "noun"}, {"no": 31, "w": "dinner", "m": "夕ごはん", "pos": "noun"}, {"no": 32, "w": "water", "m": "水", "pos": "noun"}, {"no": 33, "w": "milk", "m": "牛乳", "pos": "noun"}, {"no": 34, "w": "fruit", "m": "果物", "pos": "noun"}, {"no": 35, "w": "dog", "m": "犬", "pos": "noun"}, {"no": 36, "w": "cat", "m": "ねこ", "pos": "noun"}, {"no": 37, "w": "bird", "m": "鳥", "pos": "noun"}, {"no": 38, "w": "flower", "m": "花", "pos": "noun"}, {"no": 39, "w": "tree", "m": "木", "pos": "noun"}, {"no": 40, "w": "river", "m": "川", "pos": "noun"}, {"no": 41, "w": "mountain", "m": "山", "pos": "noun"}, {"no": 42, "w": "music", "m": "音楽", "pos": "noun"}, {"no": 43, "w": "sport", "m": "スポーツ", "pos": "noun"}, {"no": 44, "w": "movie", "m": "映画", "pos": "noun"}, {"no": 45, "w": "picture", "m": "絵、写真", "pos": "noun"}, {"no": 46, "w": "go", "m": "行く", "pos": "verb"}, {"no": 47, "w": "come", "m": "来る", "pos": "verb"}, {"no": 48, "w": "eat", "m": "食べる", "pos": "verb"}, {"no": 49, "w": "drink", "m": "（動）飲む", "pos": "verb"}, {"no": 50, "w": "see", "m": "見える、会う", "pos": "verb"}, {"no": 51, "w": "look", "m": "（動）見る", "pos": "verb"}, {"no": 52, "w": "watch", "m": "（動）（じっと）見る", "pos": "verb"}, {"no": 53, "w": "listen", "m": "聞く", "pos": "verb"}, {"no": 54, "w": "read", "m": "読む", "pos": "verb"}, {"no": 55, "w": "write", "m": "書く", "pos": "verb"}, {"no": 56, "w": "speak", "m": "話す", "pos": "verb"}, {"no": 57, "w": "talk", "m": "話す、しゃべる", "pos": "verb"}, {"no": 58, "w": "play", "m": "（動）（スポーツを）する、遊ぶ", "pos": "verb"}, {"no": 59, "w": "study", "m": "勉強する", "pos": "verb"}, {"no": 60, "w": "learn", "m": "学ぶ、覚える", "pos": "verb"}, {"no": 61, "w": "like", "m": "（動）〜が好きだ", "pos": "verb"}, {"no": 62, "w": "want", "m": "〜がほしい", "pos": "verb"}, {"no": 63, "w": "make", "m": "作る", "pos": "verb"}, {"no": 64, "w": "cook", "m": "（動）料理する", "pos": "verb"}, {"no": 65, "w": "help", "m": "手伝う、助ける", "pos": "verb"}, {"no": 66, "w": "open", "m": "（動）開ける", "pos": "verb"}, {"no": 67, "w": "buy", "m": "買う", "pos": "verb"}, {"no": 68, "w": "walk", "m": "（動）歩く", "pos": "verb"}, {"no": 69, "w": "run", "m": "（動）走る", "pos": "verb"}, {"no": 70, "w": "swim", "m": "（動）泳ぐ", "pos": "verb"}, {"no": 71, "w": "sleep", "m": "眠る、寝る", "pos": "verb"}, {"no": 72, "w": "live", "m": "住む", "pos": "verb"}, {"no": 73, "w": "know", "m": "知っている", "pos": "verb"}, {"no": 74, "w": "big", "m": "大きい", "pos": "adjective"}, {"no": 75, "w": "small", "m": "小さい", "pos": "adjective"}, {"no": 76, "w": "long", "m": "長い", "pos": "adjective"}, {"no": 77, "w": "new", "m": "新しい", "pos": "adjective"}, {"no": 78, "w": "old", "m": "古い、年をとった", "pos": "adjective"}, {"no": 79, "w": "young", "m": "若い", "pos": "adjective"}, {"no": 80, "w": "good", "m": "よい", "pos": "adjective"}, {"no": 81, "w": "happy", "m": "うれしい、幸せな", "pos": "adjective"}, {"no": 82, "w": "sad", "m": "悲しい", "pos": "adjective"}, {"no": 83, "w": "hot", "m": "暑い、熱い", "pos": "adjective"}, {"no": 84, "w": "cold", "m": "（形）寒い、冷たい", "pos": "adjective"}, {"no": 85, "w": "beautiful", "m": "美しい", "pos": "adjective"}, {"no": 86, "w": "busy", "m": "忙しい", "pos": "adjective"}, {"no": 87, "w": "easy", "m": "かんたんな", "pos": "adjective"}, {"no": 88, "w": "difficult", "m": "難しい", "pos": "adjective"}, {"no": 89, "w": "interesting", "m": "おもしろい、興味深い", "pos": "adjective"}, {"no": 90, "w": "tired", "m": "疲れた", "pos": "adjective"}, {"no": 91, "w": "hungry", "m": "おなかがすいた", "pos": "adjective"}, {"no": 92, "w": "always", "m": "いつも", "pos": "adverb"}, {"no": 93, "w": "usually", "m": "ふだんは、たいてい", "pos": "adverb"}, {"no": 94, "w": "often", "m": "よく、しばしば", "pos": "adverb"}, {"no": 95, "w": "very", "m": "とても", "pos": "adverb"}, {"no": 96, "w": "also", "m": "〜も、また", "pos": "adverb"}, {"no": 97, "w": "here", "m": "ここに、ここで", "pos": "adverb"}, {"no": 98, "w": "today", "m": "（副）今日（は）", "pos": "adverb"}, {"no": 99, "w": "tomorrow", "m": "（副）明日（は）", "pos": "adverb"}, {"no": 100, "w": "now", "m": "今", "pos": "adverb"}]}];
+/* 単語テスト＆クイズメーカー — しくみ（画面の中だけで動く。外には何も送らない。AIは使わない） */
+(function (root) {
+  'use strict';
+
+  var JA = /[ぁ-んァ-ヶ一-龠々〆ー]/;
+
+  /* 区切りの見分け。左から順に、行の中にあるものを使う */
+  var SEPS = [
+    { name: 'タブ', re: /\t+/ },
+    { name: '⇔', re: /\s*[⇔↔]\s*/ },
+    { name: '＝', re: /\s*[=＝]\s*/ },
+    { name: '：', re: /\s*[:：]\s*/ },
+    { name: 'カンマ', re: /\s*[,，]\s*/ },
+    { name: '／', re: /\s*[\/／]\s*/ },
+    { name: '-', re: /\s+[-–—]\s+/ }
+  ];
+
+  function splitLine(line) {
+    for (var i = 0; i < SEPS.length; i++) {
+      var m = SEPS[i].re.exec(line);
+      if (m && m.index > 0 && m.index + m[0].length < line.length) {
+        return { a: line.slice(0, m.index).trim(), b: line.slice(m.index + m[0].length).trim(), sep: SEPS[i].name };
+      }
+    }
+    /* 区切りがないとき：「apple りんご」のように、英語のあとに日本語がくる形 */
+    var m2 = /^([A-Za-z][A-Za-z0-9 '’.\-~〜()]*?)\s+([^A-Za-z0-9\s].*)$/.exec(line);
+    if (m2 && JA.test(m2[2])) return { a: m2[1].trim(), b: m2[2].trim(), sep: '空白' };
+    /* 逆：「りんご apple」 */
+    var m3 = /^(\S*[ぁ-んァ-ヶ一-龠々〆ー]\S*)\s+([A-Za-z].*)$/.exec(line);
+    if (m3) return { a: m3[1].trim(), b: m3[2].trim(), sep: '空白' };
+    /* 2つ以上の空白 */
+    var m4 = /^(.+?)\s{2,}(.+)$/.exec(line);
+    if (m4) return { a: m4[1].trim(), b: m4[2].trim(), sep: '空白' };
+    return null;
+  }
+
+  function parse(text) {
+    var items = [], skipped = [], seps = {};
+    String(text).replace(/\r\n?/g, '\n').split('\n').forEach(function (raw, i) {
+      var line = raw.replace(/^[\s　]+|[\s　]+$/g, '').replace(/^\d+[.)．）]\s*/, '');
+      if (!line || /^[#＃]/.test(line)) return;
+      var r = splitLine(line);
+      if (!r || !r.a || !r.b) { skipped.push(i + 1); return; }
+      seps[r.sep] = (seps[r.sep] || 0) + 1;
+      items.push({ a: r.a, b: r.b });
+    });
+    return { items: items, skipped: skipped, seps: seps };
+  }
+
+  /* くり返し同じ並びを作れる乱数（A・Bを作り直せるように） */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, r) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function sameOrder(x, y) {
+    if (x.length !== y.length) return false;
+    for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+    return true;
+  }
+
+  /* 小テストを作る。dir：'ab'（見出し1→2）'ba'（2→1）'mix'（まぜる）
+     返すもの：{ A: [...], B: [...] }。それぞれ { q, ans, dir, idx } */
+  function makeTests(items, opt) {
+    var r = rng(opt.seed || 1);
+    var n = Math.min(opt.count || items.length, items.length);
+    var chosen = shuffle(items.map(function (_, i) { return i; }), r).slice(0, n);
+    var dirs = {};
+    chosen.forEach(function (idx, k) {
+      dirs[idx] = opt.dir === 'mix' ? (r() < 0.5 ? 'ab' : 'ba') : (opt.dir || 'ab');
+    });
+    var orderA = shuffle(chosen, r);
+    var orderB = shuffle(chosen, r);
+    var tries = 0;
+    while (n > 1 && sameOrder(orderA, orderB) && tries++ < 20) orderB = shuffle(chosen, r);
+    var build = function (order) {
+      return order.map(function (idx) {
+        var it = items[idx], d = dirs[idx];
+        return { idx: idx, dir: d, q: d === 'ab' ? it.a : it.b, ans: d === 'ab' ? it.b : it.a };
+      });
+    };
+    return { A: build(orderA), B: build(orderB) };
+  }
+
+  function norm(s) { return String(s).replace(/[\s　]+/g, ' ').trim().toLowerCase(); }
+
+  /* 4択の選択肢。field は 'a' か 'b'。同じ答えが2つ出ないようにする */
+  function choices(items, idx, field, r, k) {
+    k = k || 4;
+    var correct = items[idx][field];
+    var seen = {}; seen[norm(correct)] = true;
+    var pool = [];
+    shuffle(items.map(function (_, i) { return i; }), r).forEach(function (i) {
+      var v = items[i][field], key = norm(v);
+      if (i === idx || seen[key]) return;
+      seen[key] = true; pool.push(v);
+    });
+    var list = [correct].concat(pool.slice(0, k - 1));
+    return shuffle(list, r);
+  }
+
+  function uniqueCount(items, field) {
+    var s = {};
+    items.forEach(function (it) { s[norm(it[field])] = true; });
+    return Object.keys(s).length;
+  }
+
+  /* スペルのヒント。level：0 なし／1 文字数／2 文字数と最初の文字 */
+  function hint(word, level) {
+    if (!level) return '';
+    var parts = String(word).trim().split(/\s+/);
+    var shown = parts.map(function (w) {
+      var out = [], first = true;
+      for (var i = 0; i < w.length; i++) {
+        var c = w.charAt(i);
+        if (/[A-Za-z]/.test(c)) { out.push(level === 2 && first ? c : '_'); first = false; }
+        else out.push(c);
+      }
+      return out.join(' ');
+    });
+    var counts = parts.map(function (w) { return w.replace(/[^A-Za-z]/g, '').length; }).filter(function (x) { return x; });
+    return shown.join('　') + '（' + counts.join('・') + '文字）';
+  }
+
+  function isEnglish(s) {
+    s = String(s);
+    return !JA.test(s) && /[A-Za-z]/.test(s);
+  }
+
+  /* レベルの一覧から選ぶ。pos：しぼる品詞の配列（空ならすべて）、count：数、seed：乱数 */
+  function pickWords(list, opt) {
+    var pos = opt.pos || [];
+    var pool = list.filter(function (it) { return !pos.length || pos.indexOf(it.pos) >= 0; });
+    var r = rng(opt.seed || 1);
+    var n = Math.min(opt.count || pool.length, pool.length);
+    return shuffle(pool, r).slice(0, n);
+  }
+
+
+  /* ===== ファイルの読み込み（外のライブラリを使わない） ===== */
+
+  /* 文字コード：まず UTF-8。だめなら Shift_JIS（Excel で保存した CSV） */
+  function decodeText(bytes) {
+    var u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    var t;
+    try { t = new TextDecoder('utf-8', { fatal: true }).decode(u8); }
+    catch (e) { t = new TextDecoder('shift_jis').decode(u8); }
+    return t.replace(/^\uFEFF/, '');
+  }
+
+  /* CSV・TSV を行と列に分ける（"..." でかこまれた中のカンマ・改行も読む） */
+  function parseDelimited(text, delim) {
+    text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    if (!delim) {
+      var head = text.split('\n').slice(0, 5).join('\n');
+      delim = head.indexOf('\t') >= 0 ? '\t' : ',';
+    }
+    var rows = [], row = [], cell = '', q = false, line = 1, start = 1;
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else q = false; }
+        else { if (c === '\n') line++; cell += c; }
+      } else if (c === '"' && cell === '') { q = true; }
+      else if (c === delim) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push({ n: start, cells: row }); row = []; cell = ''; line++; start = line; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push({ n: start, cells: row }); }
+    return rows;
+  }
+
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+
+  function canReadXlsx() {
+    if (typeof DecompressionStream === 'undefined') return false;
+    try { new DecompressionStream('deflate-raw'); return true; } catch (e) { return false; }
+  }
+
+  function inflateRaw(u8) {
+    var ds = new DecompressionStream('deflate-raw');
+    return new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
+  }
+
+  /* zip の中のファイル名の一覧と、読むための関数 */
+  function unzip(buf) {
+    var b = new Uint8Array(buf);
+    var eocd = -1;
+    for (var i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
+      if (u32(b, i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('zip ではありません');
+    var count = u16(b, eocd + 10), off = u32(b, eocd + 16), files = {};
+    for (var k = 0; k < count; k++) {
+      if (u32(b, off) !== 0x02014b50) throw new Error('zip がこわれています');
+      var method = u16(b, off + 10), csize = u32(b, off + 20), nlen = u16(b, off + 28), xlen = u16(b, off + 30), clen = u16(b, off + 32), lho = u32(b, off + 42);
+      var name = new TextDecoder('utf-8').decode(b.subarray(off + 46, off + 46 + nlen));
+      files[name] = { method: method, csize: csize, lho: lho };
+      off += 46 + nlen + xlen + clen;
+    }
+    function read(name) {
+      var f = files[name];
+      if (!f) return Promise.resolve(null);
+      var p = f.lho;
+      var start = p + 30 + u16(b, p + 26) + u16(b, p + 28);
+      var data = b.subarray(start, start + f.csize);
+      var done = f.method === 0 ? Promise.resolve(data) : f.method === 8 ? inflateRaw(data) : Promise.reject(new Error('読めない圧縮の形です'));
+      return done.then(function (u) { return new TextDecoder('utf-8').decode(u); });
+    }
+    return { names: Object.keys(files), read: read };
+  }
+
+  function xmlText(s) {
+    return String(s).replace(/&(#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);/g, function (m, e) {
+      if (e === 'lt') return '<'; if (e === 'gt') return '>'; if (e === 'amp') return '&'; if (e === 'quot') return '"'; if (e === 'apos') return "'";
+      return String.fromCodePoint(e.charAt(1) === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    });
+  }
+  function attr(s, name) { var m = new RegExp('\\b' + name + '="([^"]*)"').exec(s); return m ? xmlText(m[1]) : ''; }
+  function texts(s) {
+    /* ふりがな（rPh）は読まない */
+    s = s.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+    var out = '', re = /<t\b[^>]*>([\s\S]*?)<\/t>/g, m;
+    while ((m = re.exec(s)) !== null) out += xmlText(m[1]);
+    return out;
+  }
+  function colIndex(ref) {
+    var m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1;
+    var n = 0; for (var i = 0; i < m[1].length; i++) n = n * 26 + (m[1].charCodeAt(i) - 64);
+    return n - 1;
+  }
+
+  /* .xlsx を読む。返すもの：[{ name, rows: [{ n: 行の番号, cells: [...] }] }] */
+  function readXlsx(buf) {
+    var z;
+    try { z = unzip(buf); } catch (e) { return Promise.reject(e); }
+    return Promise.all([z.read('xl/workbook.xml'), z.read('xl/_rels/workbook.xml.rels'), z.read('xl/sharedStrings.xml')]).then(function (r) {
+      if (!r[0]) throw new Error('Excel のファイルではないようです');
+      var rels = {}, m, re = /<Relationship\b([^>]*)\/?>/g;
+      while ((m = re.exec(r[1] || '')) !== null) rels[attr(m[1], 'Id')] = attr(m[1], 'Target');
+      var ss = [], re2 = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+      while ((m = re2.exec(r[2] || '')) !== null) ss.push(texts(m[1]));
+      var sheets = [], re3 = /<sheet\b([^>]*)\/?>/g;
+      while ((m = re3.exec(r[0])) !== null) {
+        var t = rels[attr(m[1], 'r:id')] || '';
+        t = t.charAt(0) === '/' ? t.slice(1) : 'xl/' + t;
+        sheets.push({ name: attr(m[1], 'name'), path: t });
+      }
+      return Promise.all(sheets.map(function (sh) { return z.read(sh.path); })).then(function (xs) {
+        return sheets.map(function (sh, i) {
+          var rows = [], rr = /<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g, rm, auto = 0;
+          while ((rm = rr.exec(xs[i] || '')) !== null) {
+            var n = Number(attr(rm[1], 'r')) || auto + 1; auto = n;
+            var cells = [], cr = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, cm, ci = -1;
+            while ((cm = cr.exec(rm[2] || '')) !== null) {
+              var ref = attr(cm[1], 'r'), ty = attr(cm[1], 't'), inner = cm[2] || '';
+              ci = ref ? colIndex(ref) : ci + 1;
+              var v = /<v>([\s\S]*?)<\/v>/.exec(inner), val = '';
+              if (ty === 's') val = v ? (ss[Number(v[1])] || '') : '';
+              else if (ty === 'inlineStr') val = texts(inner);
+              else val = v ? xmlText(v[1]) : '';
+              cells[ci] = val;
+            }
+            for (var k = 0; k < cells.length; k++) if (cells[k] === undefined) cells[k] = '';
+            rows.push({ n: n, cells: cells });
+          }
+          return { name: sh.name, rows: rows };
+        });
+      });
+    });
+  }
+
+  var HEADER = /^(英語|日本語|英単語|単語|意味|訳|用語|説明|語|word|words|english|japanese|meaning|term|definition)$/i;
+  function looksHeader(row, a, b) {
+    if (!row) return false;
+    return HEADER.test(String(row.cells[a] || '').trim()) || HEADER.test(String(row.cells[b] || '').trim());
+  }
+
+  /* 行と列から単語の組を作る。空の行はとばす。片方だけの行は skipped に行の番号を入れる */
+  function rowsToItems(rows, a, b, skipHeader) {
+    var items = [], skipped = [];
+    rows.forEach(function (r, i) {
+      if (i === 0 && skipHeader) return;
+      var x = String(r.cells[a] == null ? '' : r.cells[a]).trim(), y = String(r.cells[b] == null ? '' : r.cells[b]).trim();
+      var any = r.cells.some(function (c) { return String(c).trim() !== ''; });
+      if (!any) return;
+      if (!x || !y) { skipped.push(r.n); return; }
+      items.push({ a: x.replace(/\s*\n\s*/g, ' '), b: y.replace(/\s*\n\s*/g, ' ') });
+    });
+    return { items: items, skipped: skipped };
+  }
+
+  function maxCols(rows) { return rows.reduce(function (m, r) { return Math.max(m, r.cells.length); }, 0); }
+
+
+  /* ===== 帯活動 ===== */
+  /* 出す問題を選ぶ。count が単語より多いときは、全部を1回ずつ */
+  function obiDeck(items, o) {
+    var r = rng(o.seed || 1);
+    var idx = shuffle(items.map(function (_, i) { return i; }), r).slice(0, Math.min(o.count || items.length, items.length));
+    return idx.map(function (i) { return { idx: i, dir: o.dir === 'mix' ? (r() < 0.5 ? 'ab' : 'ba') : (o.dir || 'ab') }; });
+  }
+  /* チームの順位。同じ点は同じ順位 */
+  function rankTeams(teams) {
+    var list = teams.map(function (t, i) { return { name: t.name, pt: t.pt, i: i }; });
+    list.sort(function (x, y) { return y.pt - x.pt || x.i - y.i; });
+    list.forEach(function (t, k) { t.place = k && t.pt === list[k - 1].pt ? list[k - 1].place : k + 1; });
+    return list;
+  }
+  /* 答えを見せる時間（ミリ秒） */
+  function showMs(sec) { return sec <= 3 ? 2000 : sec <= 5 ? 3000 : 4000; }
+
+  var api = { obiDeck: obiDeck, rankTeams: rankTeams, showMs: showMs, decodeText: decodeText, parseDelimited: parseDelimited, readXlsx: readXlsx, canReadXlsx: canReadXlsx, rowsToItems: rowsToItems, looksHeader: looksHeader, maxCols: maxCols, colIndex: colIndex, pickWords: pickWords, parse: parse, rng: rng, shuffle: shuffle, makeTests: makeTests, choices: choices, uniqueCount: uniqueCount, hint: hint, isEnglish: isEnglish, splitLine: splitLine };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tango = api;
+})(this);
+
+/* 画面の動き。入れた単語は、どこにも送らない */
+(function () {
+  'use strict';
+  /* 生徒用のファイルを作るため、開いたときのページをそのまま覚えておく（外には送らない） */
+  var PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  var T = window.Tango;
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'tango.v1';
+  var SAMPLE = [
+    'apple, りんご', 'book, 本', 'desk, 机', 'dog, 犬', 'cat, ねこ', 'school, 学校',
+    'teacher, 先生', 'friend, 友だち', 'family, 家族', 'morning, 朝', 'night, 夜', 'water, 水',
+    'music, 音楽', 'river, 川', 'mountain, 山', 'library, 図書館', 'breakfast, 朝ごはん', 'every day, 毎日',
+    'get up, 起きる', 'play, （スポーツを）する', 'like, 〜が好きだ', 'study, 勉強する', 'usually, ふだんは', 'beautiful, 美しい'
+  ].join('\n');
+
+  var PRE = null; /* 生徒用のファイルに入っている一覧 */
+  try { var pe = document.getElementById('preset'); if (pe) PRE = JSON.parse(pe.getAttribute('data-p')); } catch (e) { PRE = null; }
+  var items = [];
+  var fromLevel = null; /* レベルの一覧から選んだときの出典 */
+  var seed = (Date.now() % 100000) + 1;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function labA() { return $('labA').value.trim() || '左'; }
+  function labB() { return $('labB').value.trim() || '右'; }
+
+  /* 保存は「この端末に一覧を残す」を選んだときだけ */
+  function save() {
+    if (PRE) return;
+    try {
+      if ($('keep').checked) localStorage.setItem(KEY, JSON.stringify({ text: $('src').value, labA: $('labA').value, labB: $('labB').value, fromLevel: fromLevel }));
+      else localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s) { $('src').value = s.text || ''; $('labA').value = s.labA || '英語'; $('labB').value = s.labB || '日本語'; $('keep').checked = true; fromLevel = s.fromLevel || null; }
+    } catch (e) {}
+  }
+
+  function updateLabels() {
+    var a = esc(labA()), b = esc(labB());
+    ['dir', 'sDir', 'oDir'].forEach(function (id) {
+      var o = $(id).options; o[0].innerHTML = a + '→' + b; o[1].innerHTML = b + '→' + a;
+    });
+  }
+
+  function update() {
+    var r = T.parse($('src').value);
+    items = r.items;
+    var msg = items.length ? items.length + '語を読みこみました。' : 'まだ単語がありません。';
+    if (r.skipped.length) msg += '　読めなかった行：' + r.skipped.slice(0, 8).join('・') + '行目' + (r.skipped.length > 8 ? 'ほか' : '') + '（区切りを入れてください）';
+    $('parsed').textContent = msg;
+    var has = items.length > 0;
+    ['print', 'reshuffle', 'openCards', 'openObi', 'makeStu'].forEach(function (id) { $(id).disabled = !has; });
+    $('openQuiz').disabled = items.length < 2;
+    $('msgStage').textContent = has && T.uniqueCount(items, 'a') < 4 ? '単語が4つより少ないので、4択クイズの選択肢は少なくなります。' : '';
+    if (items.length === 1) $('msgStage').textContent = '4択クイズは、単語が2つ以上いります。';
+    renderTests();
+    save();
+  }
+
+  /* 印刷用の紙 */
+  function sheetHTML(list, tag, isKey, page, pages, total) {
+    var o = opts();
+    var h = '<div class="sheet' + (isKey ? ' key' : '') + '">';
+    h += '<div class="top"><div class="ttl">' + esc(o.title) + (isKey ? '<small>答え</small>' : '') +
+      (pages > 1 ? '<small>（' + page + '／' + pages + '）</small>' : '') + '</div>' + (tag ? '<div class="tag">' + tag + '</div>' : '') + '</div>';
+    if (!isKey && (o.fName || o.fDate || o.fScore)) {
+      h += '<div class="fields">' + (o.fDate ? '<span>日付　　月　　日</span>' : '') + (o.fName ? '<span class="name">名前</span>' : '') +
+        (o.fScore ? '<span>点数　　　／' + total + '</span>' : '') + '</div>';
+    }
+    var rows = list.length > 12 ? Math.ceil(list.length / 2) : list.length;
+    var avail = isKey || !(o.fName || o.fDate || o.fScore) ? 232 : 222;
+    var rowh = Math.max(9.2, Math.min(16, avail / Math.max(rows, 1) - 2));
+    h += '<ol class="' + (list.length > 12 ? 'cols' : '') + '" style="--rowh:' + rowh.toFixed(1) + 'mm">';
+    list.forEach(function (it) {
+      var hint = (!isKey && o.hint && T.isEnglish(it.ans)) ? '<span class="h">' + esc(T.hint(it.ans, o.hint)) + '</span>' : '';
+      h += '<li><span class="n">' + it.no + '</span><span class="q">' + esc(it.q) + '</span><span class="a">' + (isKey ? esc(it.ans) : hint) + '</span></li>';
+    });
+    h += '</ol>';
+    if (page === pages) h += '<div class="foot">作成：単語テスト＆クイズメーカー' + (fromLevel ? '<br>' + esc(fromLevel) : '') + '</div>';
+    return h + '</div>';
+  }
+
+  function opts() {
+    return {
+      title: $('title').value.trim() || '単語テスト', dir: $('dir').value, count: Number($('count').value) || 0,
+      hint: Number($('hint').value), ab2: $('ab2').checked, fName: $('fName').checked, fDate: $('fDate').checked,
+      fScore: $('fScore').checked, key: $('key').checked
+    };
+  }
+
+  function renderTests() {
+    if (!items.length) { $('preview').innerHTML = ''; $('printArea').innerHTML = ''; return; }
+    var o = opts();
+    var t = T.makeTests(items, { dir: o.dir, count: o.count, seed: seed });
+    var per = o.hint ? 36 : 50;
+    var sets = o.ab2 ? [['A', t.A], ['B', t.B]] : [['', t.A]];
+    var html = '';
+    var pagesOf = function (list) {
+      var out = [];
+      for (var i = 0; i < list.length; i += per) out.push(list.slice(i, i + per));
+      return out;
+    };
+    var numbered = sets.map(function (s) { return [s[0], s[1].map(function (it, i) { it.no = i + 1; return it; })]; });
+    numbered.forEach(function (s) {
+      var ps = pagesOf(s[1]);
+      ps.forEach(function (p, i) { html += sheetHTML(p, s[0], false, i + 1, ps.length, s[1].length); });
+    });
+    if (o.key) numbered.forEach(function (s) {
+      var ps = pagesOf(s[1]);
+      ps.forEach(function (p, i) { html += sheetHTML(p, s[0], true, i + 1, ps.length, s[1].length); });
+    });
+    $('printArea').innerHTML = html;
+    var pv = $('preview');
+    pv.innerHTML = '';
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    Array.prototype.slice.call(tmp.children).forEach(function (sh) {
+      var box = document.createElement('div'); box.className = 'sheetbox'; box.appendChild(sh); pv.appendChild(box);
+    });
+    fit();
+    $('msgTest').textContent = (o.ab2 ? 'A・Bの2種類' : '1種類') + '、' + t.A.length + '問のテストを作りました。' + (o.key ? '答えのページもつきます。' : '');
+  }
+
+  function fit() {
+    var pv = $('preview'); if (!pv.firstChild) return;
+    var w = pv.clientWidth - 20;
+    if (w > 700) w = (w - 12) / 2; /* 広い画面では2枚ずつ並べる */
+    Array.prototype.forEach.call(pv.querySelectorAll('.sheetbox'), function (box) {
+      var sh = box.firstChild; sh.style.transform = '';
+      var sw = sh.offsetWidth, shh = sh.offsetHeight;
+      var s = Math.min(1, w / sw);
+      sh.style.transform = 'scale(' + s + ')'; sh.style.transformOrigin = 'top left';
+      box.style.width = (sw * s) + 'px'; box.style.height = (shh * s) + 'px';
+    });
+  }
+
+  /* 授業で映す */
+  var st = { mode: '', deck: [], pos: 0, shown: false, answered: false, score: 0, combo: 0, best: 0, opts: [], r: T.rng(seed), drawn: '' };
+
+  /* ===== 動き（「動きを減らす」設定のときは出さない） ===== */
+  var TEAMC = ['#e11d48', '#2563eb', '#15803d', '#f59e0b'];
+  function calm() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function confetti(n, colors) {
+    if (calm()) return;
+    var fx = $('fx'), made = [], cs = colors || ['#a3e635', '#22d3ee', '#f472b6', '#fbbf24', '#a78bfa', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement('i');
+      e.style.left = (Math.random() * 100) + 'vw';
+      e.style.background = cs[i % cs.length];
+      e.style.setProperty('--x', ((Math.random() - .5) * 40) + 'vw');
+      e.style.setProperty('--r', ((Math.random() - .5) * 1440) + 'deg');
+      e.style.setProperty('--t', (1.2 + Math.random() * 1.1) + 's');
+      e.style.setProperty('--dl', (Math.random() * .35) + 's');
+      if (i % 3 === 0) { e.style.width = '10px'; e.style.height = '10px'; e.style.borderRadius = '50%'; }
+      fx.appendChild(e); made.push(e);
+    }
+    setTimeout(function () { made.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); }); }, 3200);
+  }
+  function stars(rate) { return rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : rate >= 0.4 ? 1 : 0; }
+  var PRAISE = ['もう1回やってみよう！', 'いい調子！', 'よくできた！', 'パーフェクト級！'];
+  function starsHTML(k) { var h = '<div class="stars" role="img" aria-label="星 ' + k + ' / 3">'; for (var i = 0; i < 3; i++) h += '<span class="' + (i < k ? 'on' : '') + '">★</span>'; return h + '</div>'; }
+  var voice = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    /* 端末の中だけで動く声（localService）だけを使う。外に送る声は使わない */
+    var en = vs.filter(function (v) { return v.localService && /^en/i.test(v.lang); });
+    voice = en.filter(function (v) { return /en[-_]US/i.test(v.lang); })[0] || en[0] || null;
+  }
+  if ('speechSynthesis' in window) {
+    pickVoice();
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+  }
+
+  function makeDeck() {
+    var d = $('sDir').value;
+    st.deck = T.shuffle(items.map(function (_, i) {
+      return { idx: i, dir: d === 'mix' ? (st.r() < 0.5 ? 'ab' : 'ba') : d };
+    }), st.r);
+    st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = '';
+  }
+  function cur() { var c = st.deck[st.pos]; var it = items[c.idx]; return { q: c.dir === 'ab' ? it.a : it.b, ans: c.dir === 'ab' ? it.b : it.a, field: c.dir === 'ab' ? 'b' : 'a', idx: c.idx }; }
+
+  function openStage(mode) {
+    st.mode = mode; st.r = T.rng(seed + 7);
+    makeDeck();
+    $('stage').classList.remove('hide');
+    document.body.style.overflow = 'hidden';
+    var el = $('stage');
+    $('stFull').classList.toggle('hide', !(el.requestFullscreen || el.webkitRequestFullscreen));
+    draw();
+    el.focus();
+  }
+  function closeStage() {
+    $('stage').classList.add('hide'); document.body.style.overflow = '';
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function speakText() {
+    if (st.pos >= st.deck.length) return '';
+    var c = cur();
+    if (T.isEnglish(c.q)) return c.q;
+    if ((st.shown || st.answered) && T.isEnglish(c.ans)) return c.ans;
+    return '';
+  }
+  function updateSpeak() { $('stSpeak').classList.toggle('hide', !(voice && speakText())); }
+  function speak() {
+    var t = speakText(); if (!voice || !t) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  function draw() {
+    var card = $('stCard'), nav = $('stNav');
+    if (st.pos >= st.deck.length) {
+      $('stProg').textContent = '';
+      if (st.mode === 'quiz') {
+        var k = stars(st.score / st.deck.length);
+        card.innerHTML = starsHTML(k) + '<div class="praise reveal">' + PRAISE[k] + '</div>' +
+          '<div class="score-line">' + st.deck.length + '問中 ' + st.score + '問 正解</div>' +
+          (st.best >= 2 ? '<div class="tip">さいこう ' + st.best + '問 連続正解</div>' : '') + '<div class="tip">記録は残りません</div>';
+        if (k >= 2) setTimeout(function () { confetti(k === 3 ? 140 : 70); }, 600);
+      } else card.innerHTML = '<div class="big enter">おわり</div><div class="tip">' + st.deck.length + '枚 見ました。記録は残りません</div>';
+      nav.innerHTML = '<button class="main" data-act="restart">もう一度</button><button data-act="close">閉じる</button>';
+      st.drawn = 'end';
+      updateSpeak(); return;
+    }
+    var c = cur(), key = st.mode + st.pos, fresh = st.drawn !== key, freshAns = st.drawn !== key + 'a';
+    $('stProg').textContent = (st.pos + 1) + ' / ' + st.deck.length + (st.mode === 'quiz' ? '　正解 ' + st.score : '');
+    if (st.mode === 'cards') {
+      card.innerHTML = '<div class="big' + (fresh && !st.shown ? ' enter' : '') + '">' + esc(c.q) + '</div><div class="ans' + (st.shown && freshAns ? ' reveal' : '') + '">' + (st.shown ? esc(c.ans) : '') + '</div>' +
+        '<div class="tip">' + (st.shown ? 'タップ・スペースで次へ' : 'タップ・スペースで答え') + '</div>';
+      nav.innerHTML = '<button data-act="prev"' + (st.pos ? '' : ' disabled') + '>← 前へ</button>' +
+        '<button class="main" data-act="go">' + (st.shown ? '次へ →' : '答えを見る') + '</button>';
+      st.drawn = st.shown ? key + 'a' : key;
+    } else {
+      if (!st.answered) st.opts = T.choices(items, c.idx, c.field, st.r, 4);
+      var h = '<div class="big' + (fresh ? ' enter' : '') + '">' + esc(c.q) + '</div><div class="opts" role="group" aria-label="選択肢">';
+      st.opts.forEach(function (o, i) {
+        var cls = '';
+        if (st.answered) { if (o === c.ans) cls = 'right'; else if (i === st.picked) cls = 'wrong'; }
+        h += '<button class="' + cls + '" data-pick="' + i + '"' + (st.answered ? ' disabled' : '') + '><span class="k">' + (cls === 'right' ? '⭕' : cls === 'wrong' ? '✕' : (i + 1)) + '</span>' + esc(o) + '</button>';
+      });
+      var ok = st.answered && st.opts[st.picked] === c.ans;
+      h += '</div><div class="fb ' + (st.answered ? (ok ? 'good' : 'bad') : '') + '" aria-live="polite">' + (st.answered ? (ok ? '⭕ 正解！' + (st.combo >= 2 ? ' <span class="combo">' + st.combo + '連続！</span>' : '') : '✕ 正解は「' + esc(c.ans) + '」') : '') + '</div>';
+      card.innerHTML = h;
+      nav.innerHTML = st.answered ? '<button class="main" data-act="go">次へ →</button>' : '';
+      st.drawn = key;
+    }
+    updateSpeak();
+  }
+
+  function go() {
+    if (st.pos >= st.deck.length) return;
+    if (st.mode === 'cards') {
+      if (!st.shown) st.shown = true; else { st.pos++; st.shown = false; }
+    } else {
+      if (!st.answered) return;
+      st.pos++; st.answered = false;
+    }
+    draw();
+  }
+  function pick(i) {
+    if (st.mode !== 'quiz' || st.answered || st.pos >= st.deck.length || i >= st.opts.length) return;
+    st.picked = i; st.answered = true;
+    if (st.opts[i] === cur().ans) {
+      st.score++; st.combo++; if (st.combo > st.best) st.best = st.combo;
+      confetti(st.combo >= 5 ? 28 : 14);
+    } else st.combo = 0;
+    draw();
+  }
+
+  /* レベルで選ぶ */
+  function levelById(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return null; }
+  function initLevels() {
+    LEVELS.forEach(function (L) {
+      var o = document.createElement('option'); o.value = L.id;
+      o.textContent = L.label + (L.status === 'draft' ? '（下書き）' : '');
+      $('level').appendChild(o);
+    });
+    $('srcNote').textContent = LEVELS.map(function (L) { return L.source; }).join(' ');
+  }
+  function showLevel() {
+    var L = levelById($('level').value);
+    $('levelBox').classList.toggle('hide', !L);
+    if (L) $('levelNote').textContent = L.items.length + '語から選びます。' + (L.status === 'draft' ? '日本語の意味は、まだ確かめている途中の下書きです。' : '');
+  }
+  function pickLevel() {
+    var L = levelById($('level').value); if (!L) return;
+    var pos = Array.prototype.filter.call(document.querySelectorAll('.lpos'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!pos.length) { $('lmsg').textContent = '品詞を1つ以上選んでください。'; return; }
+    var list = T.pickWords(L.items, { pos: pos, count: Number($('lcount').value), seed: Date.now() % 1000000 + 1 });
+    $('src').value = list.map(function (it) { return it.w + ', ' + it.m; }).join('\n');
+    $('labA').value = '英語'; $('labB').value = '日本語';
+    fromLevel = L.source;
+    $('lmsg').textContent = list.length + '語を入れました。下の一覧は、自由に直せます。';
+    updateLabels(); update();
+  }
+
+  /* ===== ファイルの読み込み（ファイルは外に送らない） ===== */
+  var imp = { sheets: [], si: 0 };
+  function colName(i) { var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function impRows() { return (imp.sheets[imp.si] || { rows: [] }).rows; }
+  function impFill() {
+    var rows = impRows(), n = Math.max(2, T.maxCols(rows));
+    var first = rows.filter(function (r) { return r.cells.some(function (c) { return String(c).trim(); }); });
+    var sample = first[$('impHead').checked ? 1 : 0] || first[0] || { cells: [] };
+    ['impA', 'impB'].forEach(function (id, k) {
+      var sel = $(id), keep = sel.value;
+      sel.innerHTML = '';
+      for (var i = 0; i < n; i++) {
+        var o = document.createElement('option'); o.value = i;
+        var v = String(sample.cells[i] || '').slice(0, 16);
+        o.textContent = colName(i) + '列' + (v ? '（' + v + '）' : '');
+        sel.appendChild(o);
+      }
+      sel.value = keep !== '' && Number(keep) < n ? keep : String(k);
+    });
+    impView();
+  }
+  function impView() {
+    var rows = impRows().slice(0, 4), a = Number($('impA').value), b = Number($('impB').value);
+    var h = '<table><tr><th style="width:4em">行</th><th>左（' + esc(colName(a)) + '列）</th><th>右（' + esc(colName(b)) + '列）</th></tr>';
+    rows.forEach(function (r, k) {
+      var skip = k === 0 && $('impHead').checked;
+      h += '<tr' + (skip ? ' style="opacity:.5;text-decoration:line-through"' : '') + '><td>' + r.n + '</td><td>' + esc(r.cells[a] || '') + '</td><td>' + esc(r.cells[b] || '') + '</td></tr>';
+    });
+    $('impView').innerHTML = h + '</table>';
+  }
+  function impShow(sheets, name) {
+    imp.sheets = sheets.filter(function (s) { return s.rows.length; });
+    if (!imp.sheets.length) { $('impMsg').textContent = '「' + name + '」に、読める行がありませんでした。'; $('imp').classList.add('hide'); return; }
+    imp.si = 0;
+    var sel = $('impSheet'); sel.innerHTML = '';
+    imp.sheets.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s.name; sel.appendChild(o); });
+    $('impSheetBox').classList.toggle('hide', imp.sheets.length < 2);
+    $('impA').value = ''; $('impB').value = '';
+    $('impHead').checked = T.looksHeader(impRows()[0], 0, 1);
+    impFill();
+    $('imp').classList.remove('hide');
+    $('impMsg').textContent = '「' + name + '」を開きました。列を選んで「一覧に入れる」を押してください。' + (imp.sheets.length > 1 ? 'シートが' + imp.sheets.length + 'つあります。' : '');
+  }
+  function impGo() {
+    var a = Number($('impA').value), b = Number($('impB').value), rows = impRows();
+    if (a === b) { $('impMsg').textContent = '左と右に、ちがう列を選んでください。'; return; }
+    var r = T.rowsToItems(rows, a, b, $('impHead').checked);
+    if (!r.items.length) { $('impMsg').textContent = 'この列には、単語の組がありませんでした。列を選びなおしてください。'; return; }
+    if ($('impHead').checked && rows[0]) {
+      var ha = String(rows[0].cells[a] || '').trim(), hb = String(rows[0].cells[b] || '').trim();
+      if (ha && hb && ha.length <= 10 && hb.length <= 10) { $('labA').value = ha; $('labB').value = hb; }
+    }
+    $('src').value = r.items.map(function (it) { return it.a.replace(/\t/g, ' ') + '\t' + it.b.replace(/\t/g, ' '); }).join('\n');
+    fromLevel = null;
+    $('imp').classList.add('hide');
+    $('impMsg').textContent = r.items.length + '語を一覧に入れました。下の一覧で直せます。' +
+      (r.skipped.length ? '読めなかった行（片方が空）：' + r.skipped.slice(0, 10).join('・') + '行目' + (r.skipped.length > 10 ? 'ほか' + (r.skipped.length - 10) + '行' : '') : '');
+    updateLabels(); update();
+  }
+  function readFile(f) {
+    if (!f) return;
+    var name = f.name || 'ファイル', ext = (/\.([a-z0-9]+)$/i.exec(name) || [])[1];
+    ext = ext ? ext.toLowerCase() : '';
+    $('imp').classList.add('hide');
+    if (f.size > 5 * 1024 * 1024) { $('impMsg').textContent = 'ファイルが大きすぎます（5MBまで）。'; return; }
+    if (ext === 'xls') { $('impMsg').textContent = '古い形の Excel（.xls）は読めません。Excel で「.xlsx」か「CSV UTF-8」で保存しなおしてください。'; return; }
+    if (['xlsx', 'csv', 'tsv', 'txt'].indexOf(ext) < 0) { $('impMsg').textContent = '読めるのは .xlsx・.csv・.tsv・.txt です。'; return; }
+    if (ext === 'xlsx' && !T.canReadXlsx()) { $('impMsg').textContent = 'このブラウザでは Excel のファイルを直接読めません。Excel で「CSV」で保存して読み込んでください。'; return; }
+    $('impMsg').textContent = '読んでいます…';
+    var rd = new FileReader();
+    rd.onerror = function () { $('impMsg').textContent = 'ファイルを開けませんでした。'; };
+    rd.onload = function () {
+      var buf = rd.result;
+      if (ext === 'xlsx') {
+        T.readXlsx(buf).then(function (sh) { impShow(sh, name); }, function () {
+          $('impMsg').textContent = 'この Excel のファイルは読めませんでした。Excel で「CSV」で保存して読み込んでください。';
+        });
+        return;
+      }
+      var text = T.decodeText(buf);
+      if (ext === 'txt' && text.indexOf('\t') < 0) { /* ふつうの文：そのまま一覧に入れる */
+        $('src').value = text.replace(/\r\n?/g, '\n').trim(); fromLevel = null;
+        $('impMsg').textContent = '「' + name + '」を一覧に入れました。'; update(); return;
+      }
+      impShow([{ name: name, rows: T.parseDelimited(text, ext === 'csv' ? ',' : '\t') }], name);
+    };
+    rd.readAsArrayBuffer(f);
+  }
+
+  /* ===== 帯活動 ===== */
+  var ob = { deck: [], pos: 0, phase: 'ask', left: 0, total: 0, paused: false, timer: 0, last: 0, type: 'card', sec: 5, teams: [], hist: [], opts: [], r: T.rng(seed + 11), bump: -1, drawn: '' };
+  function obCur() { var c = ob.deck[ob.pos], it = items[c.idx]; return { q: c.dir === 'ab' ? it.a : it.b, ans: c.dir === 'ab' ? it.b : it.a, field: c.dir === 'ab' ? 'b' : 'a', idx: c.idx }; }
+  function obSay(t) { if ($('oSpeak').checked && voice && T.isEnglish(t)) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9; window.speechSynthesis.speak(u); } }
+  function obAsk() {
+    ob.phase = 'ask'; ob.total = ob.left = ob.sec * 1000;
+    if (ob.pos < ob.deck.length) {
+      var c = obCur();
+      if (ob.type === 'quiz') ob.opts = T.choices(items, c.idx, c.field, ob.r, 4);
+      obDraw(); obSay(c.q);
+    } else obEnd();
+  }
+  function obReveal() {
+    var c = obCur();
+    if (ob.type === 'team') { ob.phase = 'judge'; ob.left = 0; ob.total = 0; }
+    else { ob.phase = 'show'; ob.total = ob.left = T.showMs(ob.sec); }
+    obDraw(); obSay(c.ans);
+  }
+  function obNext() { ob.pos++; obAsk(); }
+  function obEnd() { ob.phase = 'end'; ob.pos = ob.deck.length; obDraw(); }
+  function obTick() {
+    var now = performance.now(), dt = now - ob.last; ob.last = now;
+    if (ob.paused || !ob.total || ob.phase === 'end') return;
+    ob.left -= dt;
+    if (ob.left <= 0) {
+      if (ob.phase === 'ask') obReveal();
+      else if (ob.phase === 'show' || ob.phase === 'judge') obNext();
+      return;
+    }
+    var cd = $('obCd'), bar = $('obBar');
+    if (cd && ob.phase === 'ask') {
+      var nsec = String(Math.ceil(ob.left / 1000));
+      if (cd.textContent !== nsec) {
+        cd.textContent = nsec; cd.classList.toggle('hot', Number(nsec) <= 2);
+        cd.classList.remove('tick'); void cd.offsetWidth; cd.classList.add('tick');
+      }
+    }
+    if (bar) bar.style.width = (100 * ob.left / ob.total).toFixed(1) + '%';
+  }
+  function obScoreHTML(judge) {
+    if (ob.type !== 'team') return '';
+    var got = ob.hist[ob.pos] || [];
+    var h = ob.teams.map(function (t, i) {
+      var inner = '<span class="tn">' + esc(t.name) + '</span><span class="pt">' + t.pt + '</span>';
+      var cls = (got.indexOf(i) >= 0 ? 'got' : '') + (ob.bump === i ? ' bump' : '');
+      return judge ? '<button data-team="' + i + '" class="' + cls + '" aria-label="' + esc(t.name) + 'に1点（' + (i + 1) + 'キー）">' + inner + '</button>'
+        : '<div class="' + cls + '">' + inner + '</div>';
+    }).join('');
+    if (judge) h += '<button class="none" data-team="-1">正解なし（0）</button>';
+    return h;
+  }
+  function obDraw() {
+    var card = $('obCard'), done = ob.phase === 'end';
+    $('obProg').textContent = done ? '' : (ob.pos + 1) + ' / ' + ob.deck.length;
+    if (done) {
+      var h = '';
+      if (ob.type === 'team') {
+        var rk = T.rankTeams(ob.teams), n = rk.length;
+        h += '<div class="praise reveal">結果発表</div><div class="rank">' + rk.map(function (t, k) {
+          var d = 'style="--d:' + ((n - 1 - k) * 0.55 + 0.3).toFixed(2) + 's"';
+          var chip = 'style="--d:' + ((n - 1 - k) * 0.55 + 0.3).toFixed(2) + 's;--c:' + TEAMC[t.i] + ';--fc:' + (t.i === 3 ? '#111' : '#fff') + '"';
+          return '<div class="' + (t.place === 1 ? 'p1' : '') + '"><span ' + d + '>' + t.place + '位</span><span class="tchip" ' + chip + '>' + esc(t.name) + '</span><span ' + d + '>' + t.pt + '点</span></div>';
+        }).join('') + '</div>';
+        var top = rk.filter(function (t) { return t.place === 1; }).map(function (t) { return TEAMC[t.i]; });
+        setTimeout(function () { if (ob.phase === 'end') confetti(160, top.concat(['#ffffff', '#fbbf24'])); }, ((n - 1) * 550 + 700));
+      } else {
+        h += '<div class="q enter">おわり</div><div class="praise reveal">' + ob.deck.length + '問 やりきった！</div>';
+        setTimeout(function () { if (ob.phase === 'end') confetti(80); }, 300);
+      }
+      card.innerHTML = h + '<div class="tip">記録は残りません</div>';
+      $('obScore').innerHTML = '';
+      $('obNav').innerHTML = '<button class="main" data-ob="again">もう一度（並びを変えて）</button>';
+      ob.drawn = 'end';
+      return;
+    }
+    var c = obCur(), open = ob.phase !== 'ask', fresh = ob.drawn !== ob.pos + 'q' && ob.drawn !== ob.pos + 'a', freshAns = open && ob.drawn !== ob.pos + 'a';
+    var h2 = '<div class="q' + (fresh ? ' enter' : '') + '">' + esc(c.q) + '</div>';
+    if (ob.type === 'quiz') {
+      h2 += '<div class="opts">' + ob.opts.map(function (o, i) {
+        var cls = open ? (o === c.ans ? 'right' : 'dim') : (fresh ? 'enter' : '');
+        return '<div class="' + cls + '"' + (fresh && !open ? ' style="animation-delay:' + (0.08 * i + 0.1).toFixed(2) + 's"' : '') + '><span class="k">' + (open && o === c.ans ? '⭕' : (i + 1)) + '</span>' + esc(o) + '</div>';
+      }).join('') + '</div>';
+    } else h2 += '<div class="a' + (freshAns ? ' reveal' : '') + '">' + (open ? esc(c.ans) : '') + '</div>';
+    var sec = Math.ceil(ob.left / 1000);
+    if (ob.phase === 'ask') h2 += '<div class="cd' + (sec <= 2 ? ' hot' : '') + '" id="obCd" aria-label="のこりの秒">' + sec + '</div>';
+    if (ob.phase === 'judge') h2 += '<div class="tip">正解したチームを押してください（1〜' + ob.teams.length + 'キー・2チーム以上も押せます）</div>';
+    h2 += ob.total ? '<div class="tbar"><i id="obBar" style="width:' + (100 * ob.left / ob.total).toFixed(1) + '%"></i></div>' : '';
+    if (ob.paused) h2 += '<div class="paused">止めています（スペースで再開）</div>';
+    card.innerHTML = h2;
+    $('obScore').innerHTML = obScoreHTML(ob.phase === 'judge');
+    ob.bump = -1;
+    $('obNav').innerHTML = '<button data-ob="back"' + (ob.pos || (ob.hist[ob.pos] || []).length ? '' : ' disabled') + '>← 1つ戻る' + (ob.type === 'team' ? '（点を取り消す）' : '') + '</button>' +
+      '<button class="main" data-ob="pause">' + (ob.paused ? '▶ 再開' : '止める') + '</button>' +
+      '<button data-ob="skip">とばす →</button>';
+    ob.drawn = ob.pos + (open ? 'a' : 'q');
+  }
+  function obAward(i) {
+    if (ob.type !== 'team' || ob.phase === 'end') return;
+    if (ob.phase !== 'judge') obReveal();
+    if (i < 0) { obNext(); return; }
+    if (i >= ob.teams.length) return;
+    var got = ob.hist[ob.pos] = ob.hist[ob.pos] || [];
+    var k = got.indexOf(i);
+    if (k >= 0) { got.splice(k, 1); ob.teams[i].pt--; } else { got.push(i); ob.teams[i].pt++; ob.bump = i; confetti(40, [TEAMC[i], '#ffffff', '#fbbf24']); }
+    /* 押してから少し待って次へ。そのあいだに、ほかのチームも押せる */
+    ob.total = got.length ? 1600 : 0; ob.left = ob.total;
+    obDraw();
+  }
+  function obUndo(pos) {
+    (ob.hist[pos] || []).forEach(function (i) { ob.teams[i].pt--; });
+    ob.hist[pos] = [];
+  }
+  function obBack() {
+    if (ob.phase === 'end') return;
+    if (ob.type === 'team') {
+      if ((ob.hist[ob.pos] || []).length) { obUndo(ob.pos); ob.total = ob.left = 0; obDraw(); return; }
+      if (!ob.pos) return;
+      ob.pos--; obUndo(ob.pos); ob.phase = 'judge'; ob.total = ob.left = 0; obDraw(); return;
+    }
+    if (ob.pos) ob.pos--;
+    obAsk();
+  }
+  function obSkip() { if (ob.phase !== 'end') obNext(); }
+  function obPause() { if (ob.phase === 'end') return; ob.paused = !ob.paused; obDraw(); }
+  function obStart() {
+    ob.deck = T.obiDeck(items, { count: Number($('oCount').value), dir: $('oDir').value, seed: Date.now() % 1000000 + 1 });
+    ob.pos = 0; ob.paused = false; ob.hist = []; ob.drawn = ''; $('fx').innerHTML = '';
+    ob.teams.forEach(function (t) { t.pt = 0; });
+    obAsk();
+  }
+  function openObi() {
+    ob.type = $('oType').value; ob.sec = Number($('oSec').value);
+    ob.teams = [];
+    if (ob.type === 'team') for (var i = 0; i < Number($('oTeams').value); i++) ob.teams.push({ name: $('tn' + i).value.trim() || 'ABCD'.charAt(i), pt: 0 });
+    var el = $('obi');
+    el.classList.remove('hide'); document.body.style.overflow = 'hidden';
+    var canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
+    $('obFull').classList.toggle('hide', !canFull);
+    if (canFull && $('oFull').checked) { try { var p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    obStart();
+    ob.last = performance.now();
+    clearInterval(ob.timer); ob.timer = setInterval(obTick, 100);
+    el.focus();
+  }
+  function closeObi() {
+    clearInterval(ob.timer); ob.timer = 0; $('fx').innerHTML = '';
+    $('obi').classList.add('hide'); document.body.style.overflow = '';
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+  function showTeamBox() {
+    $('teamBox').classList.toggle('hide', $('oType').value !== 'team');
+    var n = Number($('oTeams').value);
+    Array.prototype.forEach.call(document.querySelectorAll('.teams > div'), function (d, i) { d.classList.toggle('hide', i >= n); });
+  }
+
+  /* ===== 生徒用のファイル ===== */
+  function escAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function makeStudentFile() {
+    if (!items.length) return;
+    var data = { v: 1, text: items.map(function (it) { return it.a + '\t' + it.b; }).join('\n'), labA: labA(), labB: labB(), source: fromLevel || '' };
+    /* 先生用のページ（いま開いているもの）に、一覧を1行足すだけ。スクリプトは変えない（CSP のハッシュが合うように） */
+    var tag = '<div id="preset" hidden data-p="' + escAttr(JSON.stringify(data)) + '"></div>';
+    var at = PRISTINE.indexOf('<body>') + 6;
+    var html = PRISTINE.slice(0, at) + '\n' + tag + PRISTINE.slice(at);
+    var name = ($('stuName').value.trim() || '単語クイズ_生徒用').replace(/[\\/:*?"<>|]/g, '_') + '.html';
+    var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    $('msgStu').textContent = '「' + name + '」を作りました（' + items.length + '語）。ダウンロードのフォルダを見てください。';
+  }
+  function stuChoose() {
+    var v = $('stuList').value, L = levelById(v);
+    if (v === 'pre' && PRE) {
+      $('src').value = PRE.text; $('labA').value = PRE.labA || '英語'; $('labB').value = PRE.labB || '日本語'; fromLevel = PRE.source || null;
+    } else if (L) {
+      var list = T.pickWords(L.items, { count: 20, seed: Date.now() % 1000000 + 1 });
+      $('src').value = list.map(function (it) { return it.w + '\t' + it.m; }).join('\n');
+      $('labA').value = '英語'; $('labB').value = '日本語'; fromLevel = L.source;
+    }
+    $('stuMore').classList.toggle('hide', !L);
+    updateLabels(); update();
+    $('stuInfo').textContent = items.length + '語で練習できます。';
+    $('stuSrc').textContent = fromLevel || '';
+  }
+  function initStudent() {
+    document.body.classList.add('student');
+    document.title = '単語クイズ（練習用）｜Shun先生';
+    var sel = $('stuList');
+    if (PRE) { var o = document.createElement('option'); o.value = 'pre'; o.textContent = '先生がくれた一覧'; sel.appendChild(o); }
+    LEVELS.forEach(function (L) { var o2 = document.createElement('option'); o2.value = L.id; o2.textContent = L.label + '（20語をランダムに）'; sel.appendChild(o2); });
+    sel.addEventListener('change', stuChoose);
+    $('stuMore').addEventListener('click', stuChoose);
+    stuChoose();
+  }
+
+  /* つなぐ */
+  initLevels();
+  if (!PRE) load();
+  $('ver').textContent = VERSION;
+  updateLabels();
+  update();
+  if (PRE) initStudent();
+
+  $('src').addEventListener('input', update);
+  $('level').addEventListener('change', showLevel);
+  $('lpick').addEventListener('click', pickLevel);
+  ['labA', 'labB'].forEach(function (id) { $(id).addEventListener('input', function () { updateLabels(); renderTests(); save(); }); });
+  ['title', 'dir', 'count', 'hint', 'ab2', 'fName', 'fDate', 'fScore', 'key'].forEach(function (id) {
+    $(id).addEventListener(id === 'title' ? 'input' : 'change', renderTests);
+  });
+  $('keep').addEventListener('change', save);
+  $('sample').addEventListener('click', function () { fromLevel = null; $('src').value = SAMPLE; $('labA').value = '英語'; $('labB').value = '日本語'; updateLabels(); update(); });
+  $('clear').addEventListener('click', function () {
+    $('src').value = ''; $('keep').checked = false; fromLevel = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    update();
+  });
+  $('reshuffle').addEventListener('click', function () { seed = seed * 31 % 2147483647 + 1; renderTests(); });
+  $('print').addEventListener('click', function () { renderTests(); window.print(); });
+  window.addEventListener('resize', fit);
+
+  /* ファイル */
+  $('file').addEventListener('change', function () { readFile(this.files[0]); this.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('on'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('on'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) readFile(e.dataTransfer.files[0]); });
+  /* ページのほかの場所に落としたとき、ブラウザがファイルを開いてしまわないように */
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+  $('impSheet').addEventListener('change', function () { imp.si = Number(this.value); $('impHead').checked = T.looksHeader(impRows()[0], 0, 1); impFill(); });
+  ['impA', 'impB'].forEach(function (id) { $(id).addEventListener('change', impView); });
+  $('impHead').addEventListener('change', impFill);
+  $('impGo').addEventListener('click', impGo);
+  $('impCancel').addEventListener('click', function () { $('imp').classList.add('hide'); $('impMsg').textContent = ''; });
+
+  /* 帯活動 */
+  $('oType').addEventListener('change', showTeamBox);
+  $('oTeams').addEventListener('change', showTeamBox);
+  showTeamBox();
+  $('openObi').addEventListener('click', openObi);
+  $('obClose').addEventListener('click', closeObi);
+  $('obFull').addEventListener('click', function () {
+    var el = $('obi');
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    el.focus();
+  });
+  $('obNav').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ob]'); if (!b) return;
+    var a = b.getAttribute('data-ob');
+    if (a === 'back') obBack(); else if (a === 'pause') obPause(); else if (a === 'skip') obSkip(); else if (a === 'again') obStart();
+    $('obi').focus();
+  });
+  $('obScore').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-team]'); if (!b) return;
+    obAward(Number(b.getAttribute('data-team'))); $('obi').focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('obi').classList.contains('hide')) return;
+    var k = e.key;
+    if (k === 'Escape') { closeObi(); return; }
+    if (e.target.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) return; /* ボタンそのものが動く */
+    if (k === ' ') { e.preventDefault(); if (ob.phase === 'end') obStart(); else obPause(); }
+    else if (k === 'ArrowRight') { e.preventDefault(); obSkip(); }
+    else if (k === 'ArrowLeft' || k === 'Backspace') { e.preventDefault(); obBack(); }
+    else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
+  });
+  if (voice) $('oSpeakBox').classList.remove('hide');
+  if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { $('oSpeakBox').classList.toggle('hide', !voice); });
+
+  /* 生徒用 */
+  $('makeStu').addEventListener('click', makeStudentFile);
+
+  $('openCards').addEventListener('click', function () { openStage('cards'); });
+  $('openQuiz').addEventListener('click', function () { openStage('quiz'); });
+  $('stClose').addEventListener('click', closeStage);
+  $('stShuffle').addEventListener('click', function () { st.r = T.rng(Date.now() % 100000 + 3); makeDeck(); draw(); });
+  $('stRestart').addEventListener('click', function () { st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = ''; draw(); });
+  $('stSpeak').addEventListener('click', speak);
+  Array.prototype.forEach.call(document.querySelectorAll('#stage .bar button'), function (b) {
+    b.addEventListener('click', function () { if (b.id !== 'stClose') $('stage').focus(); });
+  });
+  $('stFull').addEventListener('click', function () {
+    var el = $('stage');
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  });
+  $('stCard').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pick]');
+    if (b) { pick(Number(b.getAttribute('data-pick'))); return; }
+    if (st.mode === 'cards') go();
+  });
+  $('stNav').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act');
+    if (a === 'go') go();
+    else if (a === 'prev' && st.pos > 0) { st.pos--; st.shown = false; draw(); }
+    else if (a === 'restart') { makeDeck(); draw(); }
+    else if (a === 'close') closeStage();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('stage').classList.contains('hide')) return;
+    var k = e.key;
+    if (k === 'Escape') { closeStage(); return; }
+    if (e.target.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) {
+      if (e.target.closest('#stCard') || e.target.closest('#stNav')) return; /* ボタンそのものが動く */
+      e.preventDefault(); go(); return;
+    }
+    if (k === ' ' || k === 'Enter' || k === 'ArrowRight') { e.preventDefault(); go(); }
+    else if (k === 'ArrowLeft' && st.mode === 'cards' && st.pos > 0) { st.pos--; st.shown = false; draw(); }
+    else if (/^[1-4]$/.test(k)) pick(Number(k) - 1);
+  });
+})();
+
+</script>
+</body>
+</html>

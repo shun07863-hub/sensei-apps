@@ -1,0 +1,610 @@
+{
+ "id": "cefrj-a1",
+ "label": "CEFR-J A1（小学校〜中学1年程度）",
+ "status": "draft",
+ "note": "代表の確認（1/4〜1/6）が終わるまでは下書き。確認後に status を final にする。",
+ "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。",
+ "from": "sns/51_A1の100語_下書き.md",
+ "items": [
+  {
+   "no": 1,
+   "w": "family",
+   "m": "家族",
+   "pos": "noun"
+  },
+  {
+   "no": 2,
+   "w": "mother",
+   "m": "母、お母さん",
+   "pos": "noun"
+  },
+  {
+   "no": 3,
+   "w": "father",
+   "m": "父、お父さん",
+   "pos": "noun"
+  },
+  {
+   "no": 4,
+   "w": "brother",
+   "m": "兄、弟",
+   "pos": "noun"
+  },
+  {
+   "no": 5,
+   "w": "sister",
+   "m": "姉、妹",
+   "pos": "noun"
+  },
+  {
+   "no": 6,
+   "w": "friend",
+   "m": "友だち",
+   "pos": "noun"
+  },
+  {
+   "no": 7,
+   "w": "teacher",
+   "m": "先生",
+   "pos": "noun"
+  },
+  {
+   "no": 8,
+   "w": "student",
+   "m": "生徒、学生",
+   "pos": "noun"
+  },
+  {
+   "no": 9,
+   "w": "school",
+   "m": "学校",
+   "pos": "noun"
+  },
+  {
+   "no": 10,
+   "w": "class",
+   "m": "授業、クラス",
+   "pos": "noun"
+  },
+  {
+   "no": 11,
+   "w": "homework",
+   "m": "宿題",
+   "pos": "noun"
+  },
+  {
+   "no": 12,
+   "w": "book",
+   "m": "本",
+   "pos": "noun"
+  },
+  {
+   "no": 13,
+   "w": "bag",
+   "m": "かばん",
+   "pos": "noun"
+  },
+  {
+   "no": 14,
+   "w": "pen",
+   "m": "ペン",
+   "pos": "noun"
+  },
+  {
+   "no": 15,
+   "w": "desk",
+   "m": "机",
+   "pos": "noun"
+  },
+  {
+   "no": 16,
+   "w": "room",
+   "m": "部屋",
+   "pos": "noun"
+  },
+  {
+   "no": 17,
+   "w": "house",
+   "m": "家（建物）",
+   "pos": "noun"
+  },
+  {
+   "no": 18,
+   "w": "home",
+   "m": "家、家庭",
+   "pos": "noun"
+  },
+  {
+   "no": 19,
+   "w": "city",
+   "m": "市、都市",
+   "pos": "noun"
+  },
+  {
+   "no": 20,
+   "w": "park",
+   "m": "公園",
+   "pos": "noun"
+  },
+  {
+   "no": 21,
+   "w": "station",
+   "m": "駅",
+   "pos": "noun"
+  },
+  {
+   "no": 22,
+   "w": "library",
+   "m": "図書館",
+   "pos": "noun"
+  },
+  {
+   "no": 23,
+   "w": "hospital",
+   "m": "病院",
+   "pos": "noun"
+  },
+  {
+   "no": 24,
+   "w": "morning",
+   "m": "朝、午前",
+   "pos": "noun"
+  },
+  {
+   "no": 25,
+   "w": "afternoon",
+   "m": "午後",
+   "pos": "noun"
+  },
+  {
+   "no": 26,
+   "w": "week",
+   "m": "週",
+   "pos": "noun"
+  },
+  {
+   "no": 27,
+   "w": "weekend",
+   "m": "週末",
+   "pos": "noun"
+  },
+  {
+   "no": 28,
+   "w": "birthday",
+   "m": "誕生日",
+   "pos": "noun"
+  },
+  {
+   "no": 29,
+   "w": "breakfast",
+   "m": "朝ごはん",
+   "pos": "noun"
+  },
+  {
+   "no": 30,
+   "w": "lunch",
+   "m": "昼ごはん",
+   "pos": "noun"
+  },
+  {
+   "no": 31,
+   "w": "dinner",
+   "m": "夕ごはん",
+   "pos": "noun"
+  },
+  {
+   "no": 32,
+   "w": "water",
+   "m": "水",
+   "pos": "noun"
+  },
+  {
+   "no": 33,
+   "w": "milk",
+   "m": "牛乳",
+   "pos": "noun"
+  },
+  {
+   "no": 34,
+   "w": "fruit",
+   "m": "果物",
+   "pos": "noun"
+  },
+  {
+   "no": 35,
+   "w": "dog",
+   "m": "犬",
+   "pos": "noun"
+  },
+  {
+   "no": 36,
+   "w": "cat",
+   "m": "ねこ",
+   "pos": "noun"
+  },
+  {
+   "no": 37,
+   "w": "bird",
+   "m": "鳥",
+   "pos": "noun"
+  },
+  {
+   "no": 38,
+   "w": "flower",
+   "m": "花",
+   "pos": "noun"
+  },
+  {
+   "no": 39,
+   "w": "tree",
+   "m": "木",
+   "pos": "noun"
+  },
+  {
+   "no": 40,
+   "w": "river",
+   "m": "川",
+   "pos": "noun"
+  },
+  {
+   "no": 41,
+   "w": "mountain",
+   "m": "山",
+   "pos": "noun"
+  },
+  {
+   "no": 42,
+   "w": "music",
+   "m": "音楽",
+   "pos": "noun"
+  },
+  {
+   "no": 43,
+   "w": "sport",
+   "m": "スポーツ",
+   "pos": "noun"
+  },
+  {
+   "no": 44,
+   "w": "movie",
+   "m": "映画",
+   "pos": "noun"
+  },
+  {
+   "no": 45,
+   "w": "picture",
+   "m": "絵、写真",
+   "pos": "noun"
+  },
+  {
+   "no": 46,
+   "w": "go",
+   "m": "行く",
+   "pos": "verb"
+  },
+  {
+   "no": 47,
+   "w": "come",
+   "m": "来る",
+   "pos": "verb"
+  },
+  {
+   "no": 48,
+   "w": "eat",
+   "m": "食べる",
+   "pos": "verb"
+  },
+  {
+   "no": 49,
+   "w": "drink",
+   "m": "（動）飲む",
+   "pos": "verb"
+  },
+  {
+   "no": 50,
+   "w": "see",
+   "m": "見える、会う",
+   "pos": "verb"
+  },
+  {
+   "no": 51,
+   "w": "look",
+   "m": "（動）見る",
+   "pos": "verb"
+  },
+  {
+   "no": 52,
+   "w": "watch",
+   "m": "（動）（じっと）見る",
+   "pos": "verb"
+  },
+  {
+   "no": 53,
+   "w": "listen",
+   "m": "聞く",
+   "pos": "verb"
+  },
+  {
+   "no": 54,
+   "w": "read",
+   "m": "読む",
+   "pos": "verb"
+  },
+  {
+   "no": 55,
+   "w": "write",
+   "m": "書く",
+   "pos": "verb"
+  },
+  {
+   "no": 56,
+   "w": "speak",
+   "m": "話す",
+   "pos": "verb"
+  },
+  {
+   "no": 57,
+   "w": "talk",
+   "m": "話す、しゃべる",
+   "pos": "verb"
+  },
+  {
+   "no": 58,
+   "w": "play",
+   "m": "（動）（スポーツを）する、遊ぶ",
+   "pos": "verb"
+  },
+  {
+   "no": 59,
+   "w": "study",
+   "m": "勉強する",
+   "pos": "verb"
+  },
+  {
+   "no": 60,
+   "w": "learn",
+   "m": "学ぶ、覚える",
+   "pos": "verb"
+  },
+  {
+   "no": 61,
+   "w": "like",
+   "m": "（動）〜が好きだ",
+   "pos": "verb"
+  },
+  {
+   "no": 62,
+   "w": "want",
+   "m": "〜がほしい",
+   "pos": "verb"
+  },
+  {
+   "no": 63,
+   "w": "make",
+   "m": "作る",
+   "pos": "verb"
+  },
+  {
+   "no": 64,
+   "w": "cook",
+   "m": "（動）料理する",
+   "pos": "verb"
+  },
+  {
+   "no": 65,
+   "w": "help",
+   "m": "手伝う、助ける",
+   "pos": "verb"
+  },
+  {
+   "no": 66,
+   "w": "open",
+   "m": "（動）開ける",
+   "pos": "verb"
+  },
+  {
+   "no": 67,
+   "w": "buy",
+   "m": "買う",
+   "pos": "verb"
+  },
+  {
+   "no": 68,
+   "w": "walk",
+   "m": "（動）歩く",
+   "pos": "verb"
+  },
+  {
+   "no": 69,
+   "w": "run",
+   "m": "（動）走る",
+   "pos": "verb"
+  },
+  {
+   "no": 70,
+   "w": "swim",
+   "m": "（動）泳ぐ",
+   "pos": "verb"
+  },
+  {
+   "no": 71,
+   "w": "sleep",
+   "m": "眠る、寝る",
+   "pos": "verb"
+  },
+  {
+   "no": 72,
+   "w": "live",
+   "m": "住む",
+   "pos": "verb"
+  },
+  {
+   "no": 73,
+   "w": "know",
+   "m": "知っている",
+   "pos": "verb"
+  },
+  {
+   "no": 74,
+   "w": "big",
+   "m": "大きい",
+   "pos": "adjective"
+  },
+  {
+   "no": 75,
+   "w": "small",
+   "m": "小さい",
+   "pos": "adjective"
+  },
+  {
+   "no": 76,
+   "w": "long",
+   "m": "長い",
+   "pos": "adjective"
+  },
+  {
+   "no": 77,
+   "w": "new",
+   "m": "新しい",
+   "pos": "adjective"
+  },
+  {
+   "no": 78,
+   "w": "old",
+   "m": "古い、年をとった",
+   "pos": "adjective"
+  },
+  {
+   "no": 79,
+   "w": "young",
+   "m": "若い",
+   "pos": "adjective"
+  },
+  {
+   "no": 80,
+   "w": "good",
+   "m": "よい",
+   "pos": "adjective"
+  },
+  {
+   "no": 81,
+   "w": "happy",
+   "m": "うれしい、幸せな",
+   "pos": "adjective"
+  },
+  {
+   "no": 82,
+   "w": "sad",
+   "m": "悲しい",
+   "pos": "adjective"
+  },
+  {
+   "no": 83,
+   "w": "hot",
+   "m": "暑い、熱い",
+   "pos": "adjective"
+  },
+  {
+   "no": 84,
+   "w": "cold",
+   "m": "（形）寒い、冷たい",
+   "pos": "adjective"
+  },
+  {
+   "no": 85,
+   "w": "beautiful",
+   "m": "美しい",
+   "pos": "adjective"
+  },
+  {
+   "no": 86,
+   "w": "busy",
+   "m": "忙しい",
+   "pos": "adjective"
+  },
+  {
+   "no": 87,
+   "w": "easy",
+   "m": "かんたんな",
+   "pos": "adjective"
+  },
+  {
+   "no": 88,
+   "w": "difficult",
+   "m": "難しい",
+   "pos": "adjective"
+  },
+  {
+   "no": 89,
+   "w": "interesting",
+   "m": "おもしろい、興味深い",
+   "pos": "adjective"
+  },
+  {
+   "no": 90,
+   "w": "tired",
+   "m": "疲れた",
+   "pos": "adjective"
+  },
+  {
+   "no": 91,
+   "w": "hungry",
+   "m": "おなかがすいた",
+   "pos": "adjective"
+  },
+  {
+   "no": 92,
+   "w": "always",
+   "m": "いつも",
+   "pos": "adverb"
+  },
+  {
+   "no": 93,
+   "w": "usually",
+   "m": "ふだんは、たいてい",
+   "pos": "adverb"
+  },
+  {
+   "no": 94,
+   "w": "often",
+   "m": "よく、しばしば",
+   "pos": "adverb"
+  },
+  {
+   "no": 95,
+   "w": "very",
+   "m": "とても",
+   "pos": "adverb"
+  },
+  {
+   "no": 96,
+   "w": "also",
+   "m": "〜も、また",
+   "pos": "adverb"
+  },
+  {
+   "no": 97,
+   "w": "here",
+   "m": "ここに、ここで",
+   "pos": "adverb"
+  },
+  {
+   "no": 98,
+   "w": "today",
+   "m": "（副）今日（は）",
+   "pos": "adverb"
+  },
+  {
+   "no": 99,
+   "w": "tomorrow",
+   "m": "（副）明日（は）",
+   "pos": "adverb"
+  },
+  {
+   "no": 100,
+   "w": "now",
+   "m": "今",
+   "pos": "adverb"
+  }
+ ]
+}

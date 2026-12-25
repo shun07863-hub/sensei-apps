@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>単語テスト＆クイズメーカー｜Shun先生</title>
+<style>
+:root{
+  --ink:#0b1020;--ink2:#141b33;--ink3:#1e2747;--line:#2c3763;
+  --vio:#7c3aed;--vio2:#a78bfa;--pink:#db2777;--pink2:#f472b6;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24;
+  --ok:#16a34a;--ok2:#4ade80;--ng:#dc2626;--ng2:#f87171;
+  --paper:#ffffff;--text:#111827;--sub:#4b5563;--soft:#eef0fb;
+  --tA:#e11d48;--tB:#2563eb;--tC:#15803d;--tD:#f59e0b;
+  --grad:linear-gradient(100deg,#7c3aed 0%,#db2777 55%,#f59e0b 100%);
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:var(--font);font-size:17px;line-height:1.7;
+  background:var(--ink) radial-gradient(1200px 600px at 10% -10%,rgba(124,58,237,.45),transparent 60%) no-repeat,
+    radial-gradient(900px 500px at 110% 10%,rgba(34,211,238,.25),transparent 60%) no-repeat;background-color:var(--ink);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+header{color:#fff;padding:34px 16px 18px}
+header .in{max-width:1080px;margin:0 auto}
+header h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;font-weight:900;letter-spacing:.01em;
+  background:linear-gradient(100deg,#fff 0%,#c4b5fd 40%,#f9a8d4 70%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:.5em 0 0;color:#cbd5f5;max-width:46em}
+.pill{display:inline-flex;align-items:center;gap:.5em;margin-top:.8em;padding:.25em .9em;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e0e7ff;font-size:.85rem;font-weight:700}
+.pill::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+section{background:var(--paper);border-radius:22px;padding:22px 20px;margin-top:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+h2{margin:0 0 .5em;font-size:1.35rem;font-weight:900;display:flex;gap:.55em;align-items:center}
+h2 .no{background:var(--grad);color:#fff;border-radius:12px;min-width:2em;height:2em;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex:none;box-shadow:0 6px 14px -6px rgba(219,39,119,.8)}
+h3{font-size:1.1rem;margin:1.2em 0 .3em;font-weight:900}
+label{font-weight:700}
+textarea{width:100%;min-height:220px;padding:12px;font:inherit;font-size:16px;color:var(--text);background:var(--soft);border:2px solid transparent;border-radius:14px;resize:vertical}
+select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:.3em .6em;border:2px solid transparent;border-radius:12px;background:var(--soft);color:var(--text);font-weight:700}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--vio);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:1rem;min-height:48px;padding:.45em 1.2em;border-radius:14px;cursor:pointer;border:2px solid #c4b5fd;background:#fff;color:#5b21b6;font-weight:800;transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(91,33,182,.6)}
+button:active:not(:disabled){transform:translateY(1px) scale(.98)}
+button.main{background:var(--grad);background-size:140% 100%;color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(219,39,119,.9);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+button.main:not(:disabled){background-color:#7c3aed}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.check{display:flex;gap:.5em;align-items:center;font-weight:700;min-height:44px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--vio)}
+.info{font-weight:800;margin:.6em 0 0}
+.muted{font-size:.92rem;color:var(--sub)}
+.msg{font-weight:800;color:#6d28d9;min-height:1.4em;margin:.4em 0 0}
+/* 印刷の見本 */
+.preview{margin-top:14px;background:#eef0fb;border-radius:10px;padding:10px;overflow:hidden;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sheetbox{transform-origin:top left;flex:none}
+.sheet{width:210mm;min-height:297mm;padding:13mm 14mm;background:#fff;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:3mm;margin-bottom:4mm;gap:6mm}
+.sheet .ttl{font-size:17pt;font-weight:700;line-height:1.3}
+.sheet .ttl small{font-size:11pt;font-weight:400;margin-left:3mm}
+.sheet .tag{font-size:16pt;font-weight:700;border:2px solid #000;padding:0 3mm}
+.sheet .fields{display:flex;gap:6mm;font-size:11pt;margin-bottom:4mm;flex-wrap:wrap}
+.sheet .fields span{display:inline-block;border-bottom:1px solid #000;min-width:30mm;padding-right:3mm}
+.sheet .fields .name{min-width:60mm}
+.sheet ol{margin:0;padding:0;list-style:none;font-size:12pt}
+.sheet ol.cols{column-count:2;column-gap:8mm}
+.sheet li{break-inside:avoid;display:flex;align-items:flex-end;gap:2mm;min-height:var(--rowh,9.2mm);padding:1mm 0}
+.sheet li .n{width:8mm;flex:none;text-align:right;font-weight:700}
+.sheet li .q{flex:1 1 42%;overflow-wrap:anywhere;border-bottom:1px dotted #999}
+.sheet li .a{flex:1 1 58%;min-height:6mm;border-bottom:1px solid #000;overflow-wrap:anywhere}
+.sheet li .h{display:block;font-size:8.5pt;color:#333;letter-spacing:.02em;line-height:1.3}
+.sheet.key li .a{border-bottom:none;font-weight:700}
+.sheet .foot{margin-top:4mm;font-size:8pt;color:#333;line-height:1.4}
+/* ===== 映す画面（共通） ===== */
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;padding:14px;gap:8px;color:#fff;overflow:hidden;
+  background:#070a16 radial-gradient(900px 520px at 15% 0%,rgba(124,58,237,.35),transparent 65%) no-repeat,radial-gradient(800px 480px at 100% 100%,rgba(219,39,119,.22),transparent 65%) no-repeat;background-color:#070a16}
+.screen:focus{outline:none}
+.screen .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:2}
+.screen .bar button{background:rgba(255,255,255,.06);color:#fff;border:2px solid rgba(255,255,255,.22);min-height:44px;font-size:.95rem}
+.screen .bar .prog{margin-left:auto;font-size:clamp(1.1rem,2.4vw,1.9rem);color:#c7d2fe;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.screen .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2vh;min-height:0;padding:1vh 2vw;position:relative;z-index:1}
+.screen .nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:2}
+.screen .nav button{font-size:clamp(1.05rem,2vw,1.5rem);min-height:60px;min-width:8em;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.3);border-radius:18px}
+.screen .nav button.main{background:var(--grad);border-color:transparent}
+.screen .tip{color:#c7d2fe;font-size:clamp(1rem,1.8vw,1.35rem)}
+.screen .big,.screen .q{font-size:clamp(2.6rem,10vw,8.5rem);font-weight:900;line-height:1.12;overflow-wrap:anywhere;letter-spacing:.01em;text-shadow:0 6px 30px rgba(124,58,237,.55)}
+.screen .ans,.screen .a{font-size:clamp(2rem,7vw,6rem);font-weight:900;color:var(--amber);min-height:1.2em;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 0 26px rgba(251,191,36,.45)}
+.enter{animation:enter .42s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+.reveal{animation:reveal .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* 選択肢 */
+.screen .opts{display:grid;grid-template-columns:1fr;gap:12px;width:min(1200px,98%)}
+@media(min-width:760px){.screen .opts{grid-template-columns:1fr 1fr}}
+.screen .opts>*{font:inherit;font-size:clamp(1.3rem,3.8vw,3.1rem);font-weight:800;min-height:clamp(62px,11vh,140px);background:rgba(255,255,255,.07);color:#fff;border:3px solid rgba(255,255,255,.18);border-radius:20px;text-align:left;padding:.2em .5em;display:flex;align-items:center;gap:.5em;overflow-wrap:anywhere;box-shadow:none}
+.screen .opts>* .k{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:12px;flex:none;font-size:.8em;color:#fff;background:var(--vio)}
+.screen .opts>*:nth-child(2) .k{background:var(--pink)}
+.screen .opts>*:nth-child(3) .k{background:#0e7490}
+.screen .opts>*:nth-child(4) .k{background:#b45309}
+.screen .opts button:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:var(--vio2)}
+.screen .opts button:disabled{opacity:1;cursor:default}
+.screen .opts .right{background:var(--ok);border-color:var(--ok2);box-shadow:0 0 0 4px rgba(74,222,128,.35),0 0 40px rgba(74,222,128,.55);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.screen .opts .right .k,.screen .opts .wrong .k{background:#fff;color:var(--ink)}
+.screen .opts .wrong{background:#7f1d1d;border-color:var(--ng2);text-decoration:line-through;animation:shake .4s}
+.screen .opts .dim{opacity:.45}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.screen .fb{font-size:clamp(1.4rem,4vw,3rem);font-weight:900;min-height:1.4em}
+.fb.good{color:var(--ok2)}.fb.bad{color:#fecaca}
+.combo{display:inline-block;padding:.1em .7em;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-weight:900;font-size:clamp(1.1rem,2.6vw,2rem);box-shadow:0 0 24px rgba(245,158,11,.6);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+/* 結果 */
+.stars{font-size:clamp(3rem,10vw,7rem);letter-spacing:.08em;line-height:1}
+.stars span{display:inline-block;color:#334155;animation:star .5s cubic-bezier(.2,1.6,.4,1) both}
+.stars span.on{color:var(--amber);text-shadow:0 0 30px rgba(251,191,36,.8)}
+.stars span:nth-child(2){animation-delay:.25s}.stars span:nth-child(3){animation-delay:.5s}
+@keyframes star{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
+.score-line{font-size:clamp(1.6rem,5vw,3.6rem);font-weight:900}
+.praise{font-size:clamp(1.8rem,6vw,4.6rem);font-weight:900;background:linear-gradient(100deg,#fde68a,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* カウントダウン */
+.cd{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1;width:1.8em;height:1.8em;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:5px solid var(--cyan);color:#fff;box-shadow:0 0 30px rgba(34,211,238,.45)}
+.cd.hot{border-color:#fb7185;box-shadow:0 0 34px rgba(251,113,133,.6)}
+.cd.tick{animation:tick .35s ease-out}
+@keyframes tick{from{transform:scale(1.22)}to{transform:scale(1)}}
+.tbar{width:min(900px,90%);height:16px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--vio2),var(--pink2));transition:width .1s linear}
+.paused{font-size:clamp(1.4rem,4vw,3rem);font-weight:900;color:var(--amber)}
+/* チーム */
+.score{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.score>*{flex:1 1 0;min-width:7em;max-width:22em;border-radius:20px;border:3px solid rgba(255,255,255,.25);color:#fff;padding:.15em .4em;font-weight:900;text-align:center;line-height:1.1;background:var(--tA)}
+.score>*:nth-child(2){background:var(--tB)}.score>*:nth-child(3){background:var(--tC)}.score>*:nth-child(4){background:var(--tD);color:#111}
+.score .tn{display:block;font-size:clamp(1.1rem,2.6vw,2.1rem)}
+.score .pt{display:block;font-size:clamp(2.4rem,6.5vw,5.4rem);font-variant-numeric:tabular-nums}
+.score .got{border-color:#fff;box-shadow:0 0 0 5px #fff,0 0 40px rgba(255,255,255,.6)}
+.score .got .tn::after{content:" ⭕"}
+.score .bump .pt{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.score button.none{flex:0 1 auto;min-width:auto;background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35);font-size:clamp(1rem,2vw,1.5rem)}
+.rank{display:grid;grid-template-columns:auto auto auto;column-gap:1em;row-gap:.2em;align-items:center;font-size:clamp(1.5rem,4.6vw,3.8rem);font-weight:900;line-height:1.3}
+.rank div{display:contents}
+.rank span{animation:enter .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0s)}
+.rank span:first-child{color:#c7d2fe}
+.rank span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rank .tchip{padding:0 .4em;border-radius:14px;background:var(--c,#334155);color:var(--fc,#fff)}
+.rank .p1 span{font-size:1.3em}
+.rank .p1 span:first-child{color:var(--amber);text-shadow:0 0 26px rgba(251,191,36,.8)}
+/* 紙ふぶき */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.fx i{position:absolute;top:-4vh;width:12px;height:18px;border-radius:3px;animation:fall var(--t,1.6s) cubic-bezier(.25,.6,.4,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x,0),110vh) rotate(var(--r,540deg))}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fx{display:none}
+}
+/* 授業で映す */
+#stage .card{cursor:pointer}
+/* 帯活動の箱 */
+section.obi{position:relative;background:#0f1530;color:#fff;border:2px solid transparent;
+  background-image:linear-gradient(#0f1530,#0f1530),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 24px 60px -20px rgba(219,39,119,.6)}
+section.obi h2{font-size:1.6rem}
+section.obi .tag{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.1em;padding:.1em .7em;border-radius:99px;background:var(--lime);color:var(--ink);margin-left:.3em}
+section.obi .muted,section.obi label{color:#dbe2ff}
+section.obi select,section.obi input[type=text]{background:#1c2547;color:#fff;border-color:#2f3a6b}
+section.obi select:focus,section.obi input:focus{background:#222c55;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.2)}
+section.obi button.main{background:var(--lime);color:var(--ink);text-shadow:none;font-size:1.3rem;min-height:62px;padding:.4em 2em;border-radius:18px;box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:glow 2.4s infinite}
+section.obi button.main:disabled{animation:none;opacity:.4}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(163,230,53,.55)}70%{box-shadow:0 0 0 18px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+section.obi .msg{color:#c4b5fd}
+section.obi .check input{accent-color:var(--lime)}
+section.obi kbd{display:inline-block;padding:0 .45em;border-radius:6px;background:#1c2547;border:1px solid #3b4780;font-family:inherit;font-size:.85em;color:#fff}
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(min-width:620px){.teams{grid-template-columns:repeat(4,1fr)}}
+.teams>div:nth-child(1) label{color:#fda4af}.teams>div:nth-child(2) label{color:#93c5fd}.teams>div:nth-child(3) label{color:#86efac}.teams>div:nth-child(4) label{color:#fcd34d}
+/* 大きなタイルのボタン */
+.tiles{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tiles button{min-height:120px;border-radius:22px;text-align:left;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:.2em;border:none;color:#fff;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.tiles button .tt{font-size:clamp(1.4rem,6vw,1.7rem);font-weight:900;line-height:1.2}
+.tiles button .ts{font-size:.95rem;font-weight:700;opacity:.95}
+.tiles #openQuiz{background:linear-gradient(120deg,#7c3aed,#db2777)}
+.tiles #openCards{background:linear-gradient(120deg,#0e7490,#2563eb)}
+.tiles button:hover:not(:disabled){transform:translateY(-3px) rotate(-.4deg)}
+body.student .tiles button{min-height:150px}
+body.student .tiles button .tt{font-size:clamp(1.6rem,7vw,2.1rem)}
+.hide{display:none!important}
+button,.drop,.screen .card{touch-action:manipulation}
+/* ファイルの読み込み */
+.drop{display:block;margin-top:14px;border:3px dashed #a78bfa;border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);cursor:pointer;font-weight:800;color:#4c1d95;transition:background .15s,border-color .15s,transform .15s}
+.drop:hover{border-color:var(--pink)}
+.drop.on{background:#ede9fe;border-color:var(--vio);transform:scale(1.01)}
+.drop input{display:block;margin:.7em auto 0;font:inherit;font-size:15px;max-width:100%}
+.imp{margin-top:12px;border-radius:16px;padding:14px;background:var(--soft)}
+.imp table{border-collapse:collapse;font-size:.9rem;margin-top:8px;width:100%;table-layout:fixed}
+.imp td,.imp th{border:1px solid #d6dbf5;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff}
+.imp th{background:#e0e7ff}
+/* 生徒用 */
+body.student .teacher{display:none!important}
+body:not(.student) .stuonly{display:none!important}
+footer{margin-top:28px;font-size:.9rem;color:#cbd5f5;padding-top:14px}
+footer ul{padding-left:1.2em;margin:.3em 0}
+footer .muted,.stunote{color:#a5b4fc}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;min-height:auto;height:296mm;overflow:hidden}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1 class="teacher">単語テスト＆クイズメーカー</h1><h1 class="stuonly">単語クイズ（練習用）</h1>
+  <p class="teacher">単語の一覧を入れると、授業のはじめの帯活動・チーム対戦・4択クイズ・フラッシュカード・印刷用の小テスト（答えつき）ができます。</p><p class="stuonly">一覧を選んで、4択クイズかカードで練習できます。答えは記録されず、この端末の外にも送られません。</p>
+  <span class="pill">AIは使いません。入れた単語は、このページの外に送りません</span>
+</div></header>
+
+<div class="wrap">
+<section aria-labelledby="sS" class="stuonly">
+  <h2 id="sS"><span class="no">1</span>単語の一覧を選ぶ</h2>
+  <div class="grid"><div><label for="stuList">単語の一覧の出どころ</label><select id="stuList"></select></div></div>
+  <div class="row"><button id="stuMore" class="hide">ほかの20語にする</button></div>
+  <p class="info" id="stuInfo" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="s1" class="teacher">
+  <h2 id="s1"><span class="no">1</span>単語の一覧を入れる</h2>
+  <div class="grid">
+    <div><label for="level">単語の一覧の出どころ</label>
+      <select id="level"><option value="own">自分の一覧を貼る</option></select></div>
+  </div>
+  <label class="drop" id="drop" for="file">Excel・CSV のファイルを、ここにドラッグ<br>または、下のボタンで選ぶ
+    <input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+  <p class="muted">読めるもの：Excel（.xlsx）・CSV・TSV・テキスト（.txt）。Googleスプレッドシートは「ファイル → ダウンロード → .xlsx か .csv」で保存してから読み込めます。ファイルは、このページの外に送りません。</p>
+  <div class="imp hide" id="imp">
+    <div class="grid">
+      <div id="impSheetBox"><label for="impSheet">シート</label><select id="impSheet"></select></div>
+      <div><label for="impA">左（問題）にする列</label><select id="impA"></select></div>
+      <div><label for="impB">右（答え）にする列</label><select id="impB"></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="impHead">1行目は見出しなので使わない</label>
+    <div id="impView" aria-label="ファイルのはじめの数行"></div>
+    <div class="row"><button class="main" id="impGo">一覧に入れる</button><button id="impCancel">やめる</button></div>
+  </div>
+  <p class="msg" id="impMsg" aria-live="polite"></p>
+  <div id="levelBox" class="hide">
+    <p class="muted" id="levelNote"></p>
+    <div class="checks" role="group" aria-label="品詞でしぼる">
+      <label class="check"><input type="checkbox" class="lpos" value="noun" checked>名詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="verb" checked>動詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="adjective" checked>形容詞</label>
+      <label class="check"><input type="checkbox" class="lpos" value="adverb" checked>副詞</label>
+    </div>
+    <div class="grid"><div><label for="lcount">選ぶ数</label>
+      <select id="lcount"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div></div>
+    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button></div>
+    <p class="msg" id="lmsg" aria-live="polite"></p>
+  </div>
+  <p class="muted">貼るときは、1行に1つ。「apple, りんご」「apple＝りんご」のように、間にタブ・カンマ・「＝」「：」などを入れてください（自動で見分けます）。Excel やスプレッドシートの2列をそのまま貼ってもだいじょうぶです。</p>
+  <div class="grid">
+    <div><label for="labA">左の見出し</label><input type="text" id="labA" value="英語"></div>
+    <div><label for="labB">右の見出し</label><input type="text" id="labB" value="日本語"></div>
+  </div>
+  <p class="muted">社会・理科などの用語なら、「用語」「説明」のように変えてください。</p>
+  <label for="src">単語の一覧</label>
+  <textarea id="src" spellcheck="false" placeholder="apple, りんご&#10;book, 本&#10;get up, 起きる"></textarea>
+  <div class="row">
+    <button id="sample">見本の一覧を入れる</button>
+    <button id="clear">消す</button>
+    <label class="check"><input type="checkbox" id="keep">この端末に一覧を残す</label>
+  </div>
+  <p class="info" id="parsed" aria-live="polite">まだ単語がありません。</p>
+</section>
+
+<section aria-labelledby="s2" class="obi teacher">
+  <h2 id="s2"><span class="no">2</span>帯活動<span class="tag">自動で進む</span></h2>
+  <p class="muted">授業のはじめの数分に。問題を大きく映し、時間がたつと答えが出て、次へ進みます。先生は操作しなくてだいじょうぶです。記録は残りません。</p>
+  <div class="grid g4">
+    <div><label for="oCount">問題数</label><select id="oCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+    <div><label for="oSec">1問の時間</label><select id="oSec"><option value="3">3秒</option><option value="5" selected>5秒</option><option value="8">8秒</option></select></div>
+    <div><label for="oDir">向き</label><select id="oDir"><option value="ab">英語→日本語</option><option value="ba">日本語→英語</option><option value="mix">まぜる</option></select></div>
+    <div><label for="oType">出し方</label><select id="oType"><option value="card">答えだけ出す</option><option value="quiz">4択（正解が光る）</option><option value="team">チーム対戦</option></select></div>
+  </div>
+  <div id="teamBox" class="hide">
+    <p class="muted">答えが出たら、先生が正解したチームのボタンを押します（数字キー 1〜4 でも押せます。0 は「正解なし」）。点は記録に残りません。</p>
+    <div class="grid"><div><label for="oTeams">チームの数</label><select id="oTeams"><option>2</option><option>3</option><option selected>4</option></select></div></div>
+    <div class="teams">
+      <div><label for="tn0">チーム1の名前</label><input type="text" id="tn0" value="A" maxlength="8"></div>
+      <div><label for="tn1">チーム2の名前</label><input type="text" id="tn1" value="B" maxlength="8"></div>
+      <div class="tbox"><label for="tn2">チーム3の名前</label><input type="text" id="tn2" value="C" maxlength="8"></div>
+      <div class="tbox"><label for="tn3">チーム4の名前</label><input type="text" id="tn3" value="D" maxlength="8"></div>
+    </div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="oFull" checked>全画面で始める</label>
+    <label class="check hide" id="oSpeakBox"><input type="checkbox" id="oSpeak">英語を自動で読み上げる</label>
+  </div>
+  <div class="row"><button id="openObi" class="main" disabled>▶ スタート</button></div>
+  <p class="muted">止める <kbd>スペース</kbd>　1つ戻る <kbd>←</kbd>　とばす <kbd>→</kbd>　終わる <kbd>Esc</kbd></p>
+  <p class="msg" id="msgObi" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3"><span class="no teacher">3</span><span class="no stuonly">2</span><span class="teacher">授業で映す（4択クイズ・カード）</span><span class="stuonly">練習する</span></h2>
+  <p class="muted teacher">自分のペースで進めるときに。プロジェクターや電子黒板に映して使います。スペースキーかクリックで進みます。答えた記録は残りません。</p><p class="muted stuonly">画面をタップして進みます。最後に「〇問中〇問 正解」と出ます。記録は残りません。</p>
+  <div class="grid">
+    <div><label for="sDir">出す向き</label><select id="sDir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
+  </div>
+  <div class="tiles">
+    <button id="openQuiz" disabled><span class="tt">4択クイズ</span><span class="ts">4つから選ぶ。連続正解でコンボ！</span></button>
+    <button id="openCards" disabled><span class="tt">フラッシュカード</span><span class="ts">めくって覚える。自分のペースで</span></button>
+  </div>
+  <p class="msg" id="msgStage" aria-live="polite"></p>
+  <div class="teacher">
+    <h3>生徒の端末で練習する</h3>
+    <p class="muted">いまの一覧が入った「生徒用のファイル」（.html 1つ）を作ります。Google Classroom などで配ると、生徒は自分の端末（Chromebook・iPad など）で、4択クイズとカードだけを使えます。先生用の設定は出ません。生徒の答えは、生徒の端末の外に送られません。名前を入れるところもありません。</p>
+    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="単語クイズ_生徒用"></div></div>
+    <div class="row"><button id="makeStu" class="main" disabled>生徒用のファイルを作る</button></div>
+    <p class="msg" id="msgStu" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="s4" class="teacher">
+  <h2 id="s4"><span class="no">4</span>印刷用の小テストを作る</h2>
+  <div class="grid g4">
+    <div><label for="title">テストの名前</label><input type="text" id="title" value="単語テスト"></div>
+    <div><label for="dir">問題の向き</label><select id="dir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
+    <div><label for="count">問題数</label><select id="count"><option value="0">すべて</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div>
+    <div><label for="hint">スペルのヒント（答えが英語のとき）</label><select id="hint"><option value="0">なし</option><option value="1">文字数</option><option value="2">文字数＋最初の文字</option></select></div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="ab2" checked>A・Bの2種類を作る</label>
+    <label class="check"><input type="checkbox" id="fName" checked>名前らん</label>
+    <label class="check"><input type="checkbox" id="fDate" checked>日付らん</label>
+    <label class="check"><input type="checkbox" id="fScore" checked>点数らん</label>
+    <label class="check"><input type="checkbox" id="key" checked>答えのページ</label>
+  </div>
+  <div class="row">
+    <button id="print" class="main" disabled>印刷する</button>
+    <button id="reshuffle" disabled>並びを変える</button>
+  </div>
+  <p class="msg" id="msgTest" aria-live="polite"></p>
+  <div class="preview" id="preview" aria-label="印刷の見本"></div>
+</section>
+
+<footer class="teacher">
+  <ul>
+    <li>入れた単語は、このページの外に送りません。AIも使っていません。一覧は「この端末に一覧を残す」を選んだときだけ、この端末に残ります。</li>
+    <li>テスト用紙の名前らんは、空らんのまま印刷されます。生徒の名前や点数を入れる場所はありません。</li>
+    <li>教科書の本文や単語の一覧を、そのまま写して配るときは、著作権に気をつけてください（学級通信など、授業の外で使うときは特に）。</li>
+    <li>読み上げは、端末の中だけで動く声があるときにだけ出ます。</li>
+  </ul>
+  <p class="muted" id="srcNote"></p>
+  <p class="muted">作ったひと：Shun先生／版 <span id="ver"></span></p>
+</footer>
+</div>
+
+<div id="stage" class="screen hide" tabindex="-1" role="dialog" aria-modal="true" aria-label="授業で映す">
+  <div class="bar">
+    <button id="stClose">閉じる</button>
+    <button id="stFull">全画面</button>
+    <button id="stShuffle">並べ替え</button>
+    <button id="stRestart">はじめから</button>
+    <button id="stSpeak" class="hide">🔊 読み上げ</button>
+    <span class="prog" id="stProg"></span>
+  </div>
+  <div class="card" id="stCard"></div>
+  <div class="nav" id="stNav"></div>
+</div>
+
+<p class="stuonly wrap muted stunote">作ったひと：Shun先生。入れた単語と答えは、この端末の外に送りません。AIも使っていません。<span id="stuSrc"></span></p>
+
+<div id="obi" class="screen hide" tabindex="-1" role="dialog" aria-modal="true" aria-label="帯活動">
+  <div class="bar">
+    <button id="obClose">閉じる</button>
+    <button id="obFull">全画面</button>
+    <span class="prog" id="obProg"></span>
+  </div>
+  <div class="card" id="obCard"></div>
+  <div class="score" id="obScore"></div>
+  <div class="nav" id="obNav">
+    <button id="obBack">← 1つ戻る</button>
+    <button id="obPause" class="main">止める</button>
+    <button id="obSkip">とばす →</button>
+  </div>
+</div>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<div id="printArea"></div>
+
+<script>
+var VERSION = "/*VERSION*/";
+var LEVELS = /*LEVELS*/;
+/*ENGINE*/
+/*APP*/
+</script>
+</body>
+</html>
