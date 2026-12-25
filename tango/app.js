@@ -403,6 +403,12 @@
     setTimeout(function () { ss.resume(); ss.speak(u); }, 60);
   }
   /* iPhone・iPad は、ボタンを押した時に一度話させておかないと、そのあとの自動の読み上げが止められる */
+  function obShowNote(on) {
+    clearTimeout(ob.noteTimer);
+    $('obNote').classList.toggle('hide', !on);
+    $('obVoiceHelp').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) ob.noteTimer = setTimeout(function () { obShowNote(false); }, 8000);
+  }
   function obUnlockVoice() {
     if (!$('oSpeak').checked || !voice) return;
     try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang; window.speechSynthesis.speak(u); } catch (e) {}
@@ -538,9 +544,9 @@
     ob.teams = [];
     if (ob.type === 'team') for (var i = 0; i < Number($('oTeams').value); i++) ob.teams.push({ name: $('tn' + i).value.trim() || 'ABCD'.charAt(i), pt: 0 });
     obUnlockVoice();
-    clearTimeout(ob.noteTimer);
-    $('obNote').classList.toggle('hide', !($('oSpeak').checked && voice));
-    if ($('oSpeak').checked && voice) ob.noteTimer = setTimeout(function () { $('obNote').classList.add('hide'); }, 8000);
+    var speakOn = !!($('oSpeak').checked && voice);
+    $('obVoiceHelp').classList.toggle('hide', !speakOn);
+    obShowNote(speakOn);
     var el = $('obi');
     el.classList.remove('hide'); document.body.style.overflow = 'hidden';
     var canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
@@ -695,6 +701,7 @@
   $('stShuffle').addEventListener('click', function () { st.r = T.rng(Date.now() % 100000 + 3); makeDeck(); draw(); });
   $('stRestart').addEventListener('click', function () { st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = ''; draw(); });
   $('stSpeak').addEventListener('click', speak);
+  $('obVoiceHelp').addEventListener('click', function () { obShowNote($('obNote').classList.contains('hide')); });
   Array.prototype.forEach.call(document.querySelectorAll('#stage .bar button'), function (b) {
     b.addEventListener('click', function () { if (b.id !== 'stClose') $('stage').focus(); });
   });
