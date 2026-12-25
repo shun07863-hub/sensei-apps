@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AJN/yhGcAJCvYlc0etqywQTohjOoVRMgBGwzPoeUrxM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HNCc5d31uAMNk2R+EXUlgEDsvcaG1JkqIvFFzhtJ1CY='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -149,6 +149,7 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .rank .p1 span:first-child{color:var(--amber);text-shadow:0 0 26px rgba(251,191,36,.8)}
 /* 紙ふぶき */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.obnote{margin:.4em auto 0;max-width:40em;padding:.6em 1em;border-radius:12px;background:#fff;color:#1e1b4b;font-weight:700;text-align:center;font-size:clamp(14px,2.2vw,20px)}
 .fx i{position:absolute;top:-4vh;width:12px;height:18px;border-radius:3px;animation:fall var(--t,1.6s) cubic-bezier(.25,.6,.4,1) forwards;animation-delay:var(--dl,0s)}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x,0),110vh) rotate(var(--r,540deg))}}
 @media (prefers-reduced-motion:reduce){
@@ -382,6 +383,7 @@ footer .muted,.stunote{color:#a5b4fc}
     <button id="obFull">全画面</button>
     <span class="prog" id="obProg"></span>
   </div>
+  <p class="obnote hide" id="obNote" role="status">🔈 声が出ないときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <div class="card" id="obCard"></div>
   <div class="score" id="obScore"></div>
   <div class="nav" id="obNav">
@@ -1137,8 +1139,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   /* iPhone・iPad は、ボタンを押した時に一度話させておかないと、そのあとの自動の読み上げが止められる */
   function obUnlockVoice() {
     if (!$('oSpeak').checked || !voice) return;
-    var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang;
-    window.speechSynthesis.speak(u);
+    try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang; window.speechSynthesis.speak(u); } catch (e) {}
   }
   function obAsk() {
     ob.phase = 'ask'; ob.total = ob.left = ob.sec * 1000;
@@ -1271,6 +1272,9 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     ob.teams = [];
     if (ob.type === 'team') for (var i = 0; i < Number($('oTeams').value); i++) ob.teams.push({ name: $('tn' + i).value.trim() || 'ABCD'.charAt(i), pt: 0 });
     obUnlockVoice();
+    clearTimeout(ob.noteTimer);
+    $('obNote').classList.toggle('hide', !($('oSpeak').checked && voice));
+    if ($('oSpeak').checked && voice) ob.noteTimer = setTimeout(function () { $('obNote').classList.add('hide'); }, 8000);
     var el = $('obi');
     el.classList.remove('hide'); document.body.style.overflow = 'hidden';
     var canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
@@ -1410,7 +1414,10 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
   });
   if (voice) $('oSpeakBox').classList.remove('hide');
-  $('oSpeak').addEventListener('change', function () { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); });
+  function syncSpeakNote() { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); }
+  $('oSpeak').addEventListener('change', syncSpeakNote);
+  window.addEventListener('pageshow', syncSpeakNote);
+  syncSpeakNote();
   if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { $('oSpeakBox').classList.toggle('hide', !voice); });
 
   /* 生徒用 */

@@ -405,8 +405,7 @@
   /* iPhone・iPad は、ボタンを押した時に一度話させておかないと、そのあとの自動の読み上げが止められる */
   function obUnlockVoice() {
     if (!$('oSpeak').checked || !voice) return;
-    var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang;
-    window.speechSynthesis.speak(u);
+    try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang; window.speechSynthesis.speak(u); } catch (e) {}
   }
   function obAsk() {
     ob.phase = 'ask'; ob.total = ob.left = ob.sec * 1000;
@@ -539,6 +538,9 @@
     ob.teams = [];
     if (ob.type === 'team') for (var i = 0; i < Number($('oTeams').value); i++) ob.teams.push({ name: $('tn' + i).value.trim() || 'ABCD'.charAt(i), pt: 0 });
     obUnlockVoice();
+    clearTimeout(ob.noteTimer);
+    $('obNote').classList.toggle('hide', !($('oSpeak').checked && voice));
+    if ($('oSpeak').checked && voice) ob.noteTimer = setTimeout(function () { $('obNote').classList.add('hide'); }, 8000);
     var el = $('obi');
     el.classList.remove('hide'); document.body.style.overflow = 'hidden';
     var canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
@@ -678,7 +680,10 @@
     else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
   });
   if (voice) $('oSpeakBox').classList.remove('hide');
-  $('oSpeak').addEventListener('change', function () { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); });
+  function syncSpeakNote() { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); }
+  $('oSpeak').addEventListener('change', syncSpeakNote);
+  window.addEventListener('pageshow', syncSpeakNote);
+  syncSpeakNote();
   if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { $('oSpeakBox').classList.toggle('hide', !voice); });
 
   /* 生徒用 */
