@@ -351,6 +351,7 @@ footer .muted,.stunote{color:#a5b4fc}
 
 <section aria-labelledby="s3">
   <h2 id="s3"><span class="no teacher">3</span><span class="no stuonly">2</span><span class="teacher">授業で映す（4択クイズ・カード）</span><span class="stuonly">練習する</span></h2>
+  <p class="stuonly muted">🔊 読み上げを使うときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <p class="muted teacher">自分のペースで進めるときに。プロジェクターや電子黒板に映して使います。スペースキーかクリックで進みます。答えた記録は残りません。</p><p class="muted stuonly">画面をタップして進みます。最後に「〇問中〇問 正解」と出ます。記録は残りません。</p>
   <div class="grid">
     <div><label for="sDir">出す向き</label><select id="sDir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
@@ -411,8 +412,10 @@ footer .muted,.stunote{color:#a5b4fc}
     <button id="stShuffle">並べ替え</button>
     <button id="stRestart">はじめから</button>
     <button id="stSpeak" class="hide">🔊 読み上げ</button>
+    <button id="stVoiceHelp" class="hide" aria-controls="stNote" aria-expanded="false">声が出ない？</button>
     <span class="prog" id="stProg"></span>
   </div>
+  <p class="obnote hide" id="stNote" role="status">🔈 声が出ないときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <div class="card" id="stCard"></div>
   <div class="nav" id="stNav"></div>
 </div>

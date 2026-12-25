@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lrVsVT8234wczL09NkZtz/7XKYhgrcx0DAq1D+ozys4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f1M0BBeOBar6tvo6zsEm02ZOV86b+4pKGFDkg4Da+nM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -351,6 +351,7 @@ footer .muted,.stunote{color:#a5b4fc}
 
 <section aria-labelledby="s3">
   <h2 id="s3"><span class="no teacher">3</span><span class="no stuonly">2</span><span class="teacher">授業で映す（4択クイズ・カード）</span><span class="stuonly">練習する</span></h2>
+  <p class="stuonly muted">🔊 読み上げを使うときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <p class="muted teacher">自分のペースで進めるときに。プロジェクターや電子黒板に映して使います。スペースキーかクリックで進みます。答えた記録は残りません。</p><p class="muted stuonly">画面をタップして進みます。最後に「〇問中〇問 正解」と出ます。記録は残りません。</p>
   <div class="grid">
     <div><label for="sDir">出す向き</label><select id="sDir"><option value="ab">左→右</option><option value="ba">右→左</option><option value="mix">まぜる</option></select></div>
@@ -411,8 +412,10 @@ footer .muted,.stunote{color:#a5b4fc}
     <button id="stShuffle">並べ替え</button>
     <button id="stRestart">はじめから</button>
     <button id="stSpeak" class="hide">🔊 読み上げ</button>
+    <button id="stVoiceHelp" class="hide" aria-controls="stNote" aria-expanded="false">声が出ない？</button>
     <span class="prog" id="stProg"></span>
   </div>
+  <p class="obnote hide" id="stNote" role="status">🔈 声が出ないときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <div class="card" id="stCard"></div>
   <div class="nav" id="stNav"></div>
 </div>
@@ -1056,7 +1059,14 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     if ((st.shown || st.answered) && T.isEnglish(c.ans)) return c.ans;
     return '';
   }
-  function updateSpeak() { $('stSpeak').classList.toggle('hide', !(voice && speakText())); }
+  function updateSpeak() { var on = !!(voice && speakText()); $('stSpeak').classList.toggle('hide', !on); $('stVoiceHelp').classList.toggle('hide', !voice); }
+  var stNoteTimer = 0;
+  function stShowNote(on) {
+    clearTimeout(stNoteTimer);
+    $('stNote').classList.toggle('hide', !on);
+    $('stVoiceHelp').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) stNoteTimer = setTimeout(function () { stShowNote(false); }, 8000);
+  }
   function speak() {
     var t = speakText(); if (!voice || !t) return;
     ttsSay(t);
@@ -1596,6 +1606,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   $('stShuffle').addEventListener('click', function () { st.r = T.rng(Date.now() % 100000 + 3); makeDeck(); draw(); });
   $('stRestart').addEventListener('click', function () { st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = ''; draw(); });
   $('stSpeak').addEventListener('click', speak);
+  $('stVoiceHelp').addEventListener('click', function () { var opening = $('stNote').classList.contains('hide'); stShowNote(opening); if (opening && voice) ttsSay('Hello'); });
   $('obVoiceHelp').addEventListener('click', function () { var opening = $('obNote').classList.contains('hide'); obShowNote(opening); if (opening && voice) ttsSay('Hello'); });
   $('oSpeakTest').addEventListener('click', function () { if (voice) ttsSay('Hello. Let\'s start.'); });
   Array.prototype.forEach.call(document.querySelectorAll('#stage .bar button'), function (b) {

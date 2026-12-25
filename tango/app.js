@@ -257,7 +257,14 @@
     if ((st.shown || st.answered) && T.isEnglish(c.ans)) return c.ans;
     return '';
   }
-  function updateSpeak() { $('stSpeak').classList.toggle('hide', !(voice && speakText())); }
+  function updateSpeak() { var on = !!(voice && speakText()); $('stSpeak').classList.toggle('hide', !on); $('stVoiceHelp').classList.toggle('hide', !voice); }
+  var stNoteTimer = 0;
+  function stShowNote(on) {
+    clearTimeout(stNoteTimer);
+    $('stNote').classList.toggle('hide', !on);
+    $('stVoiceHelp').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) stNoteTimer = setTimeout(function () { stShowNote(false); }, 8000);
+  }
   function speak() {
     var t = speakText(); if (!voice || !t) return;
     ttsSay(t);
@@ -797,6 +804,7 @@
   $('stShuffle').addEventListener('click', function () { st.r = T.rng(Date.now() % 100000 + 3); makeDeck(); draw(); });
   $('stRestart').addEventListener('click', function () { st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = ''; draw(); });
   $('stSpeak').addEventListener('click', speak);
+  $('stVoiceHelp').addEventListener('click', function () { var opening = $('stNote').classList.contains('hide'); stShowNote(opening); if (opening && voice) ttsSay('Hello'); });
   $('obVoiceHelp').addEventListener('click', function () { var opening = $('obNote').classList.contains('hide'); obShowNote(opening); if (opening && voice) ttsSay('Hello'); });
   $('oSpeakTest').addEventListener('click', function () { if (voice) ttsSay('Hello. Let\'s start.'); });
   Array.prototype.forEach.call(document.querySelectorAll('#stage .bar button'), function (b) {
