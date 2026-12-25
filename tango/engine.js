@@ -1,4 +1,4 @@
-/* 単語テスト＆クイズメーカー — しくみ（画面の中だけで動く。外には何も送らない。AIは使わない） */
+/* ワードラッシュ — しくみ（画面の中だけで動く。外には何も送らない。AIは使わない） */
 (function (root) {
   'use strict';
 
@@ -326,6 +326,28 @@
   /* 答えを見せる時間（ミリ秒） */
   function showMs(sec) { return sec <= 3 ? 2000 : sec <= 5 ? 3000 : 4000; }
 
-  var api = { obiDeck: obiDeck, rankTeams: rankTeams, showMs: showMs, decodeText: decodeText, parseDelimited: parseDelimited, readXlsx: readXlsx, canReadXlsx: canReadXlsx, rowsToItems: rowsToItems, looksHeader: looksHeader, maxCols: maxCols, colIndex: colIndex, pickWords: pickWords, parse: parse, rng: rng, shuffle: shuffle, makeTests: makeTests, choices: choices, uniqueCount: uniqueCount, hint: hint, isEnglish: isEnglish, splitLine: splitLine };
+
+  /* ===== 範囲をしぼる ===== */
+  function wordKey(it) { return it.a + '\t' + it.b; }
+  /* all：一覧の全部（pos があってもなくてもよい）。o：{ from, to（1から数える。空なら端まで）, pos：品詞の配列（空ならしぼらない）, off：外した語の key の配列 }
+     返すもの：{ items：使う語, shown：番号と品詞で残った語（1語ずつのチェックに出す）} */
+  function narrow(all, o) {
+    o = o || {};
+    var from = Math.max(1, Number(o.from) || 1), to = Number(o.to) || all.length;
+    var pos = o.pos && o.pos.length ? o.pos : null, off = {};
+    (o.off || []).forEach(function (k) { off[k] = true; });
+    var shown = [], items = [];
+    all.forEach(function (it, i) {
+      var n = i + 1;
+      if (n < from || n > to) return;
+      if (pos && it.pos && pos.indexOf(it.pos) < 0) return;
+      var x = { no: n, a: it.a, b: it.b, pos: it.pos, key: wordKey(it), on: !off[wordKey(it)] };
+      shown.push(x);
+      if (x.on) items.push({ a: it.a, b: it.b });
+    });
+    return { items: items, shown: shown };
+  }
+
+  var api = { narrow: narrow, wordKey: wordKey, obiDeck: obiDeck, rankTeams: rankTeams, showMs: showMs, decodeText: decodeText, parseDelimited: parseDelimited, readXlsx: readXlsx, canReadXlsx: canReadXlsx, rowsToItems: rowsToItems, looksHeader: looksHeader, maxCols: maxCols, colIndex: colIndex, pickWords: pickWords, parse: parse, rng: rng, shuffle: shuffle, makeTests: makeTests, choices: choices, uniqueCount: uniqueCount, hint: hint, isEnglish: isEnglish, splitLine: splitLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tango = api;
 })(this);

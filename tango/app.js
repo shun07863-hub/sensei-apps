@@ -17,6 +17,8 @@
   try { var pe = document.getElementById('preset'); if (pe) PRE = JSON.parse(pe.getAttribute('data-p')); } catch (e) { PRE = null; }
   var items = [];
   var fromLevel = null; /* レベルの一覧から選んだときの出典 */
+  var allItems = []; /* 一覧の全部。items は、そこから「範囲をしぼる」で残った語 */
+  var nar = { from: '', to: '', pos: [], off: [] }; /* pos が空のときは品詞でしぼらない */
   var seed = (Date.now() % 100000) + 1;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -27,14 +29,14 @@
   function save() {
     if (PRE) return;
     try {
-      if ($('keep').checked) localStorage.setItem(KEY, JSON.stringify({ text: $('src').value, labA: $('labA').value, labB: $('labB').value, fromLevel: fromLevel }));
+      if ($('keep').checked) localStorage.setItem(KEY, JSON.stringify({ text: $('src').value, labA: $('labA').value, labB: $('labB').value, fromLevel: fromLevel, nar: nar }));
       else localStorage.removeItem(KEY);
     } catch (e) {}
   }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (s) { $('src').value = s.text || ''; $('labA').value = s.labA || '英語'; $('labB').value = s.labB || '日本語'; $('keep').checked = true; fromLevel = s.fromLevel || null; }
+      if (s) { $('src').value = s.text || ''; $('labA').value = s.labA || '英語'; $('labB').value = s.labB || '日本語'; $('keep').checked = true; fromLevel = s.fromLevel || null; if (s.nar) nar = s.nar; }
     } catch (e) {}
   }
 
@@ -47,8 +49,12 @@
 
   function update() {
     var r = T.parse($('src').value);
-    items = r.items;
-    var msg = items.length ? items.length + '語を読みこみました。' : 'まだ単語がありません。';
+    allItems = r.items;
+    if (fromLevel) allItems.forEach(function (it) { it.pos = POSMAP[it.a] || ''; });
+    var nr = T.narrow(allItems, { from: nar.from, to: nar.to, pos: nar.pos, off: nar.off });
+    items = nr.items;
+    renderNarrow(nr.shown);
+    var msg = allItems.length ? allItems.length + '語を読みこみました。' + (items.length < allItems.length ? 'そのうち ' + items.length + '語を使います（範囲をしぼっています）。' : '') : 'まだ単語がありません。';
     if (r.skipped.length) msg += '　読めなかった行：' + r.skipped.slice(0, 8).join('・') + '行目' + (r.skipped.length > 8 ? 'ほか' : '') + '（区切りを入れてください）';
     $('parsed').textContent = msg;
     var has = items.length > 0;
@@ -57,7 +63,51 @@
     $('msgStage').textContent = has && T.uniqueCount(items, 'a') < 4 ? '単語が4つより少ないので、4択クイズの選択肢は少なくなります。' : '';
     if (items.length === 1) $('msgStage').textContent = '4択クイズは、単語が2つ以上いります。';
     renderTests();
+    var zero = allItems.length > 0 && !items.length;
+    var why = '範囲をしぼった結果、0語になっています。「範囲をしぼる」で使う語を選んでください。';
+    $('nMsg').textContent = zero ? why : '';
+    $('msgObi').textContent = zero ? why : '';
+    if (zero) { $('msgStage').textContent = why; $('msgTest').textContent = why; }
     save();
+  }
+
+  /* ===== 範囲をしぼる（選んだ範囲は外に送らない） ===== */
+  var POSMAP = {};
+  LEVELS.forEach(function (L) { L.items.forEach(function (it) { if (!POSMAP[it.w]) POSMAP[it.w] = it.pos; }); });
+  function resetNarrow() {
+    nar = { from: '', to: '', pos: [], off: [] };
+    $('nFrom').value = ''; $('nTo').value = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.checked = true; });
+  }
+  function renderNarrow(shown) {
+    var hasPos = allItems.length > 0 && allItems.every(function (it) { return it.pos; });
+    $('nPosBox').classList.toggle('hide', !hasPos);
+    if ($('nFrom').value !== String(nar.from || '')) $('nFrom').value = nar.from || '';
+    if ($('nTo').value !== String(nar.to || '')) $('nTo').value = nar.to || '';
+    $('nFrom').max = $('nTo').max = Math.max(1, allItems.length);
+    Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.checked = !nar.pos.length || nar.pos.indexOf(c.value) >= 0; });
+    var c = $('nCount');
+    c.textContent = allItems.length ? allItems.length + '語中 ' + items.length + '語' : 'まだ単語がありません';
+    c.classList.toggle('zero', allItems.length > 0 && !items.length);
+    var h = '';
+    shown.forEach(function (x) {
+      h += '<label class="' + (x.on ? '' : 'off') + '"><input type="checkbox" data-key="' + esc(x.key) + '"' + (x.on ? ' checked' : '') + '><span class="nn">' + x.no + '</span><span class="na">' + esc(x.a) + '</span><span class="nb">' + esc(x.b) + '</span></label>';
+    });
+    $('nList').innerHTML = h || '<p class="muted" style="padding:8px">番号・品詞の条件に合う語がありません。</p>';
+  }
+  function readNarrow() {
+    var f = parseInt($('nFrom').value, 10), t = parseInt($('nTo').value, 10);
+    nar.from = f > 0 ? f : ''; nar.to = t > 0 ? t : '';
+    var pos = Array.prototype.filter.call(document.querySelectorAll('.npos'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    nar.pos = pos.length === 4 ? [] : (pos.length ? pos : ['none']);
+    update();
+  }
+  function setVisible(on) {
+    var keys = Array.prototype.map.call($('nList').querySelectorAll('input[data-key]'), function (i) { return i.getAttribute('data-key'); });
+    var off = {}; nar.off.forEach(function (k) { off[k] = true; });
+    keys.forEach(function (k) { if (on) delete off[k]; else off[k] = true; });
+    nar.off = Object.keys(off);
+    update();
   }
 
   /* 印刷用の紙 */
@@ -79,7 +129,7 @@
       h += '<li><span class="n">' + it.no + '</span><span class="q">' + esc(it.q) + '</span><span class="a">' + (isKey ? esc(it.ans) : hint) + '</span></li>';
     });
     h += '</ol>';
-    if (page === pages) h += '<div class="foot">作成：単語テスト＆クイズメーカー' + (fromLevel ? '<br>' + esc(fromLevel) : '') + '</div>';
+    if (page === pages) h += '<div class="foot">作成：ワードラッシュ' + (fromLevel ? '<br>' + esc(fromLevel) : '') + '</div>';
     return h + '</div>';
   }
 
@@ -283,7 +333,7 @@
       o.textContent = L.label + (L.status === 'draft' ? '（下書き）' : '');
       $('level').appendChild(o);
     });
-    $('srcNote').textContent = LEVELS.map(function (L) { return L.source; }).join(' ');
+    $('srcNote').textContent = LEVELS.map(function (L) { return L.source; }).filter(function (x, i, arr) { return arr.indexOf(x) === i; }).join(' ');
   }
   function showLevel() {
     var L = levelById($('level').value);
@@ -297,8 +347,20 @@
     var list = T.pickWords(L.items, { pos: pos, count: Number($('lcount').value), seed: Date.now() % 1000000 + 1 });
     $('src').value = list.map(function (it) { return it.w + ', ' + it.m; }).join('\n');
     $('labA').value = '英語'; $('labB').value = '日本語';
-    fromLevel = L.source;
+    fromLevel = L.source; resetNarrow();
     $('lmsg').textContent = list.length + '語を入れました。下の一覧は、自由に直せます。';
+    updateLabels(); update();
+  }
+
+  function allLevel() {
+    var L = levelById($('level').value); if (!L) return;
+    var pos = Array.prototype.filter.call(document.querySelectorAll('.lpos'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!pos.length) { $('lmsg').textContent = '品詞を1つ以上選んでください。'; return; }
+    var list = L.items.filter(function (it) { return pos.indexOf(it.pos) >= 0; });
+    $('src').value = list.map(function (it) { return it.w + ', ' + it.m; }).join('\n');
+    $('labA').value = '英語'; $('labB').value = '日本語';
+    fromLevel = L.source; resetNarrow();
+    $('lmsg').textContent = list.length + '語を番号順に入れました。「範囲をしぼる」で、使う番号を選べます。';
     updateLabels(); update();
   }
 
@@ -355,7 +417,7 @@
       if (ha && hb && ha.length <= 10 && hb.length <= 10) { $('labA').value = ha; $('labB').value = hb; }
     }
     $('src').value = r.items.map(function (it) { return it.a.replace(/\t/g, ' ') + '\t' + it.b.replace(/\t/g, ' '); }).join('\n');
-    fromLevel = null;
+    fromLevel = null; resetNarrow();
     $('imp').classList.add('hide');
     $('impMsg').textContent = r.items.length + '語を一覧に入れました。下の一覧で直せます。' +
       (r.skipped.length ? '読めなかった行（片方が空）：' + r.skipped.slice(0, 10).join('・') + '行目' + (r.skipped.length > 10 ? 'ほか' + (r.skipped.length - 10) + '行' : '') : '');
@@ -383,7 +445,7 @@
       }
       var text = T.decodeText(buf);
       if (ext === 'txt' && text.indexOf('\t') < 0) { /* ふつうの文：そのまま一覧に入れる */
-        $('src').value = text.replace(/\r\n?/g, '\n').trim(); fromLevel = null;
+        $('src').value = text.replace(/\r\n?/g, '\n').trim(); fromLevel = null; resetNarrow();
         $('impMsg').textContent = '「' + name + '」を一覧に入れました。'; update(); return;
       }
       impShow([{ name: name, rows: T.parseDelimited(text, ext === 'csv' ? ',' : '\t') }], name);
@@ -579,7 +641,7 @@
     var tag = '<div id="preset" hidden data-p="' + escAttr(JSON.stringify(data)) + '"></div>';
     var at = PRISTINE.indexOf('<body>') + 6;
     var html = PRISTINE.slice(0, at) + '\n' + tag + PRISTINE.slice(at);
-    var name = ($('stuName').value.trim() || '単語クイズ_生徒用').replace(/[\\/:*?"<>|]/g, '_') + '.html';
+    var name = ($('stuName').value.trim() || 'ワードラッシュ_生徒用').replace(/[\\/:*?"<>|]/g, '_') + '.html';
     var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     var a = document.createElement('a'); a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -588,6 +650,7 @@
   }
   function stuChoose() {
     var v = $('stuList').value, L = levelById(v);
+    resetNarrow();
     if (v === 'pre' && PRE) {
       $('src').value = PRE.text; $('labA').value = PRE.labA || '英語'; $('labB').value = PRE.labB || '日本語'; fromLevel = PRE.source || null;
     } else if (L) {
@@ -602,7 +665,7 @@
   }
   function initStudent() {
     document.body.classList.add('student');
-    document.title = '単語クイズ（練習用）｜Shun先生';
+    document.title = 'ワードラッシュ（練習用）｜Shun先生';
     var sel = $('stuList');
     if (PRE) { var o = document.createElement('option'); o.value = 'pre'; o.textContent = '先生がくれた一覧'; sel.appendChild(o); }
     LEVELS.forEach(function (L) { var o2 = document.createElement('option'); o2.value = L.id; o2.textContent = L.label + '（20語をランダムに）'; sel.appendChild(o2); });
@@ -622,14 +685,26 @@
   $('src').addEventListener('input', update);
   $('level').addEventListener('change', showLevel);
   $('lpick').addEventListener('click', pickLevel);
+  $('lall').addEventListener('click', allLevel);
+  ['nFrom', 'nTo'].forEach(function (id) { $(id).addEventListener('input', readNarrow); });
+  Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.addEventListener('change', readNarrow); });
+  $('nRangeAll').addEventListener('click', function () { $('nFrom').value = ''; $('nTo').value = ''; readNarrow(); });
+  $('nOn').addEventListener('click', function () { setVisible(true); });
+  $('nOff').addEventListener('click', function () { setVisible(false); });
+  $('nList').addEventListener('change', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-key'); if (k == null) return;
+    var i = nar.off.indexOf(k);
+    if (e.target.checked) { if (i >= 0) nar.off.splice(i, 1); } else if (i < 0) nar.off.push(k);
+    update();
+  });
   ['labA', 'labB'].forEach(function (id) { $(id).addEventListener('input', function () { updateLabels(); renderTests(); save(); }); });
   ['title', 'dir', 'count', 'hint', 'ab2', 'fName', 'fDate', 'fScore', 'key'].forEach(function (id) {
     $(id).addEventListener(id === 'title' ? 'input' : 'change', renderTests);
   });
   $('keep').addEventListener('change', save);
-  $('sample').addEventListener('click', function () { fromLevel = null; $('src').value = SAMPLE; $('labA').value = '英語'; $('labB').value = '日本語'; updateLabels(); update(); });
+  $('sample').addEventListener('click', function () { fromLevel = null; resetNarrow(); $('src').value = SAMPLE; $('labA').value = '英語'; $('labB').value = '日本語'; updateLabels(); update(); });
   $('clear').addEventListener('click', function () {
-    $('src').value = ''; $('keep').checked = false; fromLevel = null;
+    $('src').value = ''; $('keep').checked = false; fromLevel = null; resetNarrow();
     try { localStorage.removeItem(KEY); } catch (e) {}
     update();
   });

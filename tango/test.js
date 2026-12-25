@@ -44,6 +44,7 @@ assert.strictEqual(T.hint('get up',2),'g _ _　u _（3・2文字）');
 assert.strictEqual(T.hint("don't",1),"_ _ _ ' _（4文字）");
 assert.strictEqual(T.hint('apple',0),'');
 assert(T.isEnglish('get up')&&!T.isEnglish('りんご'));
+const fs0=require('fs');
 // 6. レベルの一覧（CEFR-J A1）
 const L=require('./wordlists/cefrj_a1.json');
 assert.strictEqual(L.items.length,100);
@@ -56,6 +57,40 @@ assert.strictEqual(pk.length,10); assert(pk.every(x=>x.pos==='verb')); assert.st
 assert.strictEqual(T.pickWords(L.items,{pos:['adverb'],count:50,seed:3}).length,9,'足りないときはあるだけ');
 assert.strictEqual(T.pickWords(L.items,{pos:[],count:50,seed:3}).length,50);
 assert.notStrictEqual(T.pickWords(L.items,{count:20,seed:1}).map(x=>x.w).join(),T.pickWords(L.items,{count:20,seed:2}).map(x=>x.w).join(),'ランダム');
+// 6b. CEFR-J A2（下書き）
+{
+  const L2=require('./wordlists/cefrj_a2.json');
+  assert.strictEqual(L2.id,'cefrj-a2'); assert.strictEqual(L2.label,'CEFR-J A2（中学2〜3年程度）'); assert.strictEqual(L2.status,'draft');
+  assert.strictEqual(L2.items.length,100);
+  assert.strictEqual(new Set(L2.items.map(x=>x.w)).size,100,'A2 に同じ語がない');
+  assert(L2.items.every(x=>['noun','verb','adjective','adverb'].includes(x.pos)&&x.w&&x.m&&!x.w.includes('/')));
+  const a1w=new Set(L.items.map(x=>x.w)); assert(L2.items.every(x=>!a1w.has(x.w)),'A1 と重ならない');
+  const c={}; L2.items.forEach(x=>c[x.pos]=(c[x.pos]||0)+1);
+  assert.deepStrictEqual(c,{noun:45,verb:28,adjective:18,adverb:9});
+  assert.strictEqual(L2.source,L.source,'出典は A1 と同じ');
+  assert.deepStrictEqual(L2.items.map(x=>x.no),Array.from({length:100},(_,i)=>i+1));
+  const html=fs0.readFileSync('index.html','utf8');
+  assert(html.includes('"cefrj-a2"'),'index.html に A2 が入っている');
+}
+// 6c. 範囲をしぼる
+{
+  const all=L.items.map(x=>({a:x.w,b:x.m,pos:x.pos}));
+  let r=T.narrow(all,{from:1,to:20});
+  assert.strictEqual(r.items.length,20); assert.strictEqual(r.items[0].a,'family'); assert.strictEqual(r.shown[19].no,20);
+  r=T.narrow(all,{from:46,to:73,pos:['verb']}); assert.strictEqual(r.items.length,28,'46〜73番は動詞28語');
+  r=T.narrow(all,{from:1,to:100,pos:['adverb']}); assert.strictEqual(r.items.length,9);
+  r=T.narrow(all,{from:1,to:20,off:[T.wordKey(all[0]),T.wordKey(all[1])]});
+  assert.strictEqual(r.items.length,18); assert.strictEqual(r.shown.length,20); assert(!r.shown[0].on);
+  assert.strictEqual(T.narrow(all,{}).items.length,100,'しぼらないときは全部');
+  assert.strictEqual(T.narrow(all,{from:30,to:10}).items.length,0,'0語');
+  const own=[{a:'x',b:'1'},{a:'y',b:'2'}]; assert.strictEqual(T.narrow(own,{pos:['noun']}).items.length,2,'品詞のない一覧は品詞でしぼらない');
+  // しぼった語だけが印刷テストとクイズに出る
+  const ok=new Set(T.narrow(all,{from:1,to:20,off:[T.wordKey(all[0])]}).items.map(x=>x.a));
+  const sub=T.narrow(all,{from:1,to:20,off:[T.wordKey(all[0])]}).items;
+  const tt=T.makeTests(sub,{dir:'ab',seed:9}); assert(tt.A.concat(tt.B).every(q=>ok.has(q.q))); assert.strictEqual(tt.A.length,19);
+  for(let i=0;i<sub.length;i++){ T.choices(sub,i,'b',T.rng(i+1),4).forEach(c=>assert(sub.some(s=>s.b===c),'選択肢もしぼった語から')); }
+  assert(T.obiDeck(sub,{count:20,seed:4}).every(d=>ok.has(sub[d.idx].a)));
+}
 // 7. 検定の名前（商標）の文字がどこにもない（文字は \u コードで書く）
 const fs=require('fs');
 for (const f of fs.readdirSync('.').concat(fs.readdirSync('wordlists').map(f=>'wordlists/'+f))) {

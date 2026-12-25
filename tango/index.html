@@ -2,11 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-clbgMXhrTphKY6RKV254vmtj5psaXVFZtlq/XCxOQpw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8zr8beBHd+5jshlTwpjrlkk/upRndO7aTlUwjMfe+to='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>単語テスト＆クイズメーカー｜Shun先生</title>
+<title>ワードラッシュ｜Shun先生</title>
 <style>
 :root{
   --ink:#0b1020;--ink2:#141b33;--ink3:#1e2747;--line:#2c3763;
@@ -28,6 +28,7 @@ header .in{max-width:1080px;margin:0 auto}
 header h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;font-weight:900;letter-spacing:.01em;
   background:linear-gradient(100deg,#fff 0%,#c4b5fd 40%,#f9a8d4 70%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:.5em 0 0;color:#cbd5f5;max-width:46em}
+header .subt{margin:.15em 0 0;font-size:clamp(1rem,2.6vw,1.25rem);font-weight:800;color:#f9a8d4;letter-spacing:.04em}
 .pill{display:inline-flex;align-items:center;gap:.5em;margin-top:.8em;padding:.25em .9em;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e0e7ff;font-size:.85rem;font-weight:700}
 .pill::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 section{background:var(--paper);border-radius:22px;padding:22px 20px;margin-top:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
@@ -187,6 +188,25 @@ section.obi kbd{display:inline-block;padding:0 .45em;border-radius:6px;backgroun
 body.student .tiles button{min-height:150px}
 body.student .tiles button .tt{font-size:clamp(1.6rem,7vw,2.1rem)}
 .hide{display:none!important}
+/* 範囲をしぼる */
+.narrow{margin-top:14px;border-radius:16px;background:var(--soft);border:2px solid #dcd7fb}
+.narrow summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;padding:12px 16px;min-height:56px;font-weight:900}
+.narrow summary::-webkit-details-marker{display:none}
+.narrow summary .nt::before{content:"▶";display:inline-block;margin-right:.5em;font-size:.8em;color:var(--vio);transition:transform .15s}
+.narrow[open] summary .nt::before{transform:rotate(90deg)}
+.narrow .ncount{margin-left:auto;padding:.1em .8em;border-radius:99px;background:#fff;color:#5b21b6;font-size:.95rem}
+.narrow .ncount.zero{background:#fee2e2;color:#991b1b}
+.nbody{padding:0 16px 16px}
+.nrange{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nrange input{width:5em;text-align:center;background:#fff;border-color:#dcd7fb}
+.nlist{margin-top:10px;max-height:420px;overflow:auto;background:#fff;border-radius:12px;padding:4px}
+.nlist label{display:flex;align-items:center;gap:.6em;min-height:46px;padding:2px 10px;border-bottom:1px solid #eef0fb;font-weight:700;cursor:pointer}
+.nlist label:last-child{border-bottom:none}
+.nlist input{width:24px;height:24px;flex:none;accent-color:var(--vio)}
+.nlist .nn{min-width:2.4em;color:var(--sub);font-variant-numeric:tabular-nums;text-align:right}
+.nlist .nb{color:var(--sub);font-weight:500;margin-left:auto;text-align:right}
+.nlist label.off{opacity:.55}
+.nlist label.off .na{text-decoration:line-through}
 button,.drop,.screen .card{touch-action:manipulation}
 /* ファイルの読み込み */
 .drop{display:block;margin-top:14px;border:3px dashed #a78bfa;border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);cursor:pointer;font-weight:800;color:#4c1d95;transition:background .15s,border-color .15s,transform .15s}
@@ -216,7 +236,7 @@ footer .muted,.stunote{color:#a5b4fc}
 </head>
 <body>
 <header><div class="in">
-  <h1 class="teacher">単語テスト＆クイズメーカー</h1><h1 class="stuonly">単語クイズ（練習用）</h1>
+  <h1>ワードラッシュ</h1><p class="subt teacher">帯活動の単語クイズ＆テスト</p><p class="subt stuonly">練習用の単語クイズ</p>
   <p class="teacher">単語の一覧を入れると、授業のはじめの帯活動・チーム対戦・4択クイズ・フラッシュカード・印刷用の小テスト（答えつき）ができます。</p><p class="stuonly">一覧を選んで、4択クイズかカードで練習できます。答えは記録されず、この端末の外にも送られません。</p>
   <span class="pill">AIは使いません。入れた単語は、このページの外に送りません</span>
 </div></header>
@@ -259,9 +279,30 @@ footer .muted,.stunote{color:#a5b4fc}
     </div>
     <div class="grid"><div><label for="lcount">選ぶ数</label>
       <select id="lcount"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div></div>
-    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button></div>
+    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button><button id="lall">全部を番号順に入れる</button></div>
     <p class="msg" id="lmsg" aria-live="polite"></p>
   </div>
+  <details class="narrow" id="narrow">
+    <summary><span class="nt">範囲をしぼる</span><span class="ncount" id="nCount">まだ単語がありません</span></summary>
+    <div class="nbody">
+      <p class="muted">一覧の中から、使う語だけを選びます。番号・品詞・1語ずつを組み合わせられます。しぼった語は、帯活動・クイズ・カード・印刷テスト・生徒用ファイルのすべてで使われます。</p>
+      <h3>番号で</h3>
+      <div class="nrange"><input type="number" id="nFrom" min="1" inputmode="numeric" aria-label="はじめの番号" placeholder="1"><span>番 〜</span><input type="number" id="nTo" min="1" inputmode="numeric" aria-label="おわりの番号" placeholder="最後"><span>番</span><button id="nRangeAll">全部の番号</button></div>
+      <div id="nPosBox" class="hide">
+        <h3>品詞で</h3>
+        <div class="checks" role="group" aria-label="品詞でしぼる">
+          <label class="check"><input type="checkbox" class="npos" value="noun" checked>名詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="verb" checked>動詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="adjective" checked>形容詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="adverb" checked>副詞</label>
+        </div>
+      </div>
+      <h3>1語ずつ</h3>
+      <div class="row"><button id="nOn">全部えらぶ</button><button id="nOff">全部はずす</button></div>
+      <div class="nlist" id="nList" role="group" aria-label="使う語"></div>
+    </div>
+  </details>
+  <p class="msg" id="nMsg" aria-live="polite"></p>
   <p class="muted">貼るときは、1行に1つ。「apple, りんご」「apple＝りんご」のように、間にタブ・カンマ・「＝」「：」などを入れてください（自動で見分けます）。Excel やスプレッドシートの2列をそのまま貼ってもだいじょうぶです。</p>
   <div class="grid">
     <div><label for="labA">左の見出し</label><input type="text" id="labA" value="英語"></div>
@@ -321,7 +362,7 @@ footer .muted,.stunote{color:#a5b4fc}
   <div class="teacher">
     <h3>生徒の端末で練習する</h3>
     <p class="muted">いまの一覧が入った「生徒用のファイル」（.html 1つ）を作ります。Google Classroom などで配ると、生徒は自分の端末（Chromebook・iPad など）で、4択クイズとカードだけを使えます。先生用の設定は出ません。生徒の答えは、生徒の端末の外に送られません。名前を入れるところもありません。</p>
-    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="単語クイズ_生徒用"></div></div>
+    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="ワードラッシュ_生徒用"></div></div>
     <div class="row"><button id="makeStu" class="main" disabled>生徒用のファイルを作る</button></div>
     <p class="msg" id="msgStu" aria-live="polite"></p>
   </div>
@@ -400,8 +441,8 @@ footer .muted,.stunote{color:#a5b4fc}
 
 <script>
 var VERSION = "2026-12-25c";
-var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程度）", "status": "draft", "note": "代表の確認（1/4〜1/6）が終わるまでは下書き。確認後に status を final にする。", "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。", "from": "sns/51_A1の100語_下書き.md", "items": [{"no": 1, "w": "family", "m": "家族", "pos": "noun"}, {"no": 2, "w": "mother", "m": "母、お母さん", "pos": "noun"}, {"no": 3, "w": "father", "m": "父、お父さん", "pos": "noun"}, {"no": 4, "w": "brother", "m": "兄、弟", "pos": "noun"}, {"no": 5, "w": "sister", "m": "姉、妹", "pos": "noun"}, {"no": 6, "w": "friend", "m": "友だち", "pos": "noun"}, {"no": 7, "w": "teacher", "m": "先生", "pos": "noun"}, {"no": 8, "w": "student", "m": "生徒、学生", "pos": "noun"}, {"no": 9, "w": "school", "m": "学校", "pos": "noun"}, {"no": 10, "w": "class", "m": "授業、クラス", "pos": "noun"}, {"no": 11, "w": "homework", "m": "宿題", "pos": "noun"}, {"no": 12, "w": "book", "m": "本", "pos": "noun"}, {"no": 13, "w": "bag", "m": "かばん", "pos": "noun"}, {"no": 14, "w": "pen", "m": "ペン", "pos": "noun"}, {"no": 15, "w": "desk", "m": "机", "pos": "noun"}, {"no": 16, "w": "room", "m": "部屋", "pos": "noun"}, {"no": 17, "w": "house", "m": "家（建物）", "pos": "noun"}, {"no": 18, "w": "home", "m": "家、家庭", "pos": "noun"}, {"no": 19, "w": "city", "m": "市、都市", "pos": "noun"}, {"no": 20, "w": "park", "m": "公園", "pos": "noun"}, {"no": 21, "w": "station", "m": "駅", "pos": "noun"}, {"no": 22, "w": "library", "m": "図書館", "pos": "noun"}, {"no": 23, "w": "hospital", "m": "病院", "pos": "noun"}, {"no": 24, "w": "morning", "m": "朝、午前", "pos": "noun"}, {"no": 25, "w": "afternoon", "m": "午後", "pos": "noun"}, {"no": 26, "w": "week", "m": "週", "pos": "noun"}, {"no": 27, "w": "weekend", "m": "週末", "pos": "noun"}, {"no": 28, "w": "birthday", "m": "誕生日", "pos": "noun"}, {"no": 29, "w": "breakfast", "m": "朝ごはん", "pos": "noun"}, {"no": 30, "w": "lunch", "m": "昼ごはん", "pos": "noun"}, {"no": 31, "w": "dinner", "m": "夕ごはん", "pos": "noun"}, {"no": 32, "w": "water", "m": "水", "pos": "noun"}, {"no": 33, "w": "milk", "m": "牛乳", "pos": "noun"}, {"no": 34, "w": "fruit", "m": "果物", "pos": "noun"}, {"no": 35, "w": "dog", "m": "犬", "pos": "noun"}, {"no": 36, "w": "cat", "m": "ねこ", "pos": "noun"}, {"no": 37, "w": "bird", "m": "鳥", "pos": "noun"}, {"no": 38, "w": "flower", "m": "花", "pos": "noun"}, {"no": 39, "w": "tree", "m": "木", "pos": "noun"}, {"no": 40, "w": "river", "m": "川", "pos": "noun"}, {"no": 41, "w": "mountain", "m": "山", "pos": "noun"}, {"no": 42, "w": "music", "m": "音楽", "pos": "noun"}, {"no": 43, "w": "sport", "m": "スポーツ", "pos": "noun"}, {"no": 44, "w": "movie", "m": "映画", "pos": "noun"}, {"no": 45, "w": "picture", "m": "絵、写真", "pos": "noun"}, {"no": 46, "w": "go", "m": "行く", "pos": "verb"}, {"no": 47, "w": "come", "m": "来る", "pos": "verb"}, {"no": 48, "w": "eat", "m": "食べる", "pos": "verb"}, {"no": 49, "w": "drink", "m": "（動）飲む", "pos": "verb"}, {"no": 50, "w": "see", "m": "見える、会う", "pos": "verb"}, {"no": 51, "w": "look", "m": "（動）見る", "pos": "verb"}, {"no": 52, "w": "watch", "m": "（動）（じっと）見る", "pos": "verb"}, {"no": 53, "w": "listen", "m": "聞く", "pos": "verb"}, {"no": 54, "w": "read", "m": "読む", "pos": "verb"}, {"no": 55, "w": "write", "m": "書く", "pos": "verb"}, {"no": 56, "w": "speak", "m": "話す", "pos": "verb"}, {"no": 57, "w": "talk", "m": "話す、しゃべる", "pos": "verb"}, {"no": 58, "w": "play", "m": "（動）（スポーツを）する、遊ぶ", "pos": "verb"}, {"no": 59, "w": "study", "m": "勉強する", "pos": "verb"}, {"no": 60, "w": "learn", "m": "学ぶ、覚える", "pos": "verb"}, {"no": 61, "w": "like", "m": "（動）〜が好きだ", "pos": "verb"}, {"no": 62, "w": "want", "m": "〜がほしい", "pos": "verb"}, {"no": 63, "w": "make", "m": "作る", "pos": "verb"}, {"no": 64, "w": "cook", "m": "（動）料理する", "pos": "verb"}, {"no": 65, "w": "help", "m": "手伝う、助ける", "pos": "verb"}, {"no": 66, "w": "open", "m": "（動）開ける", "pos": "verb"}, {"no": 67, "w": "buy", "m": "買う", "pos": "verb"}, {"no": 68, "w": "walk", "m": "（動）歩く", "pos": "verb"}, {"no": 69, "w": "run", "m": "（動）走る", "pos": "verb"}, {"no": 70, "w": "swim", "m": "（動）泳ぐ", "pos": "verb"}, {"no": 71, "w": "sleep", "m": "眠る、寝る", "pos": "verb"}, {"no": 72, "w": "live", "m": "住む", "pos": "verb"}, {"no": 73, "w": "know", "m": "知っている", "pos": "verb"}, {"no": 74, "w": "big", "m": "大きい", "pos": "adjective"}, {"no": 75, "w": "small", "m": "小さい", "pos": "adjective"}, {"no": 76, "w": "long", "m": "長い", "pos": "adjective"}, {"no": 77, "w": "new", "m": "新しい", "pos": "adjective"}, {"no": 78, "w": "old", "m": "古い、年をとった", "pos": "adjective"}, {"no": 79, "w": "young", "m": "若い", "pos": "adjective"}, {"no": 80, "w": "good", "m": "よい", "pos": "adjective"}, {"no": 81, "w": "happy", "m": "うれしい、幸せな", "pos": "adjective"}, {"no": 82, "w": "sad", "m": "悲しい", "pos": "adjective"}, {"no": 83, "w": "hot", "m": "暑い、熱い", "pos": "adjective"}, {"no": 84, "w": "cold", "m": "（形）寒い、冷たい", "pos": "adjective"}, {"no": 85, "w": "beautiful", "m": "美しい", "pos": "adjective"}, {"no": 86, "w": "busy", "m": "忙しい", "pos": "adjective"}, {"no": 87, "w": "easy", "m": "かんたんな", "pos": "adjective"}, {"no": 88, "w": "difficult", "m": "難しい", "pos": "adjective"}, {"no": 89, "w": "interesting", "m": "おもしろい、興味深い", "pos": "adjective"}, {"no": 90, "w": "tired", "m": "疲れた", "pos": "adjective"}, {"no": 91, "w": "hungry", "m": "おなかがすいた", "pos": "adjective"}, {"no": 92, "w": "always", "m": "いつも", "pos": "adverb"}, {"no": 93, "w": "usually", "m": "ふだんは、たいてい", "pos": "adverb"}, {"no": 94, "w": "often", "m": "よく、しばしば", "pos": "adverb"}, {"no": 95, "w": "very", "m": "とても", "pos": "adverb"}, {"no": 96, "w": "also", "m": "〜も、また", "pos": "adverb"}, {"no": 97, "w": "here", "m": "ここに、ここで", "pos": "adverb"}, {"no": 98, "w": "today", "m": "（副）今日（は）", "pos": "adverb"}, {"no": 99, "w": "tomorrow", "m": "（副）明日（は）", "pos": "adverb"}, {"no": 100, "w": "now", "m": "今", "pos": "adverb"}]}];
-/* 単語テスト＆クイズメーカー — しくみ（画面の中だけで動く。外には何も送らない。AIは使わない） */
+var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程度）", "status": "draft", "note": "代表の確認（1/4〜1/6）が終わるまでは下書き。確認後に status を final にする。", "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。", "from": "sns/51_A1の100語_下書き.md", "items": [{"no": 1, "w": "family", "m": "家族", "pos": "noun"}, {"no": 2, "w": "mother", "m": "母、お母さん", "pos": "noun"}, {"no": 3, "w": "father", "m": "父、お父さん", "pos": "noun"}, {"no": 4, "w": "brother", "m": "兄、弟", "pos": "noun"}, {"no": 5, "w": "sister", "m": "姉、妹", "pos": "noun"}, {"no": 6, "w": "friend", "m": "友だち", "pos": "noun"}, {"no": 7, "w": "teacher", "m": "先生", "pos": "noun"}, {"no": 8, "w": "student", "m": "生徒、学生", "pos": "noun"}, {"no": 9, "w": "school", "m": "学校", "pos": "noun"}, {"no": 10, "w": "class", "m": "授業、クラス", "pos": "noun"}, {"no": 11, "w": "homework", "m": "宿題", "pos": "noun"}, {"no": 12, "w": "book", "m": "本", "pos": "noun"}, {"no": 13, "w": "bag", "m": "かばん", "pos": "noun"}, {"no": 14, "w": "pen", "m": "ペン", "pos": "noun"}, {"no": 15, "w": "desk", "m": "机", "pos": "noun"}, {"no": 16, "w": "room", "m": "部屋", "pos": "noun"}, {"no": 17, "w": "house", "m": "家（建物）", "pos": "noun"}, {"no": 18, "w": "home", "m": "家、家庭", "pos": "noun"}, {"no": 19, "w": "city", "m": "市、都市", "pos": "noun"}, {"no": 20, "w": "park", "m": "公園", "pos": "noun"}, {"no": 21, "w": "station", "m": "駅", "pos": "noun"}, {"no": 22, "w": "library", "m": "図書館", "pos": "noun"}, {"no": 23, "w": "hospital", "m": "病院", "pos": "noun"}, {"no": 24, "w": "morning", "m": "朝、午前", "pos": "noun"}, {"no": 25, "w": "afternoon", "m": "午後", "pos": "noun"}, {"no": 26, "w": "week", "m": "週", "pos": "noun"}, {"no": 27, "w": "weekend", "m": "週末", "pos": "noun"}, {"no": 28, "w": "birthday", "m": "誕生日", "pos": "noun"}, {"no": 29, "w": "breakfast", "m": "朝ごはん", "pos": "noun"}, {"no": 30, "w": "lunch", "m": "昼ごはん", "pos": "noun"}, {"no": 31, "w": "dinner", "m": "夕ごはん", "pos": "noun"}, {"no": 32, "w": "water", "m": "水", "pos": "noun"}, {"no": 33, "w": "milk", "m": "牛乳", "pos": "noun"}, {"no": 34, "w": "fruit", "m": "果物", "pos": "noun"}, {"no": 35, "w": "dog", "m": "犬", "pos": "noun"}, {"no": 36, "w": "cat", "m": "ねこ", "pos": "noun"}, {"no": 37, "w": "bird", "m": "鳥", "pos": "noun"}, {"no": 38, "w": "flower", "m": "花", "pos": "noun"}, {"no": 39, "w": "tree", "m": "木", "pos": "noun"}, {"no": 40, "w": "river", "m": "川", "pos": "noun"}, {"no": 41, "w": "mountain", "m": "山", "pos": "noun"}, {"no": 42, "w": "music", "m": "音楽", "pos": "noun"}, {"no": 43, "w": "sport", "m": "スポーツ", "pos": "noun"}, {"no": 44, "w": "movie", "m": "映画", "pos": "noun"}, {"no": 45, "w": "picture", "m": "絵、写真", "pos": "noun"}, {"no": 46, "w": "go", "m": "行く", "pos": "verb"}, {"no": 47, "w": "come", "m": "来る", "pos": "verb"}, {"no": 48, "w": "eat", "m": "食べる", "pos": "verb"}, {"no": 49, "w": "drink", "m": "（動）飲む", "pos": "verb"}, {"no": 50, "w": "see", "m": "見える、会う", "pos": "verb"}, {"no": 51, "w": "look", "m": "（動）見る", "pos": "verb"}, {"no": 52, "w": "watch", "m": "（動）（じっと）見る", "pos": "verb"}, {"no": 53, "w": "listen", "m": "聞く", "pos": "verb"}, {"no": 54, "w": "read", "m": "読む", "pos": "verb"}, {"no": 55, "w": "write", "m": "書く", "pos": "verb"}, {"no": 56, "w": "speak", "m": "話す", "pos": "verb"}, {"no": 57, "w": "talk", "m": "話す、しゃべる", "pos": "verb"}, {"no": 58, "w": "play", "m": "（動）（スポーツを）する、遊ぶ", "pos": "verb"}, {"no": 59, "w": "study", "m": "勉強する", "pos": "verb"}, {"no": 60, "w": "learn", "m": "学ぶ、覚える", "pos": "verb"}, {"no": 61, "w": "like", "m": "（動）〜が好きだ", "pos": "verb"}, {"no": 62, "w": "want", "m": "〜がほしい", "pos": "verb"}, {"no": 63, "w": "make", "m": "作る", "pos": "verb"}, {"no": 64, "w": "cook", "m": "（動）料理する", "pos": "verb"}, {"no": 65, "w": "help", "m": "手伝う、助ける", "pos": "verb"}, {"no": 66, "w": "open", "m": "（動）開ける", "pos": "verb"}, {"no": 67, "w": "buy", "m": "買う", "pos": "verb"}, {"no": 68, "w": "walk", "m": "（動）歩く", "pos": "verb"}, {"no": 69, "w": "run", "m": "（動）走る", "pos": "verb"}, {"no": 70, "w": "swim", "m": "（動）泳ぐ", "pos": "verb"}, {"no": 71, "w": "sleep", "m": "眠る、寝る", "pos": "verb"}, {"no": 72, "w": "live", "m": "住む", "pos": "verb"}, {"no": 73, "w": "know", "m": "知っている", "pos": "verb"}, {"no": 74, "w": "big", "m": "大きい", "pos": "adjective"}, {"no": 75, "w": "small", "m": "小さい", "pos": "adjective"}, {"no": 76, "w": "long", "m": "長い", "pos": "adjective"}, {"no": 77, "w": "new", "m": "新しい", "pos": "adjective"}, {"no": 78, "w": "old", "m": "古い、年をとった", "pos": "adjective"}, {"no": 79, "w": "young", "m": "若い", "pos": "adjective"}, {"no": 80, "w": "good", "m": "よい", "pos": "adjective"}, {"no": 81, "w": "happy", "m": "うれしい、幸せな", "pos": "adjective"}, {"no": 82, "w": "sad", "m": "悲しい", "pos": "adjective"}, {"no": 83, "w": "hot", "m": "暑い、熱い", "pos": "adjective"}, {"no": 84, "w": "cold", "m": "（形）寒い、冷たい", "pos": "adjective"}, {"no": 85, "w": "beautiful", "m": "美しい", "pos": "adjective"}, {"no": 86, "w": "busy", "m": "忙しい", "pos": "adjective"}, {"no": 87, "w": "easy", "m": "かんたんな", "pos": "adjective"}, {"no": 88, "w": "difficult", "m": "難しい", "pos": "adjective"}, {"no": 89, "w": "interesting", "m": "おもしろい、興味深い", "pos": "adjective"}, {"no": 90, "w": "tired", "m": "疲れた", "pos": "adjective"}, {"no": 91, "w": "hungry", "m": "おなかがすいた", "pos": "adjective"}, {"no": 92, "w": "always", "m": "いつも", "pos": "adverb"}, {"no": 93, "w": "usually", "m": "ふだんは、たいてい", "pos": "adverb"}, {"no": 94, "w": "often", "m": "よく、しばしば", "pos": "adverb"}, {"no": 95, "w": "very", "m": "とても", "pos": "adverb"}, {"no": 96, "w": "also", "m": "〜も、また", "pos": "adverb"}, {"no": 97, "w": "here", "m": "ここに、ここで", "pos": "adverb"}, {"no": 98, "w": "today", "m": "（副）今日（は）", "pos": "adverb"}, {"no": 99, "w": "tomorrow", "m": "（副）明日（は）", "pos": "adverb"}, {"no": 100, "w": "now", "m": "今", "pos": "adverb"}]}, {"id": "cefrj-a2", "label": "CEFR-J A2（中学2〜3年程度）", "status": "draft", "note": "代表の確認が終わるまでは下書き。確認後に status を final にする。", "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。", "from": "sns/54_A2の100語_下書き.md", "items": [{"no": 1, "w": "accident", "m": "事故", "pos": "noun"}, {"no": 2, "w": "advice", "m": "助言、アドバイス", "pos": "noun"}, {"no": 3, "w": "adventure", "m": "冒険", "pos": "noun"}, {"no": 4, "w": "audience", "m": "観客、聞き手", "pos": "noun"}, {"no": 5, "w": "calendar", "m": "カレンダー", "pos": "noun"}, {"no": 6, "w": "castle", "m": "城", "pos": "noun"}, {"no": 7, "w": "century", "m": "世紀、100年", "pos": "noun"}, {"no": 8, "w": "chance", "m": "機会、チャンス", "pos": "noun"}, {"no": 9, "w": "choice", "m": "選ぶこと、選んだもの", "pos": "noun"}, {"no": 10, "w": "coast", "m": "海岸", "pos": "noun"}, {"no": 11, "w": "competition", "m": "競争、大会", "pos": "noun"}, {"no": 12, "w": "countryside", "m": "いなか", "pos": "noun"}, {"no": 13, "w": "customer", "m": "客、お客さん", "pos": "noun"}, {"no": 14, "w": "danger", "m": "危険", "pos": "noun"}, {"no": 15, "w": "dentist", "m": "歯医者", "pos": "noun"}, {"no": 16, "w": "desert", "m": "砂漠", "pos": "noun"}, {"no": 17, "w": "diary", "m": "日記", "pos": "noun"}, {"no": 18, "w": "earthquake", "m": "地震", "pos": "noun"}, {"no": 19, "w": "education", "m": "教育", "pos": "noun"}, {"no": 20, "w": "emergency", "m": "緊急のこと", "pos": "noun"}, {"no": 21, "w": "entrance", "m": "入口", "pos": "noun"}, {"no": 22, "w": "experience", "m": "経験", "pos": "noun"}, {"no": 23, "w": "fact", "m": "事実", "pos": "noun"}, {"no": 24, "w": "forest", "m": "森", "pos": "noun"}, {"no": 25, "w": "freedom", "m": "自由", "pos": "noun"}, {"no": 26, "w": "friendship", "m": "友情", "pos": "noun"}, {"no": 27, "w": "furniture", "m": "家具", "pos": "noun"}, {"no": 28, "w": "government", "m": "政府", "pos": "noun"}, {"no": 29, "w": "happiness", "m": "幸せ", "pos": "noun"}, {"no": 30, "w": "hero", "m": "英雄、ヒーロー", "pos": "noun"}, {"no": 31, "w": "invention", "m": "発明", "pos": "noun"}, {"no": 32, "w": "journey", "m": "旅、旅行", "pos": "noun"}, {"no": 33, "w": "knowledge", "m": "知識", "pos": "noun"}, {"no": 34, "w": "lake", "m": "湖", "pos": "noun"}, {"no": 35, "w": "mistake", "m": "まちがい", "pos": "noun"}, {"no": 36, "w": "museum", "m": "博物館、美術館", "pos": "noun"}, {"no": 37, "w": "nature", "m": "自然", "pos": "noun"}, {"no": 38, "w": "opinion", "m": "意見", "pos": "noun"}, {"no": 39, "w": "passenger", "m": "乗客", "pos": "noun"}, {"no": 40, "w": "planet", "m": "惑星", "pos": "noun"}, {"no": 41, "w": "population", "m": "人口", "pos": "noun"}, {"no": 42, "w": "promise", "m": "約束", "pos": "noun"}, {"no": 43, "w": "secret", "m": "秘密", "pos": "noun"}, {"no": 44, "w": "tradition", "m": "伝統", "pos": "noun"}, {"no": 45, "w": "village", "m": "村", "pos": "noun"}, {"no": 46, "w": "accept", "m": "受け入れる", "pos": "verb"}, {"no": 47, "w": "allow", "m": "許す", "pos": "verb"}, {"no": 48, "w": "avoid", "m": "さける", "pos": "verb"}, {"no": 49, "w": "climb", "m": "（動）登る", "pos": "verb"}, {"no": 50, "w": "compare", "m": "くらべる", "pos": "verb"}, {"no": 51, "w": "continue", "m": "続ける", "pos": "verb"}, {"no": 52, "w": "create", "m": "作り出す", "pos": "verb"}, {"no": 53, "w": "decide", "m": "決める", "pos": "verb"}, {"no": 54, "w": "discover", "m": "発見する", "pos": "verb"}, {"no": 55, "w": "explain", "m": "説明する", "pos": "verb"}, {"no": 56, "w": "follow", "m": "ついていく、従う", "pos": "verb"}, {"no": 57, "w": "hurry", "m": "（動）急ぐ", "pos": "verb"}, {"no": 58, "w": "improve", "m": "よくする、上達する", "pos": "verb"}, {"no": 59, "w": "increase", "m": "増える、増やす", "pos": "verb"}, {"no": 60, "w": "invite", "m": "招待する", "pos": "verb"}, {"no": 61, "w": "lend", "m": "貸す", "pos": "verb"}, {"no": 62, "w": "lose", "m": "なくす、負ける", "pos": "verb"}, {"no": 63, "w": "prepare", "m": "準備する", "pos": "verb"}, {"no": 64, "w": "receive", "m": "受け取る", "pos": "verb"}, {"no": 65, "w": "recycle", "m": "リサイクルする", "pos": "verb"}, {"no": 66, "w": "relax", "m": "くつろぐ", "pos": "verb"}, {"no": 67, "w": "repair", "m": "（動）直す、修理する", "pos": "verb"}, {"no": 68, "w": "send", "m": "送る", "pos": "verb"}, {"no": 69, "w": "steal", "m": "盗む", "pos": "verb"}, {"no": 70, "w": "survive", "m": "生きのびる", "pos": "verb"}, {"no": 71, "w": "throw", "m": "（動）投げる", "pos": "verb"}, {"no": 72, "w": "understand", "m": "わかる、理解する", "pos": "verb"}, {"no": 73, "w": "worry", "m": "（動）心配する", "pos": "verb"}, {"no": 74, "w": "alone", "m": "（形）ひとりの", "pos": "adjective"}, {"no": 75, "w": "ancient", "m": "大昔の、古代の", "pos": "adjective"}, {"no": 76, "w": "brave", "m": "勇かんな", "pos": "adjective"}, {"no": 77, "w": "comfortable", "m": "心地よい", "pos": "adjective"}, {"no": 78, "w": "common", "m": "よくある、共通の", "pos": "adjective"}, {"no": 79, "w": "dangerous", "m": "危ない", "pos": "adjective"}, {"no": 80, "w": "empty", "m": "からっぽの", "pos": "adjective"}, {"no": 81, "w": "fantastic", "m": "すばらしい", "pos": "adjective"}, {"no": 82, "w": "international", "m": "国際的な", "pos": "adjective"}, {"no": 83, "w": "local", "m": "地元の", "pos": "adjective"}, {"no": 84, "w": "modern", "m": "現代の", "pos": "adjective"}, {"no": 85, "w": "necessary", "m": "必要な", "pos": "adjective"}, {"no": 86, "w": "nervous", "m": "緊張した", "pos": "adjective"}, {"no": 87, "w": "popular", "m": "人気のある", "pos": "adjective"}, {"no": 88, "w": "possible", "m": "できる、ありうる", "pos": "adjective"}, {"no": 89, "w": "safe", "m": "安全な", "pos": "adjective"}, {"no": 90, "w": "similar", "m": "似ている", "pos": "adjective"}, {"no": 91, "w": "useful", "m": "役に立つ", "pos": "adjective"}, {"no": 92, "w": "abroad", "m": "外国へ、海外で", "pos": "adverb"}, {"no": 93, "w": "actually", "m": "実は", "pos": "adverb"}, {"no": 94, "w": "easily", "m": "かんたんに", "pos": "adverb"}, {"no": 95, "w": "especially", "m": "特に", "pos": "adverb"}, {"no": 96, "w": "finally", "m": "ついに、最後に", "pos": "adverb"}, {"no": 97, "w": "instead", "m": "そのかわりに", "pos": "adverb"}, {"no": 98, "w": "probably", "m": "たぶん", "pos": "adverb"}, {"no": 99, "w": "recently", "m": "最近", "pos": "adverb"}, {"no": 100, "w": "slowly", "m": "ゆっくり", "pos": "adverb"}]}];
+/* ワードラッシュ — しくみ（画面の中だけで動く。外には何も送らない。AIは使わない） */
 (function (root) {
   'use strict';
 
@@ -729,7 +770,29 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   /* 答えを見せる時間（ミリ秒） */
   function showMs(sec) { return sec <= 3 ? 2000 : sec <= 5 ? 3000 : 4000; }
 
-  var api = { obiDeck: obiDeck, rankTeams: rankTeams, showMs: showMs, decodeText: decodeText, parseDelimited: parseDelimited, readXlsx: readXlsx, canReadXlsx: canReadXlsx, rowsToItems: rowsToItems, looksHeader: looksHeader, maxCols: maxCols, colIndex: colIndex, pickWords: pickWords, parse: parse, rng: rng, shuffle: shuffle, makeTests: makeTests, choices: choices, uniqueCount: uniqueCount, hint: hint, isEnglish: isEnglish, splitLine: splitLine };
+
+  /* ===== 範囲をしぼる ===== */
+  function wordKey(it) { return it.a + '\t' + it.b; }
+  /* all：一覧の全部（pos があってもなくてもよい）。o：{ from, to（1から数える。空なら端まで）, pos：品詞の配列（空ならしぼらない）, off：外した語の key の配列 }
+     返すもの：{ items：使う語, shown：番号と品詞で残った語（1語ずつのチェックに出す）} */
+  function narrow(all, o) {
+    o = o || {};
+    var from = Math.max(1, Number(o.from) || 1), to = Number(o.to) || all.length;
+    var pos = o.pos && o.pos.length ? o.pos : null, off = {};
+    (o.off || []).forEach(function (k) { off[k] = true; });
+    var shown = [], items = [];
+    all.forEach(function (it, i) {
+      var n = i + 1;
+      if (n < from || n > to) return;
+      if (pos && it.pos && pos.indexOf(it.pos) < 0) return;
+      var x = { no: n, a: it.a, b: it.b, pos: it.pos, key: wordKey(it), on: !off[wordKey(it)] };
+      shown.push(x);
+      if (x.on) items.push({ a: it.a, b: it.b });
+    });
+    return { items: items, shown: shown };
+  }
+
+  var api = { narrow: narrow, wordKey: wordKey, obiDeck: obiDeck, rankTeams: rankTeams, showMs: showMs, decodeText: decodeText, parseDelimited: parseDelimited, readXlsx: readXlsx, canReadXlsx: canReadXlsx, rowsToItems: rowsToItems, looksHeader: looksHeader, maxCols: maxCols, colIndex: colIndex, pickWords: pickWords, parse: parse, rng: rng, shuffle: shuffle, makeTests: makeTests, choices: choices, uniqueCount: uniqueCount, hint: hint, isEnglish: isEnglish, splitLine: splitLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tango = api;
 })(this);
 
@@ -752,6 +815,8 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   try { var pe = document.getElementById('preset'); if (pe) PRE = JSON.parse(pe.getAttribute('data-p')); } catch (e) { PRE = null; }
   var items = [];
   var fromLevel = null; /* レベルの一覧から選んだときの出典 */
+  var allItems = []; /* 一覧の全部。items は、そこから「範囲をしぼる」で残った語 */
+  var nar = { from: '', to: '', pos: [], off: [] }; /* pos が空のときは品詞でしぼらない */
   var seed = (Date.now() % 100000) + 1;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -762,14 +827,14 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   function save() {
     if (PRE) return;
     try {
-      if ($('keep').checked) localStorage.setItem(KEY, JSON.stringify({ text: $('src').value, labA: $('labA').value, labB: $('labB').value, fromLevel: fromLevel }));
+      if ($('keep').checked) localStorage.setItem(KEY, JSON.stringify({ text: $('src').value, labA: $('labA').value, labB: $('labB').value, fromLevel: fromLevel, nar: nar }));
       else localStorage.removeItem(KEY);
     } catch (e) {}
   }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (s) { $('src').value = s.text || ''; $('labA').value = s.labA || '英語'; $('labB').value = s.labB || '日本語'; $('keep').checked = true; fromLevel = s.fromLevel || null; }
+      if (s) { $('src').value = s.text || ''; $('labA').value = s.labA || '英語'; $('labB').value = s.labB || '日本語'; $('keep').checked = true; fromLevel = s.fromLevel || null; if (s.nar) nar = s.nar; }
     } catch (e) {}
   }
 
@@ -782,8 +847,12 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
 
   function update() {
     var r = T.parse($('src').value);
-    items = r.items;
-    var msg = items.length ? items.length + '語を読みこみました。' : 'まだ単語がありません。';
+    allItems = r.items;
+    if (fromLevel) allItems.forEach(function (it) { it.pos = POSMAP[it.a] || ''; });
+    var nr = T.narrow(allItems, { from: nar.from, to: nar.to, pos: nar.pos, off: nar.off });
+    items = nr.items;
+    renderNarrow(nr.shown);
+    var msg = allItems.length ? allItems.length + '語を読みこみました。' + (items.length < allItems.length ? 'そのうち ' + items.length + '語を使います（範囲をしぼっています）。' : '') : 'まだ単語がありません。';
     if (r.skipped.length) msg += '　読めなかった行：' + r.skipped.slice(0, 8).join('・') + '行目' + (r.skipped.length > 8 ? 'ほか' : '') + '（区切りを入れてください）';
     $('parsed').textContent = msg;
     var has = items.length > 0;
@@ -792,7 +861,51 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     $('msgStage').textContent = has && T.uniqueCount(items, 'a') < 4 ? '単語が4つより少ないので、4択クイズの選択肢は少なくなります。' : '';
     if (items.length === 1) $('msgStage').textContent = '4択クイズは、単語が2つ以上いります。';
     renderTests();
+    var zero = allItems.length > 0 && !items.length;
+    var why = '範囲をしぼった結果、0語になっています。「範囲をしぼる」で使う語を選んでください。';
+    $('nMsg').textContent = zero ? why : '';
+    $('msgObi').textContent = zero ? why : '';
+    if (zero) { $('msgStage').textContent = why; $('msgTest').textContent = why; }
     save();
+  }
+
+  /* ===== 範囲をしぼる（選んだ範囲は外に送らない） ===== */
+  var POSMAP = {};
+  LEVELS.forEach(function (L) { L.items.forEach(function (it) { if (!POSMAP[it.w]) POSMAP[it.w] = it.pos; }); });
+  function resetNarrow() {
+    nar = { from: '', to: '', pos: [], off: [] };
+    $('nFrom').value = ''; $('nTo').value = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.checked = true; });
+  }
+  function renderNarrow(shown) {
+    var hasPos = allItems.length > 0 && allItems.every(function (it) { return it.pos; });
+    $('nPosBox').classList.toggle('hide', !hasPos);
+    if ($('nFrom').value !== String(nar.from || '')) $('nFrom').value = nar.from || '';
+    if ($('nTo').value !== String(nar.to || '')) $('nTo').value = nar.to || '';
+    $('nFrom').max = $('nTo').max = Math.max(1, allItems.length);
+    Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.checked = !nar.pos.length || nar.pos.indexOf(c.value) >= 0; });
+    var c = $('nCount');
+    c.textContent = allItems.length ? allItems.length + '語中 ' + items.length + '語' : 'まだ単語がありません';
+    c.classList.toggle('zero', allItems.length > 0 && !items.length);
+    var h = '';
+    shown.forEach(function (x) {
+      h += '<label class="' + (x.on ? '' : 'off') + '"><input type="checkbox" data-key="' + esc(x.key) + '"' + (x.on ? ' checked' : '') + '><span class="nn">' + x.no + '</span><span class="na">' + esc(x.a) + '</span><span class="nb">' + esc(x.b) + '</span></label>';
+    });
+    $('nList').innerHTML = h || '<p class="muted" style="padding:8px">番号・品詞の条件に合う語がありません。</p>';
+  }
+  function readNarrow() {
+    var f = parseInt($('nFrom').value, 10), t = parseInt($('nTo').value, 10);
+    nar.from = f > 0 ? f : ''; nar.to = t > 0 ? t : '';
+    var pos = Array.prototype.filter.call(document.querySelectorAll('.npos'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    nar.pos = pos.length === 4 ? [] : (pos.length ? pos : ['none']);
+    update();
+  }
+  function setVisible(on) {
+    var keys = Array.prototype.map.call($('nList').querySelectorAll('input[data-key]'), function (i) { return i.getAttribute('data-key'); });
+    var off = {}; nar.off.forEach(function (k) { off[k] = true; });
+    keys.forEach(function (k) { if (on) delete off[k]; else off[k] = true; });
+    nar.off = Object.keys(off);
+    update();
   }
 
   /* 印刷用の紙 */
@@ -814,7 +927,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
       h += '<li><span class="n">' + it.no + '</span><span class="q">' + esc(it.q) + '</span><span class="a">' + (isKey ? esc(it.ans) : hint) + '</span></li>';
     });
     h += '</ol>';
-    if (page === pages) h += '<div class="foot">作成：単語テスト＆クイズメーカー' + (fromLevel ? '<br>' + esc(fromLevel) : '') + '</div>';
+    if (page === pages) h += '<div class="foot">作成：ワードラッシュ' + (fromLevel ? '<br>' + esc(fromLevel) : '') + '</div>';
     return h + '</div>';
   }
 
@@ -1018,7 +1131,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
       o.textContent = L.label + (L.status === 'draft' ? '（下書き）' : '');
       $('level').appendChild(o);
     });
-    $('srcNote').textContent = LEVELS.map(function (L) { return L.source; }).join(' ');
+    $('srcNote').textContent = LEVELS.map(function (L) { return L.source; }).filter(function (x, i, arr) { return arr.indexOf(x) === i; }).join(' ');
   }
   function showLevel() {
     var L = levelById($('level').value);
@@ -1032,8 +1145,20 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     var list = T.pickWords(L.items, { pos: pos, count: Number($('lcount').value), seed: Date.now() % 1000000 + 1 });
     $('src').value = list.map(function (it) { return it.w + ', ' + it.m; }).join('\n');
     $('labA').value = '英語'; $('labB').value = '日本語';
-    fromLevel = L.source;
+    fromLevel = L.source; resetNarrow();
     $('lmsg').textContent = list.length + '語を入れました。下の一覧は、自由に直せます。';
+    updateLabels(); update();
+  }
+
+  function allLevel() {
+    var L = levelById($('level').value); if (!L) return;
+    var pos = Array.prototype.filter.call(document.querySelectorAll('.lpos'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!pos.length) { $('lmsg').textContent = '品詞を1つ以上選んでください。'; return; }
+    var list = L.items.filter(function (it) { return pos.indexOf(it.pos) >= 0; });
+    $('src').value = list.map(function (it) { return it.w + ', ' + it.m; }).join('\n');
+    $('labA').value = '英語'; $('labB').value = '日本語';
+    fromLevel = L.source; resetNarrow();
+    $('lmsg').textContent = list.length + '語を番号順に入れました。「範囲をしぼる」で、使う番号を選べます。';
     updateLabels(); update();
   }
 
@@ -1090,7 +1215,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
       if (ha && hb && ha.length <= 10 && hb.length <= 10) { $('labA').value = ha; $('labB').value = hb; }
     }
     $('src').value = r.items.map(function (it) { return it.a.replace(/\t/g, ' ') + '\t' + it.b.replace(/\t/g, ' '); }).join('\n');
-    fromLevel = null;
+    fromLevel = null; resetNarrow();
     $('imp').classList.add('hide');
     $('impMsg').textContent = r.items.length + '語を一覧に入れました。下の一覧で直せます。' +
       (r.skipped.length ? '読めなかった行（片方が空）：' + r.skipped.slice(0, 10).join('・') + '行目' + (r.skipped.length > 10 ? 'ほか' + (r.skipped.length - 10) + '行' : '') : '');
@@ -1118,7 +1243,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
       }
       var text = T.decodeText(buf);
       if (ext === 'txt' && text.indexOf('\t') < 0) { /* ふつうの文：そのまま一覧に入れる */
-        $('src').value = text.replace(/\r\n?/g, '\n').trim(); fromLevel = null;
+        $('src').value = text.replace(/\r\n?/g, '\n').trim(); fromLevel = null; resetNarrow();
         $('impMsg').textContent = '「' + name + '」を一覧に入れました。'; update(); return;
       }
       impShow([{ name: name, rows: T.parseDelimited(text, ext === 'csv' ? ',' : '\t') }], name);
@@ -1314,7 +1439,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     var tag = '<div id="preset" hidden data-p="' + escAttr(JSON.stringify(data)) + '"></div>';
     var at = PRISTINE.indexOf('<body>') + 6;
     var html = PRISTINE.slice(0, at) + '\n' + tag + PRISTINE.slice(at);
-    var name = ($('stuName').value.trim() || '単語クイズ_生徒用').replace(/[\\/:*?"<>|]/g, '_') + '.html';
+    var name = ($('stuName').value.trim() || 'ワードラッシュ_生徒用').replace(/[\\/:*?"<>|]/g, '_') + '.html';
     var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     var a = document.createElement('a'); a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -1323,6 +1448,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   }
   function stuChoose() {
     var v = $('stuList').value, L = levelById(v);
+    resetNarrow();
     if (v === 'pre' && PRE) {
       $('src').value = PRE.text; $('labA').value = PRE.labA || '英語'; $('labB').value = PRE.labB || '日本語'; fromLevel = PRE.source || null;
     } else if (L) {
@@ -1337,7 +1463,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   }
   function initStudent() {
     document.body.classList.add('student');
-    document.title = '単語クイズ（練習用）｜Shun先生';
+    document.title = 'ワードラッシュ（練習用）｜Shun先生';
     var sel = $('stuList');
     if (PRE) { var o = document.createElement('option'); o.value = 'pre'; o.textContent = '先生がくれた一覧'; sel.appendChild(o); }
     LEVELS.forEach(function (L) { var o2 = document.createElement('option'); o2.value = L.id; o2.textContent = L.label + '（20語をランダムに）'; sel.appendChild(o2); });
@@ -1357,14 +1483,26 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   $('src').addEventListener('input', update);
   $('level').addEventListener('change', showLevel);
   $('lpick').addEventListener('click', pickLevel);
+  $('lall').addEventListener('click', allLevel);
+  ['nFrom', 'nTo'].forEach(function (id) { $(id).addEventListener('input', readNarrow); });
+  Array.prototype.forEach.call(document.querySelectorAll('.npos'), function (c) { c.addEventListener('change', readNarrow); });
+  $('nRangeAll').addEventListener('click', function () { $('nFrom').value = ''; $('nTo').value = ''; readNarrow(); });
+  $('nOn').addEventListener('click', function () { setVisible(true); });
+  $('nOff').addEventListener('click', function () { setVisible(false); });
+  $('nList').addEventListener('change', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-key'); if (k == null) return;
+    var i = nar.off.indexOf(k);
+    if (e.target.checked) { if (i >= 0) nar.off.splice(i, 1); } else if (i < 0) nar.off.push(k);
+    update();
+  });
   ['labA', 'labB'].forEach(function (id) { $(id).addEventListener('input', function () { updateLabels(); renderTests(); save(); }); });
   ['title', 'dir', 'count', 'hint', 'ab2', 'fName', 'fDate', 'fScore', 'key'].forEach(function (id) {
     $(id).addEventListener(id === 'title' ? 'input' : 'change', renderTests);
   });
   $('keep').addEventListener('change', save);
-  $('sample').addEventListener('click', function () { fromLevel = null; $('src').value = SAMPLE; $('labA').value = '英語'; $('labB').value = '日本語'; updateLabels(); update(); });
+  $('sample').addEventListener('click', function () { fromLevel = null; resetNarrow(); $('src').value = SAMPLE; $('labA').value = '英語'; $('labB').value = '日本語'; updateLabels(); update(); });
   $('clear').addEventListener('click', function () {
-    $('src').value = ''; $('keep').checked = false; fromLevel = null;
+    $('src').value = ''; $('keep').checked = false; fromLevel = null; resetNarrow();
     try { localStorage.removeItem(KEY); } catch (e) {}
     update();
   });

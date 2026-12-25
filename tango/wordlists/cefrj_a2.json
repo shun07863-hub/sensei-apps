@@ -1,0 +1,610 @@
+{
+ "id": "cefrj-a2",
+ "label": "CEFR-J A2（中学2〜3年程度）",
+ "status": "draft",
+ "note": "代表の確認が終わるまでは下書き。確認後に status を final にする。",
+ "source": "単語のレベル：『CEFR-J Wordlist Version 1.6』東京外国語大学投野由紀夫研究室（https://www.cefr-j.org/download.html より2026年12月ダウンロード）。日本語の意味は Shun先生 が作成。",
+ "from": "sns/54_A2の100語_下書き.md",
+ "items": [
+  {
+   "no": 1,
+   "w": "accident",
+   "m": "事故",
+   "pos": "noun"
+  },
+  {
+   "no": 2,
+   "w": "advice",
+   "m": "助言、アドバイス",
+   "pos": "noun"
+  },
+  {
+   "no": 3,
+   "w": "adventure",
+   "m": "冒険",
+   "pos": "noun"
+  },
+  {
+   "no": 4,
+   "w": "audience",
+   "m": "観客、聞き手",
+   "pos": "noun"
+  },
+  {
+   "no": 5,
+   "w": "calendar",
+   "m": "カレンダー",
+   "pos": "noun"
+  },
+  {
+   "no": 6,
+   "w": "castle",
+   "m": "城",
+   "pos": "noun"
+  },
+  {
+   "no": 7,
+   "w": "century",
+   "m": "世紀、100年",
+   "pos": "noun"
+  },
+  {
+   "no": 8,
+   "w": "chance",
+   "m": "機会、チャンス",
+   "pos": "noun"
+  },
+  {
+   "no": 9,
+   "w": "choice",
+   "m": "選ぶこと、選んだもの",
+   "pos": "noun"
+  },
+  {
+   "no": 10,
+   "w": "coast",
+   "m": "海岸",
+   "pos": "noun"
+  },
+  {
+   "no": 11,
+   "w": "competition",
+   "m": "競争、大会",
+   "pos": "noun"
+  },
+  {
+   "no": 12,
+   "w": "countryside",
+   "m": "いなか",
+   "pos": "noun"
+  },
+  {
+   "no": 13,
+   "w": "customer",
+   "m": "客、お客さん",
+   "pos": "noun"
+  },
+  {
+   "no": 14,
+   "w": "danger",
+   "m": "危険",
+   "pos": "noun"
+  },
+  {
+   "no": 15,
+   "w": "dentist",
+   "m": "歯医者",
+   "pos": "noun"
+  },
+  {
+   "no": 16,
+   "w": "desert",
+   "m": "砂漠",
+   "pos": "noun"
+  },
+  {
+   "no": 17,
+   "w": "diary",
+   "m": "日記",
+   "pos": "noun"
+  },
+  {
+   "no": 18,
+   "w": "earthquake",
+   "m": "地震",
+   "pos": "noun"
+  },
+  {
+   "no": 19,
+   "w": "education",
+   "m": "教育",
+   "pos": "noun"
+  },
+  {
+   "no": 20,
+   "w": "emergency",
+   "m": "緊急のこと",
+   "pos": "noun"
+  },
+  {
+   "no": 21,
+   "w": "entrance",
+   "m": "入口",
+   "pos": "noun"
+  },
+  {
+   "no": 22,
+   "w": "experience",
+   "m": "経験",
+   "pos": "noun"
+  },
+  {
+   "no": 23,
+   "w": "fact",
+   "m": "事実",
+   "pos": "noun"
+  },
+  {
+   "no": 24,
+   "w": "forest",
+   "m": "森",
+   "pos": "noun"
+  },
+  {
+   "no": 25,
+   "w": "freedom",
+   "m": "自由",
+   "pos": "noun"
+  },
+  {
+   "no": 26,
+   "w": "friendship",
+   "m": "友情",
+   "pos": "noun"
+  },
+  {
+   "no": 27,
+   "w": "furniture",
+   "m": "家具",
+   "pos": "noun"
+  },
+  {
+   "no": 28,
+   "w": "government",
+   "m": "政府",
+   "pos": "noun"
+  },
+  {
+   "no": 29,
+   "w": "happiness",
+   "m": "幸せ",
+   "pos": "noun"
+  },
+  {
+   "no": 30,
+   "w": "hero",
+   "m": "英雄、ヒーロー",
+   "pos": "noun"
+  },
+  {
+   "no": 31,
+   "w": "invention",
+   "m": "発明",
+   "pos": "noun"
+  },
+  {
+   "no": 32,
+   "w": "journey",
+   "m": "旅、旅行",
+   "pos": "noun"
+  },
+  {
+   "no": 33,
+   "w": "knowledge",
+   "m": "知識",
+   "pos": "noun"
+  },
+  {
+   "no": 34,
+   "w": "lake",
+   "m": "湖",
+   "pos": "noun"
+  },
+  {
+   "no": 35,
+   "w": "mistake",
+   "m": "まちがい",
+   "pos": "noun"
+  },
+  {
+   "no": 36,
+   "w": "museum",
+   "m": "博物館、美術館",
+   "pos": "noun"
+  },
+  {
+   "no": 37,
+   "w": "nature",
+   "m": "自然",
+   "pos": "noun"
+  },
+  {
+   "no": 38,
+   "w": "opinion",
+   "m": "意見",
+   "pos": "noun"
+  },
+  {
+   "no": 39,
+   "w": "passenger",
+   "m": "乗客",
+   "pos": "noun"
+  },
+  {
+   "no": 40,
+   "w": "planet",
+   "m": "惑星",
+   "pos": "noun"
+  },
+  {
+   "no": 41,
+   "w": "population",
+   "m": "人口",
+   "pos": "noun"
+  },
+  {
+   "no": 42,
+   "w": "promise",
+   "m": "約束",
+   "pos": "noun"
+  },
+  {
+   "no": 43,
+   "w": "secret",
+   "m": "秘密",
+   "pos": "noun"
+  },
+  {
+   "no": 44,
+   "w": "tradition",
+   "m": "伝統",
+   "pos": "noun"
+  },
+  {
+   "no": 45,
+   "w": "village",
+   "m": "村",
+   "pos": "noun"
+  },
+  {
+   "no": 46,
+   "w": "accept",
+   "m": "受け入れる",
+   "pos": "verb"
+  },
+  {
+   "no": 47,
+   "w": "allow",
+   "m": "許す",
+   "pos": "verb"
+  },
+  {
+   "no": 48,
+   "w": "avoid",
+   "m": "さける",
+   "pos": "verb"
+  },
+  {
+   "no": 49,
+   "w": "climb",
+   "m": "（動）登る",
+   "pos": "verb"
+  },
+  {
+   "no": 50,
+   "w": "compare",
+   "m": "くらべる",
+   "pos": "verb"
+  },
+  {
+   "no": 51,
+   "w": "continue",
+   "m": "続ける",
+   "pos": "verb"
+  },
+  {
+   "no": 52,
+   "w": "create",
+   "m": "作り出す",
+   "pos": "verb"
+  },
+  {
+   "no": 53,
+   "w": "decide",
+   "m": "決める",
+   "pos": "verb"
+  },
+  {
+   "no": 54,
+   "w": "discover",
+   "m": "発見する",
+   "pos": "verb"
+  },
+  {
+   "no": 55,
+   "w": "explain",
+   "m": "説明する",
+   "pos": "verb"
+  },
+  {
+   "no": 56,
+   "w": "follow",
+   "m": "ついていく、従う",
+   "pos": "verb"
+  },
+  {
+   "no": 57,
+   "w": "hurry",
+   "m": "（動）急ぐ",
+   "pos": "verb"
+  },
+  {
+   "no": 58,
+   "w": "improve",
+   "m": "よくする、上達する",
+   "pos": "verb"
+  },
+  {
+   "no": 59,
+   "w": "increase",
+   "m": "増える、増やす",
+   "pos": "verb"
+  },
+  {
+   "no": 60,
+   "w": "invite",
+   "m": "招待する",
+   "pos": "verb"
+  },
+  {
+   "no": 61,
+   "w": "lend",
+   "m": "貸す",
+   "pos": "verb"
+  },
+  {
+   "no": 62,
+   "w": "lose",
+   "m": "なくす、負ける",
+   "pos": "verb"
+  },
+  {
+   "no": 63,
+   "w": "prepare",
+   "m": "準備する",
+   "pos": "verb"
+  },
+  {
+   "no": 64,
+   "w": "receive",
+   "m": "受け取る",
+   "pos": "verb"
+  },
+  {
+   "no": 65,
+   "w": "recycle",
+   "m": "リサイクルする",
+   "pos": "verb"
+  },
+  {
+   "no": 66,
+   "w": "relax",
+   "m": "くつろぐ",
+   "pos": "verb"
+  },
+  {
+   "no": 67,
+   "w": "repair",
+   "m": "（動）直す、修理する",
+   "pos": "verb"
+  },
+  {
+   "no": 68,
+   "w": "send",
+   "m": "送る",
+   "pos": "verb"
+  },
+  {
+   "no": 69,
+   "w": "steal",
+   "m": "盗む",
+   "pos": "verb"
+  },
+  {
+   "no": 70,
+   "w": "survive",
+   "m": "生きのびる",
+   "pos": "verb"
+  },
+  {
+   "no": 71,
+   "w": "throw",
+   "m": "（動）投げる",
+   "pos": "verb"
+  },
+  {
+   "no": 72,
+   "w": "understand",
+   "m": "わかる、理解する",
+   "pos": "verb"
+  },
+  {
+   "no": 73,
+   "w": "worry",
+   "m": "（動）心配する",
+   "pos": "verb"
+  },
+  {
+   "no": 74,
+   "w": "alone",
+   "m": "（形）ひとりの",
+   "pos": "adjective"
+  },
+  {
+   "no": 75,
+   "w": "ancient",
+   "m": "大昔の、古代の",
+   "pos": "adjective"
+  },
+  {
+   "no": 76,
+   "w": "brave",
+   "m": "勇かんな",
+   "pos": "adjective"
+  },
+  {
+   "no": 77,
+   "w": "comfortable",
+   "m": "心地よい",
+   "pos": "adjective"
+  },
+  {
+   "no": 78,
+   "w": "common",
+   "m": "よくある、共通の",
+   "pos": "adjective"
+  },
+  {
+   "no": 79,
+   "w": "dangerous",
+   "m": "危ない",
+   "pos": "adjective"
+  },
+  {
+   "no": 80,
+   "w": "empty",
+   "m": "からっぽの",
+   "pos": "adjective"
+  },
+  {
+   "no": 81,
+   "w": "fantastic",
+   "m": "すばらしい",
+   "pos": "adjective"
+  },
+  {
+   "no": 82,
+   "w": "international",
+   "m": "国際的な",
+   "pos": "adjective"
+  },
+  {
+   "no": 83,
+   "w": "local",
+   "m": "地元の",
+   "pos": "adjective"
+  },
+  {
+   "no": 84,
+   "w": "modern",
+   "m": "現代の",
+   "pos": "adjective"
+  },
+  {
+   "no": 85,
+   "w": "necessary",
+   "m": "必要な",
+   "pos": "adjective"
+  },
+  {
+   "no": 86,
+   "w": "nervous",
+   "m": "緊張した",
+   "pos": "adjective"
+  },
+  {
+   "no": 87,
+   "w": "popular",
+   "m": "人気のある",
+   "pos": "adjective"
+  },
+  {
+   "no": 88,
+   "w": "possible",
+   "m": "できる、ありうる",
+   "pos": "adjective"
+  },
+  {
+   "no": 89,
+   "w": "safe",
+   "m": "安全な",
+   "pos": "adjective"
+  },
+  {
+   "no": 90,
+   "w": "similar",
+   "m": "似ている",
+   "pos": "adjective"
+  },
+  {
+   "no": 91,
+   "w": "useful",
+   "m": "役に立つ",
+   "pos": "adjective"
+  },
+  {
+   "no": 92,
+   "w": "abroad",
+   "m": "外国へ、海外で",
+   "pos": "adverb"
+  },
+  {
+   "no": 93,
+   "w": "actually",
+   "m": "実は",
+   "pos": "adverb"
+  },
+  {
+   "no": 94,
+   "w": "easily",
+   "m": "かんたんに",
+   "pos": "adverb"
+  },
+  {
+   "no": 95,
+   "w": "especially",
+   "m": "特に",
+   "pos": "adverb"
+  },
+  {
+   "no": 96,
+   "w": "finally",
+   "m": "ついに、最後に",
+   "pos": "adverb"
+  },
+  {
+   "no": 97,
+   "w": "instead",
+   "m": "そのかわりに",
+   "pos": "adverb"
+  },
+  {
+   "no": 98,
+   "w": "probably",
+   "m": "たぶん",
+   "pos": "adverb"
+  },
+  {
+   "no": 99,
+   "w": "recently",
+   "m": "最近",
+   "pos": "adverb"
+  },
+  {
+   "no": 100,
+   "w": "slowly",
+   "m": "ゆっくり",
+   "pos": "adverb"
+  }
+ ]
+}

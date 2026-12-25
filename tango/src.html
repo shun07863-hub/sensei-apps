@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>単語テスト＆クイズメーカー｜Shun先生</title>
+<title>ワードラッシュ｜Shun先生</title>
 <style>
 :root{
   --ink:#0b1020;--ink2:#141b33;--ink3:#1e2747;--line:#2c3763;
@@ -28,6 +28,7 @@ header .in{max-width:1080px;margin:0 auto}
 header h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;font-weight:900;letter-spacing:.01em;
   background:linear-gradient(100deg,#fff 0%,#c4b5fd 40%,#f9a8d4 70%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:.5em 0 0;color:#cbd5f5;max-width:46em}
+header .subt{margin:.15em 0 0;font-size:clamp(1rem,2.6vw,1.25rem);font-weight:800;color:#f9a8d4;letter-spacing:.04em}
 .pill{display:inline-flex;align-items:center;gap:.5em;margin-top:.8em;padding:.25em .9em;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e0e7ff;font-size:.85rem;font-weight:700}
 .pill::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 section{background:var(--paper);border-radius:22px;padding:22px 20px;margin-top:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
@@ -187,6 +188,25 @@ section.obi kbd{display:inline-block;padding:0 .45em;border-radius:6px;backgroun
 body.student .tiles button{min-height:150px}
 body.student .tiles button .tt{font-size:clamp(1.6rem,7vw,2.1rem)}
 .hide{display:none!important}
+/* 範囲をしぼる */
+.narrow{margin-top:14px;border-radius:16px;background:var(--soft);border:2px solid #dcd7fb}
+.narrow summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;padding:12px 16px;min-height:56px;font-weight:900}
+.narrow summary::-webkit-details-marker{display:none}
+.narrow summary .nt::before{content:"▶";display:inline-block;margin-right:.5em;font-size:.8em;color:var(--vio);transition:transform .15s}
+.narrow[open] summary .nt::before{transform:rotate(90deg)}
+.narrow .ncount{margin-left:auto;padding:.1em .8em;border-radius:99px;background:#fff;color:#5b21b6;font-size:.95rem}
+.narrow .ncount.zero{background:#fee2e2;color:#991b1b}
+.nbody{padding:0 16px 16px}
+.nrange{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nrange input{width:5em;text-align:center;background:#fff;border-color:#dcd7fb}
+.nlist{margin-top:10px;max-height:420px;overflow:auto;background:#fff;border-radius:12px;padding:4px}
+.nlist label{display:flex;align-items:center;gap:.6em;min-height:46px;padding:2px 10px;border-bottom:1px solid #eef0fb;font-weight:700;cursor:pointer}
+.nlist label:last-child{border-bottom:none}
+.nlist input{width:24px;height:24px;flex:none;accent-color:var(--vio)}
+.nlist .nn{min-width:2.4em;color:var(--sub);font-variant-numeric:tabular-nums;text-align:right}
+.nlist .nb{color:var(--sub);font-weight:500;margin-left:auto;text-align:right}
+.nlist label.off{opacity:.55}
+.nlist label.off .na{text-decoration:line-through}
 button,.drop,.screen .card{touch-action:manipulation}
 /* ファイルの読み込み */
 .drop{display:block;margin-top:14px;border:3px dashed #a78bfa;border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);cursor:pointer;font-weight:800;color:#4c1d95;transition:background .15s,border-color .15s,transform .15s}
@@ -216,7 +236,7 @@ footer .muted,.stunote{color:#a5b4fc}
 </head>
 <body>
 <header><div class="in">
-  <h1 class="teacher">単語テスト＆クイズメーカー</h1><h1 class="stuonly">単語クイズ（練習用）</h1>
+  <h1>ワードラッシュ</h1><p class="subt teacher">帯活動の単語クイズ＆テスト</p><p class="subt stuonly">練習用の単語クイズ</p>
   <p class="teacher">単語の一覧を入れると、授業のはじめの帯活動・チーム対戦・4択クイズ・フラッシュカード・印刷用の小テスト（答えつき）ができます。</p><p class="stuonly">一覧を選んで、4択クイズかカードで練習できます。答えは記録されず、この端末の外にも送られません。</p>
   <span class="pill">AIは使いません。入れた単語は、このページの外に送りません</span>
 </div></header>
@@ -259,9 +279,30 @@ footer .muted,.stunote{color:#a5b4fc}
     </div>
     <div class="grid"><div><label for="lcount">選ぶ数</label>
       <select id="lcount"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div></div>
-    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button></div>
+    <div class="row"><button id="lpick" class="main">ランダムに選んで入れる</button><button id="lall">全部を番号順に入れる</button></div>
     <p class="msg" id="lmsg" aria-live="polite"></p>
   </div>
+  <details class="narrow" id="narrow">
+    <summary><span class="nt">範囲をしぼる</span><span class="ncount" id="nCount">まだ単語がありません</span></summary>
+    <div class="nbody">
+      <p class="muted">一覧の中から、使う語だけを選びます。番号・品詞・1語ずつを組み合わせられます。しぼった語は、帯活動・クイズ・カード・印刷テスト・生徒用ファイルのすべてで使われます。</p>
+      <h3>番号で</h3>
+      <div class="nrange"><input type="number" id="nFrom" min="1" inputmode="numeric" aria-label="はじめの番号" placeholder="1"><span>番 〜</span><input type="number" id="nTo" min="1" inputmode="numeric" aria-label="おわりの番号" placeholder="最後"><span>番</span><button id="nRangeAll">全部の番号</button></div>
+      <div id="nPosBox" class="hide">
+        <h3>品詞で</h3>
+        <div class="checks" role="group" aria-label="品詞でしぼる">
+          <label class="check"><input type="checkbox" class="npos" value="noun" checked>名詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="verb" checked>動詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="adjective" checked>形容詞</label>
+          <label class="check"><input type="checkbox" class="npos" value="adverb" checked>副詞</label>
+        </div>
+      </div>
+      <h3>1語ずつ</h3>
+      <div class="row"><button id="nOn">全部えらぶ</button><button id="nOff">全部はずす</button></div>
+      <div class="nlist" id="nList" role="group" aria-label="使う語"></div>
+    </div>
+  </details>
+  <p class="msg" id="nMsg" aria-live="polite"></p>
   <p class="muted">貼るときは、1行に1つ。「apple, りんご」「apple＝りんご」のように、間にタブ・カンマ・「＝」「：」などを入れてください（自動で見分けます）。Excel やスプレッドシートの2列をそのまま貼ってもだいじょうぶです。</p>
   <div class="grid">
     <div><label for="labA">左の見出し</label><input type="text" id="labA" value="英語"></div>
@@ -321,7 +362,7 @@ footer .muted,.stunote{color:#a5b4fc}
   <div class="teacher">
     <h3>生徒の端末で練習する</h3>
     <p class="muted">いまの一覧が入った「生徒用のファイル」（.html 1つ）を作ります。Google Classroom などで配ると、生徒は自分の端末（Chromebook・iPad など）で、4択クイズとカードだけを使えます。先生用の設定は出ません。生徒の答えは、生徒の端末の外に送られません。名前を入れるところもありません。</p>
-    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="単語クイズ_生徒用"></div></div>
+    <div class="grid"><div><label for="stuName">ファイルにつける名前</label><input type="text" id="stuName" value="ワードラッシュ_生徒用"></div></div>
     <div class="row"><button id="makeStu" class="main" disabled>生徒用のファイルを作る</button></div>
     <p class="msg" id="msgStu" aria-live="polite"></p>
   </div>

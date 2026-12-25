@@ -54,6 +54,63 @@ const assert = require('assert');
   const fetchBlocked = await pg.evaluate(() => fetch('https://example.com/').then(() => false, () => true));
   assert(fetchBlocked, 'fetch はとめられる');
 
+  // 1b. A2・範囲をしぼる
+  assert(await pg.$$eval('#level option', o => o.map(x => x.textContent).includes('CEFR-J A2（中学2〜3年程度）（下書き）')), 'A2 が選べる');
+  await pg.selectOption('#level', 'cefrj-a2');
+  await pg.click('#lall');
+  assert(/100語/.test(await pg.textContent('#lmsg')));
+  assert.strictEqual(await pg.getAttribute('#narrow', 'open'), null, 'ふだんは閉じている');
+  assert.strictEqual(await pg.textContent('#nCount'), '100語中 100語');
+  await pg.click('#narrow summary');
+  assert(await pg.isVisible('#nPosBox'), 'レベルの一覧では品詞が出る');
+  await pg.fill('#nFrom', '1'); await pg.fill('#nTo', '20');
+  assert.strictEqual(await pg.textContent('#nCount'), '100語中 20語');
+  assert.strictEqual(await pg.$$eval('#nList input', e => e.length), 20);
+  await pg.click('#nList label:first-child input');
+  assert.strictEqual(await pg.textContent('#nCount'), '100語中 19語');
+  const allowed = await pg.$$eval('#nList label:not(.off) .na', e => e.map(x => x.textContent));
+  assert.strictEqual(allowed.length, 19);
+  const printed = await pg.$$eval('#printArea .sheet:not(.key) li .q', e => e.map(x => x.textContent));
+  assert.strictEqual(printed.length, 19 * 2, '印刷：A・B で19問ずつ');
+  assert(printed.every(w => allowed.includes(w)), '印刷にはしぼった語だけ');
+  await pg.selectOption('#oType', 'quiz'); await pg.selectOption('#oCount', '20'); await pg.uncheck('#oFull');
+  await pg.click('#openObi');
+  const seen = [];
+  for (let i = 0; i < 19; i++) { seen.push((await pg.textContent('#obCard .q')).trim()); await pg.keyboard.press('ArrowRight'); }
+  assert(seen.every(w => allowed.includes(w)), 'クイズにはしぼった語だけ');
+  assert.strictEqual(new Set(seen).size, 19);
+  await pg.keyboard.press('Escape'); await pg.selectOption('#oType', 'card');
+  // 品詞：名詞をはずす（1〜20番は全部名詞なので0語）
+  await pg.uncheck('.npos[value="noun"]');
+  assert.strictEqual(await pg.textContent('#nCount'), '100語中 0語');
+  assert(await pg.isDisabled('#openObi'), '0語ではスタートできない');
+  assert(/0語/.test(await pg.textContent('#msgObi')) && /0語/.test(await pg.textContent('#nMsg')), '理由を書く');
+  await pg.check('.npos[value="noun"]');
+  await pg.click('#nOff'); assert.strictEqual(await pg.textContent('#nCount'), '100語中 0語');
+  await pg.click('#nOn'); assert.strictEqual(await pg.textContent('#nCount'), '100語中 20語');
+  // 自分の一覧（品詞なし）では品詞を出さない
+  await pg.click('#sample');
+  assert(await pg.isHidden('#nPosBox'));
+  assert.strictEqual(await pg.textContent('#nCount'), '24語中 24語');
+  await pg.click('#narrow summary');
+  {
+    const ctx = await br.newContext({ viewport: { width: 375, height: 800 } });
+    const np = await ctx.newPage();
+    await np.goto('file://' + APP + '/index.html');
+    await np.screenshot({ path: SH + '/tango_top_375.png' });
+    await np.selectOption('#level', 'cefrj-a2'); await np.click('#lall');
+    await np.click('#narrow summary');
+    await np.fill('#nFrom', '1'); await np.fill('#nTo', '20');
+    await np.click('#nList label:nth-child(3) input');
+    const ow = await np.evaluate(() => document.documentElement.scrollWidth);
+    assert(ow <= 375, 'はみ出し ' + ow);
+    const hh = await np.$eval('#nList label', l => l.getBoundingClientRect().height);
+    assert(hh >= 44, '1語の行は押しやすい高さ ' + hh);
+    await np.$eval('#narrow', e => e.scrollIntoView({ block: 'start' }));
+    await np.screenshot({ path: SH + '/tango_narrow_375.png', fullPage: false });
+    await ctx.close();
+  }
+
   // 2. 帯活動（答えだけ）
   await pg.click('#sample');
   await pg.selectOption('#oSec', '3'); await pg.selectOption('#oCount', '5');
@@ -127,7 +184,7 @@ const assert = require('assert');
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('#makeStu')]);
   const stuPath = TMP + '/' + dl.suggestedFilename();
   await dl.saveAs(stuPath);
-  assert.strictEqual(dl.suggestedFilename(), '単語クイズ_生徒用.html');
+  assert.strictEqual(dl.suggestedFilename(), 'ワードラッシュ_生徒用.html');
   const stuHtml = fs.readFileSync(stuPath, 'utf8');
   assert(/<div id="preset" hidden data-p=/.test(stuHtml));
   await pg.screenshot({ path: SH + '/tango_1440.png', fullPage: true });
