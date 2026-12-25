@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r4U7UyzbDQ0refPFkkrUhoORZaCXiMhM5FL2A5lBNbU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AJN/yhGcAJCvYlc0etqywQTohjOoVRMgBGwzPoeUrxM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -300,6 +300,7 @@ footer .muted,.stunote{color:#a5b4fc}
     <label class="check"><input type="checkbox" id="oFull" checked>全画面で始める</label>
     <label class="check hide" id="oSpeakBox"><input type="checkbox" id="oSpeak">英語を自動で読み上げる</label>
   </div>
+  <p class="muted hide" id="oSpeakNote">🔈 声が出ないときは、マナーモードを解除して（iPhoneは本体の横のスイッチ）、音量を上げてください。</p>
   <div class="row"><button id="openObi" class="main" disabled>▶ スタート</button></div>
   <p class="muted">止める <kbd>スペース</kbd>　1つ戻る <kbd>←</kbd>　とばす <kbd>→</kbd>　終わる <kbd>Esc</kbd></p>
   <p class="msg" id="msgObi" aria-live="polite"></p>
@@ -1409,6 +1410,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
   });
   if (voice) $('oSpeakBox').classList.remove('hide');
+  $('oSpeak').addEventListener('change', function () { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); });
   if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { $('oSpeakBox').classList.toggle('hide', !voice); });
 
   /* 生徒用 */

@@ -678,6 +678,7 @@
     else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
   });
   if (voice) $('oSpeakBox').classList.remove('hide');
+  $('oSpeak').addEventListener('change', function () { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); });
   if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { $('oSpeakBox').classList.toggle('hide', !voice); });
 
   /* 生徒用 */
