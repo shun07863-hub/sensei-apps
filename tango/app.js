@@ -260,9 +260,7 @@
   function updateSpeak() { $('stSpeak').classList.toggle('hide', !(voice && speakText())); }
   function speak() {
     var t = speakText(); if (!voice || !t) return;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9;
-    window.speechSynthesis.speak(u);
+    ttsSay(t);
   }
 
   function draw() {
@@ -456,25 +454,48 @@
   /* ===== 帯活動 ===== */
   var ob = { deck: [], pos: 0, phase: 'ask', left: 0, total: 0, paused: false, timer: 0, last: 0, type: 'card', sec: 5, teams: [], hist: [], opts: [], r: T.rng(seed + 11), bump: -1, drawn: '' };
   function obCur() { var c = ob.deck[ob.pos], it = items[c.idx]; return { q: c.dir === 'ab' ? it.a : it.b, ans: c.dir === 'ab' ? it.b : it.a, field: c.dir === 'ab' ? 'b' : 'a', idx: c.idx }; }
+  /* 読み上げ（iPhone・iPad で止まりやすいところをまとめて守る） */
+  var ttsKeep = [];
+  function freshVoice() {
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) if (voice && vs[i].name === voice.name && vs[i].lang === voice.lang) return vs[i];
+    return null;
+  }
+  function makeUtter(t, vol) {
+    var u = new SpeechSynthesisUtterance(t), v = freshVoice();
+    if (v) u.voice = v;
+    u.lang = (voice && voice.lang) || 'en-US'; u.rate = 0.9;
+    if (vol != null) u.volume = vol;
+    /* 話し終わるまで参照を持っておく（途中で消えて無音になるのを防ぐ） */
+    ttsKeep.push(u); if (ttsKeep.length > 6) ttsKeep.shift();
+    return u;
+  }
+  function ttsSay(t, vol) {
+    try { var ss = window.speechSynthesis; ss.cancel(); ss.resume(); ss.speak(makeUtter(t, vol)); } catch (e) {}
+  }
   function obSay(t) {
     if (!($('oSpeak').checked && voice && T.isEnglish(t))) return;
     var ss = window.speechSynthesis;
-    /* 読み上げ中だけ止める（止めた直後に話させると声が出ない端末があるため） */
     if (ss.speaking || ss.pending) ss.cancel();
-    var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9;
-    setTimeout(function () { ss.resume(); ss.speak(u); }, 60);
+    var u = makeUtter(t);
+    setTimeout(function () { try { ss.resume(); ss.speak(u); } catch (e) {} }, 60);
   }
-  /* iPhone・iPad は、ボタンを押した時に一度話させておかないと、そのあとの自動の読み上げが止められる */
   function obShowNote(on) {
     clearTimeout(ob.noteTimer);
     $('obNote').classList.toggle('hide', !on);
     $('obVoiceHelp').setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) ob.noteTimer = setTimeout(function () { obShowNote(false); }, 8000);
   }
+  /* スタートを押した時に、止まった読み上げを元に戻し、一度話させておく（iPhone・iPad 対策） */
   function obUnlockVoice() {
     if (!$('oSpeak').checked || !voice) return;
-    try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang; window.speechSynthesis.speak(u); } catch (e) {}
+    ttsSay(' ', 0);
   }
+  /* ほかのアプリや設定に切りかえて戻ってくると、読み上げが止まったままになる端末があるため、戻った時に元に戻す */
+  document.addEventListener('visibilitychange', function () {
+    if (!('speechSynthesis' in window)) return;
+    try { if (document.hidden) window.speechSynthesis.cancel(); else window.speechSynthesis.resume(); } catch (e) {}
+  });
   function obAsk() {
     ob.phase = 'ask'; ob.total = ob.left = ob.sec * 1000;
     if (ob.pos < ob.deck.length) {
@@ -761,7 +782,7 @@
     else if (ob.type === 'team' && /^[0-4]$/.test(k)) { e.preventDefault(); obAward(Number(k) - 1); }
   });
   if (voice) $('oSpeakBox').classList.remove('hide');
-  function syncSpeakNote() { $('oSpeakNote').classList.toggle('hide', !$('oSpeak').checked); }
+  function syncSpeakNote() { var on = $('oSpeak').checked; $('oSpeakNote').classList.toggle('hide', !on); $('oSpeakTestRow').classList.toggle('hide', !on); }
   $('oSpeak').addEventListener('change', syncSpeakNote);
   window.addEventListener('pageshow', syncSpeakNote);
   syncSpeakNote();
@@ -776,7 +797,8 @@
   $('stShuffle').addEventListener('click', function () { st.r = T.rng(Date.now() % 100000 + 3); makeDeck(); draw(); });
   $('stRestart').addEventListener('click', function () { st.pos = 0; st.shown = false; st.answered = false; st.score = 0; st.combo = 0; st.best = 0; st.drawn = ''; draw(); });
   $('stSpeak').addEventListener('click', speak);
-  $('obVoiceHelp').addEventListener('click', function () { obShowNote($('obNote').classList.contains('hide')); });
+  $('obVoiceHelp').addEventListener('click', function () { var opening = $('obNote').classList.contains('hide'); obShowNote(opening); if (opening && voice) ttsSay('Hello'); });
+  $('oSpeakTest').addEventListener('click', function () { if (voice) ttsSay('Hello. Let\'s start.'); });
   Array.prototype.forEach.call(document.querySelectorAll('#stage .bar button'), function (b) {
     b.addEventListener('click', function () { if (b.id !== 'stClose') $('stage').focus(); });
   });
