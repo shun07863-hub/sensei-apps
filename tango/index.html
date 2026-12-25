@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c6JcECG7MORYHtVQC36frVbmqz0UVxXkgqj6VAq5vdU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r4U7UyzbDQ0refPFkkrUhoORZaCXiMhM5FL2A5lBNbU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -1125,7 +1125,20 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
   /* ===== 帯活動 ===== */
   var ob = { deck: [], pos: 0, phase: 'ask', left: 0, total: 0, paused: false, timer: 0, last: 0, type: 'card', sec: 5, teams: [], hist: [], opts: [], r: T.rng(seed + 11), bump: -1, drawn: '' };
   function obCur() { var c = ob.deck[ob.pos], it = items[c.idx]; return { q: c.dir === 'ab' ? it.a : it.b, ans: c.dir === 'ab' ? it.b : it.a, field: c.dir === 'ab' ? 'b' : 'a', idx: c.idx }; }
-  function obSay(t) { if ($('oSpeak').checked && voice && T.isEnglish(t)) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9; window.speechSynthesis.speak(u); } }
+  function obSay(t) {
+    if (!($('oSpeak').checked && voice && T.isEnglish(t))) return;
+    var ss = window.speechSynthesis;
+    /* 読み上げ中だけ止める（止めた直後に話させると声が出ない端末があるため） */
+    if (ss.speaking || ss.pending) ss.cancel();
+    var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 0.9;
+    setTimeout(function () { ss.resume(); ss.speak(u); }, 60);
+  }
+  /* iPhone・iPad は、ボタンを押した時に一度話させておかないと、そのあとの自動の読み上げが止められる */
+  function obUnlockVoice() {
+    if (!$('oSpeak').checked || !voice) return;
+    var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.voice = voice; u.lang = voice.lang;
+    window.speechSynthesis.speak(u);
+  }
   function obAsk() {
     ob.phase = 'ask'; ob.total = ob.left = ob.sec * 1000;
     if (ob.pos < ob.deck.length) {
@@ -1256,6 +1269,7 @@ var LEVELS = [{"id": "cefrj-a1", "label": "CEFR-J A1（小学校〜中学1年程
     ob.type = $('oType').value; ob.sec = Number($('oSec').value);
     ob.teams = [];
     if (ob.type === 'team') for (var i = 0; i < Number($('oTeams').value); i++) ob.teams.push({ name: $('tn' + i).value.trim() || 'ABCD'.charAt(i), pt: 0 });
+    obUnlockVoice();
     var el = $('obi');
     el.classList.remove('hide'); document.body.style.overflow = 'hidden';
     var canFull = !!(el.requestFullscreen || el.webkitRequestFullscreen);
